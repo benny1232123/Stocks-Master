@@ -1,8 +1,8 @@
 {
  "latest": {
   "name": "Daily-Action-List-20260929.csv",
-  "path": "stock_data/Daily-Action-List-20260929.csv",
-  "modified_at": 1790750083.2580595
+  "path": "stock_data\\Daily-Action-List-20260929.csv",
+  "modified_at": 1790775901.8468485
  },
  "columns": [
   "股票代码",
