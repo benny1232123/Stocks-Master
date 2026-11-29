@@ -143,8 +143,8 @@ def main() -> int:
         ma60 = float(q.get("ma60", 0.0) or 0.0)
         qty = holdings.get(code, 0)
         fill = latest_fills.get(code)
-        base_ref = float(fill["price"]) if fill else price
-        base_source = f"成交锚定({fill['date']})" if fill else "最新收盘锚定"
+        base_ref = price if price > 0 else (float(fill["price"]) if fill else 0.0)
+        base_source = f"最新收盘(近成交 ¥{fill['price']:.2f})" if fill else "最新收盘"
         mkt_val = price * qty
 
         strategy = cfg["strategy"]

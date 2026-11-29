@@ -192,8 +192,8 @@ export default function QuantRescueSection({ jevLive, activeRegime, refreshTick 
       const preClose = q.preClose || price
       const changePct = q.changePct ?? 0
       const totalQty = holdingsQty[code] ?? 0
-      const baseRef = fill ? fill.price : (preClose > 0 ? preClose : price)
-      const baseSource = fill ? `成交锚定 (${fill.date})` : '昨收锚定 (盘中固定)'
+      const baseRef = price > 0 ? price : preClose
+      const baseSource = fill ? `近期成交 ¥${fill.price.toFixed(2)} (${fill.date})` : '统一以最新收盘/现价为基准'
       const atrPct = tech?.atrPct || cfg.atrPct
       const mktVal = (price > 0 ? price : baseRef) * totalQty
 
@@ -401,7 +401,7 @@ export default function QuantRescueSection({ jevLive, activeRegime, refreshTick 
       {/* 1. 今日「一票一策」专属做 T / 减仓操作清单 */}
       <SectionCard
         title="📋 今日「一票一策」专属条件单清单 (已扣最低5元佣金净差价)"
-        subtitle="基准价规则：有近期录入成交则以「最新成交价」为锚，否则以「昨收价」盘中固定锚定；录入新成交后自动刷新基准与持仓，策略变动同步发邮件提醒"
+        subtitle="已统一以「最新现价 / 收盘价」作为基准价（若有近期已录入成交则在下方标注参考）；策略变动或 ATR 变化时自动邮件提醒"
         action={
           <button
             onClick={loadLivePlan}
@@ -430,8 +430,7 @@ export default function QuantRescueSection({ jevLive, activeRegime, refreshTick 
             <thead>
               <tr style={{ borderBottom: '1px solid hsl(var(--border))', color: 'hsl(var(--muted-foreground))', textAlign: 'left' }}>
                 <th style={{ padding: '10px 8px' }}>标的 / 专属策略</th>
-                <th style={{ padding: '10px 8px' }}>最新现价</th>
-                <th style={{ padding: '10px 8px' }}>网格基准价</th>
+                <th style={{ padding: '10px 8px' }}>最新价 (基准价)</th>
                 <th style={{ padding: '10px 8px' }}>持仓 / 锁底仓</th>
                 <th style={{ padding: '10px 8px' }}>高抛卖出线</th>
                 <th style={{ padding: '10px 8px' }}>低吸买回线</th>
@@ -461,24 +460,19 @@ export default function QuantRescueSection({ jevLive, activeRegime, refreshTick 
                   </td>
                   <td style={{ padding: '10px 8px' }}>
                     {r.price > 0 ? (
-                      <>
-                        <strong>¥{r.price.toFixed(2)}</strong>
-                        <span style={{
-                          marginLeft: 6,
-                          fontSize: 11,
-                          color: r.changePct >= 0 ? '#ef4444' : '#10b981',
-                          fontWeight: 600
-                        }}>
-                          {r.changePct >= 0 ? '+' : ''}{r.changePct.toFixed(2)}%
-                        </span>
-                      </>
-                    ) : '--'}
-                  </td>
-                  <td style={{ padding: '10px 8px' }}>
-                    {r.baseRef > 0 ? (
                       <div>
-                        <strong>¥{r.baseRef.toFixed(2)}</strong>
-                        <div style={{ fontSize: 10.5, color: r.baseSource.startsWith('成交') ? '#2563eb' : 'hsl(var(--muted-foreground))' }}>
+                        <div>
+                          <strong>¥{r.price.toFixed(2)}</strong>
+                          <span style={{
+                            marginLeft: 6,
+                            fontSize: 11,
+                            color: r.changePct >= 0 ? '#ef4444' : '#10b981',
+                            fontWeight: 600
+                          }}>
+                            {r.changePct >= 0 ? '+' : ''}{r.changePct.toFixed(2)}%
+                          </span>
+                        </div>
+                        <div style={{ fontSize: 10.5, color: r.baseSource.startsWith('近期成交') ? '#2563eb' : 'hsl(var(--muted-foreground))', marginTop: 2 }}>
                           {r.baseSource}
                         </div>
                       </div>
