@@ -61,8 +61,9 @@ def fetch_holdings_and_latest_fills() -> tuple[dict[str, int], dict[str, dict]]:
             side = str(r.get("side", "BUY")).upper()
             net[c] = net.get(c, 0) + (q if side == "BUY" else -q)
             if d >= "2026-11-24" and p > 0:
-                if c not in latest_fills or d >= latest_fills[c]["date"]:
-                    latest_fills[c] = {"id": r.get("id"), "date": d, "price": p, "side": side}
+                rid = int(r.get("id") or 0)
+                if c not in latest_fills or (d, rid) >= (latest_fills[c]["date"], int(latest_fills[c].get("id") or 0)):
+                    latest_fills[c] = {"id": rid, "date": d, "price": p, "side": side}
         return ({k: v for k, v in net.items() if v > 0} or defaults), latest_fills
     except Exception:
         return defaults, {}
@@ -143,8 +144,8 @@ def main() -> int:
         ma60 = float(q.get("ma60", 0.0) or 0.0)
         qty = holdings.get(code, 0)
         fill = latest_fills.get(code)
-        base_ref = price if price > 0 else (float(fill["price"]) if fill else 0.0)
-        base_source = f"最新收盘(近成交 ¥{fill['price']:.2f})" if fill else "最新收盘"
+        base_ref = float(fill["price"]) if fill else price
+        base_source = f"锁定成交 ({fill['date'][5:]})" if fill else "最新收盘"
         mkt_val = price * qty
 
         strategy = cfg["strategy"]
@@ -153,7 +154,7 @@ def main() -> int:
         if price > 0 and ma20 > 0 and ma60 > 0:
             if price > ma20 and ma20 > ma60:
                 strategy = "多头主升锁仓"
-                no_sell, no_buy = True, True
+                no_sell, no_buy = True, not (fill and fill.get("side") == "SELL" and code != "603390")
             elif 0 < mkt_val < 3000:
                 strategy = "PPO 极值反抽减仓"
                 sell_mult, buy_mult, no_buy = 1.60, 1.60, True
