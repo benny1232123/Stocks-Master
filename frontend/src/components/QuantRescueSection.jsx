@@ -136,11 +136,7 @@ export default function QuantRescueSection({ jevLive, activeRegime, refreshTick 
           const r = await fetch(`https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=${sym},day,,,65,qfq`)
           if (!r.ok) return null
           const json = await r.json()
-          const rawBars = json?.data?.[sym]?.qfqday || json?.data?.[sym]?.day || []
-          const bjToday = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10)
-          const bars = rawBars.length >= 21 && rawBars[rawBars.length - 1]?.[0] === bjToday
-            ? rawBars.slice(0, -1)
-            : rawBars
+          const bars = json?.data?.[sym]?.qfqday || json?.data?.[sym]?.day || []
           if (bars.length < 20) return null
           const closes = bars.map((b) => Number(b[2] || 0))
           const ma20 = closes.slice(-20).reduce((a, b) => a + b, 0) / 20
@@ -233,7 +229,7 @@ export default function QuantRescueSection({ jevLive, activeRegime, refreshTick 
       const preClose = q.preClose || price
       const changePct = q.changePct ?? 0
       const totalQty = holdingsQty[code] ?? 0
-      const liveOrPre = preClose > 0 ? preClose : price
+      const liveOrPre = price > 0 ? price : preClose
       const manualBench = lockedBenchmarks[code]
       const isManualLock = Number.isFinite(manualBench) && manualBench > 0
       const autoBench = fill ? fill.price : (preClose > 0 ? preClose : price)
