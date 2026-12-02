@@ -3,7 +3,7 @@ import { RESCUE_BACKTEST_DATABASE } from '../data/rescueBacktestData'
 import { fetchLiveStockQuotes } from '../lib/realtimeQuotes'
 import { fetchTradesFromCloud } from '../lib/supabaseTrades'
 import { SectionCard } from './cards'
-import { Compass, RefreshCw, Copy, Check, ShieldAlert, TrendingUp } from 'lucide-react'
+import { Compass, RefreshCw, Copy, Check, ShieldAlert, TrendingUp, Lock, RotateCcw } from 'lucide-react'
 
 // 一票一策 · 按实扣5元最低佣金后的全周期/套牢期实测最优策略配置
 const RESCUE_STRATEGY_CFG = {
@@ -71,6 +71,37 @@ export default function QuantRescueSection({ jevLive, activeRegime, refreshTick 
   const [copiedKey, setCopiedKey] = useState('')
   const [ackInfo, setAckInfo] = useState(null)
   const [acking, setAcking] = useState(false)
+  const [lockedBenchmarks, setLockedBenchmarks] = useState(() => {
+    try {
+      const saved = localStorage.getItem('sm_locked_benchmarks_v1')
+      return saved ? JSON.parse(saved) : {}
+    } catch {
+      return {}
+    }
+  })
+  const [editingBenchCode, setEditingBenchCode] = useState('')
+  const [editingBenchVal, setEditingBenchVal] = useState('')
+
+  const saveLockedBenchmark = (code, val) => {
+    const num = Number(val)
+    if (!Number.isFinite(num) || num <= 0) return
+    setLockedBenchmarks(prev => {
+      const next = { ...prev, [code]: Number(num.toFixed(2)) }
+      try { localStorage.setItem('sm_locked_benchmarks_v1', JSON.stringify(next)) } catch {}
+      return next
+    })
+    setEditingBenchCode('')
+    setEditingBenchVal('')
+  }
+
+  const clearLockedBenchmark = (code) => {
+    setLockedBenchmarks(prev => {
+      const next = { ...prev }
+      delete next[code]
+      try { localStorage.setItem('sm_locked_benchmarks_v1', JSON.stringify(next)) } catch {}
+      return next
+    })
+  }
 
   const checkAckStatus = async () => {
     try {
@@ -198,10 +229,18 @@ export default function QuantRescueSection({ jevLive, activeRegime, refreshTick 
       const preClose = q.preClose || price
       const changePct = q.changePct ?? 0
       const totalQty = holdingsQty[code] ?? 0
-      const baseRef = price > 0 ? price : preClose
-      const baseSource = fill ? `近期成交 ¥${fill.price.toFixed(2)} (${fill.date})` : '统一以最新收盘/现价为基准'
+      const liveOrPre = price > 0 ? price : preClose
+      const manualBench = lockedBenchmarks[code]
+      const isManualLock = Number.isFinite(manualBench) && manualBench > 0
+      const autoBench = fill ? fill.price : (preClose > 0 ? preClose : price)
+      const baseRef = isManualLock ? manualBench : autoBench
+      const baseSource = isManualLock
+        ? `🔒 手动锁定基准 ¥${baseRef.toFixed(2)}`
+        : fill
+          ? `🔒 锁定成交基准 ¥${fill.price.toFixed(2)} (${fill.date.slice(5)})`
+          : (preClose > 0 ? `🔒 锁定昨收基准 ¥${preClose.toFixed(2)}` : `🔒 锁定基准 ¥${baseRef.toFixed(2)}`)
       const atrPct = tech?.atrPct || cfg.atrPct
-      const mktVal = (price > 0 ? price : baseRef) * totalQty
+      const mktVal = liveOrPre * totalQty
 
       // 自动判定每只股票当前最优策略
       let strategy = cfg.strategy
@@ -212,8 +251,8 @@ export default function QuantRescueSection({ jevLive, activeRegime, refreshTick 
       let noSell = false
       let tip = cfg.tip
 
-      if (tech && baseRef > 0) {
-        const isBull = baseRef > tech.ma20 && tech.ma20 > tech.ma60
+      if (tech && liveOrPre > 0) {
+        const isBull = liveOrPre > tech.ma20 && tech.ma20 > tech.ma60
         if (isBull) {
           strategy = '🔒 多头主升锁仓'
           strategyColor = '#7c3aed'
@@ -251,21 +290,27 @@ export default function QuantRescueSection({ jevLive, activeRegime, refreshTick 
         }
       }
 
-      // 网格进度状态与上下触发线锚定：有近期已高抛/低吸记录则严格锚定上笔成交价，防止忘记做到哪一步
-      let gridProgress = '📌 持仓中 · 按最新价监控上下网格'
-      let gridProgressColor = '#64748b'
+      // 网格进度状态与上下触发线严格锁定：手动锁定 > 上笔成交价 > 昨收价（盘中绝不漂移）
+      let gridProgress = isManualLock
+        ? `📌 持仓中 · 已手动锁定基准 ¥${baseRef.toFixed(2)}`
+        : `📌 持仓中 · 已锁定昨收 ¥${baseRef.toFixed(2)} 监控网格`
+      let gridProgressColor = isManualLock ? '#2563eb' : '#64748b'
       let sellAnchor = baseRef
       let buyAnchor = baseRef
       if (fill && fill.side === 'SELL') {
         gridProgress = `⏳ 已高抛 ${fill.qty || cfg.unit}股 @ ¥${fill.price.toFixed(2)} (${fill.date.slice(5)}) → 待低吸接回`
         gridProgressColor = '#2563eb'
-        buyAnchor = fill.price
-        sellAnchor = fill.price
+        if (!isManualLock) {
+          buyAnchor = fill.price
+          sellAnchor = fill.price
+        }
       } else if (fill && fill.side === 'BUY') {
         gridProgress = `⏳ 已低吸 ${fill.qty || cfg.unit}股 @ ¥${fill.price.toFixed(2)} (${fill.date.slice(5)}) → 待高抛兑现`
         gridProgressColor = '#d97706'
-        sellAnchor = fill.price
-        buyAnchor = fill.price
+        if (!isManualLock) {
+          sellAnchor = fill.price
+          buyAnchor = fill.price
+        }
       }
 
       // 若是已高抛待接回（非停网格股），即便进入多头锁仓也继续监测该笔待接回的低吸线
@@ -328,6 +373,7 @@ export default function QuantRescueSection({ jevLive, activeRegime, refreshTick 
         buyHit,
         baseRef,
         baseSource,
+        isManualLock,
         sellPctStr: `+${(sellMult * atrPct * 100).toFixed(1)}%`,
         buyPctStr: `-${(buyMult * atrPct * 100).toFixed(1)}%`,
         price,
@@ -341,7 +387,7 @@ export default function QuantRescueSection({ jevLive, activeRegime, refreshTick 
         estProfit,
       }
     })
-  }, [liveQuotes, stockTech, holdingsQty])
+  }, [liveQuotes, stockTech, holdingsQty, latestFills, lockedBenchmarks])
 
   const db = RESCUE_BACKTEST_DATABASE || {}
   const currentStockData = db[selectedStock] || db['TOTAL'] || {}
@@ -551,8 +597,113 @@ export default function QuantRescueSection({ jevLive, activeRegime, refreshTick 
                             {r.changePct >= 0 ? '+' : ''}{r.changePct.toFixed(2)}%
                           </span>
                         </div>
-                        <div style={{ fontSize: 10.5, color: r.baseSource.startsWith('近期成交') ? '#2563eb' : 'hsl(var(--muted-foreground))', marginTop: 2 }}>
-                          {r.baseSource}
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 5, flexWrap: 'wrap', marginTop: 3 }}>
+                          <span style={{
+                            fontSize: 10.5,
+                            fontWeight: 600,
+                            color: r.isManualLock ? '#7c3aed' : (r.baseSource.includes('成交基准') ? '#2563eb' : '#0f766e'),
+                          }}>
+                            {r.baseSource}
+                          </span>
+                          {editingBenchCode === r.code ? (
+                            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}>
+                              <input
+                                type="number"
+                                step="0.01"
+                                value={editingBenchVal}
+                                onChange={(e) => setEditingBenchVal(e.target.value)}
+                                style={{
+                                  width: 62,
+                                  padding: '1px 4px',
+                                  fontSize: 11,
+                                  borderRadius: 4,
+                                  border: '1px solid hsl(var(--border))',
+                                  background: 'hsl(var(--background))',
+                                }}
+                                autoFocus
+                                onKeyDown={(e) => {
+                                  if (e.key === 'Enter') saveLockedBenchmark(r.code, editingBenchVal)
+                                  if (e.key === 'Escape') setEditingBenchCode('')
+                                }}
+                              />
+                              <button
+                                type="button"
+                                onClick={() => saveLockedBenchmark(r.code, editingBenchVal)}
+                                style={{
+                                  fontSize: 10,
+                                  padding: '1px 5px',
+                                  borderRadius: 4,
+                                  background: '#2563eb',
+                                  color: '#fff',
+                                  border: 'none',
+                                  cursor: 'pointer',
+                                }}
+                              >
+                                锁定
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => setEditingBenchCode('')}
+                                style={{
+                                  fontSize: 10,
+                                  padding: '1px 4px',
+                                  borderRadius: 4,
+                                  background: 'hsl(var(--secondary))',
+                                  color: 'hsl(var(--muted-foreground))',
+                                  border: '1px solid hsl(var(--border))',
+                                  cursor: 'pointer',
+                                }}
+                              >
+                                取消
+                              </button>
+                            </span>
+                          ) : (
+                            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setEditingBenchCode(r.code)
+                                  setEditingBenchVal(r.baseRef > 0 ? r.baseRef.toFixed(2) : r.price.toFixed(2))
+                                }}
+                                title="手动修改并锁定基准价"
+                                style={{
+                                  display: 'inline-flex',
+                                  alignItems: 'center',
+                                  gap: 2,
+                                  fontSize: 10,
+                                  padding: '1px 5px',
+                                  borderRadius: 4,
+                                  background: 'hsl(var(--secondary))',
+                                  color: 'hsl(var(--muted-foreground))',
+                                  border: '1px solid hsl(var(--border))',
+                                  cursor: 'pointer',
+                                }}
+                              >
+                                <Lock size={9} /> 改价
+                              </button>
+                              {r.isManualLock && (
+                                <button
+                                  type="button"
+                                  onClick={() => clearLockedBenchmark(r.code)}
+                                  title="恢复自动锁定（成交价 / 昨收价）"
+                                  style={{
+                                    display: 'inline-flex',
+                                    alignItems: 'center',
+                                    gap: 2,
+                                    fontSize: 10,
+                                    padding: '1px 5px',
+                                    borderRadius: 4,
+                                    background: '#7c3aed15',
+                                    color: '#7c3aed',
+                                    border: '1px solid #7c3aed35',
+                                    cursor: 'pointer',
+                                  }}
+                                >
+                                  <RotateCcw size={9} /> 恢复
+                                </button>
+                              )}
+                            </span>
+                          )}
                         </div>
                       </div>
                     ) : '--'}
