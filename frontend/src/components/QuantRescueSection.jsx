@@ -358,8 +358,10 @@ export default function QuantRescueSection({ jevLive, activeRegime, refreshTick 
       }
 
       // 若是已高抛待接回（非停网格股），即便进入多头锁仓也继续监测该笔待接回的低吸线
+      const hitLockFloor = totalQty > 0 && totalQty <= cfg.lockQty && code !== '603390'
+      const effectiveNoSell = noSell || hitLockFloor
       const monitorBuyBack = !(noBuy && !(fill && fill.side === 'SELL' && code !== '603390'))
-      const sellTrigger = noSell ? null : (sellAnchor > 0 ? (sellAnchor * (1 + sellMult * atrPct)).toFixed(2) : '--')
+      const sellTrigger = effectiveNoSell ? null : (sellAnchor > 0 ? (sellAnchor * (1 + sellMult * atrPct)).toFixed(2) : '--')
       const buyTrigger = !monitorBuyBack ? null : (buyAnchor > 0 ? (buyAnchor * (1 - buyMult * atrPct)).toFixed(2) : '--')
 
       // 计算当前现价距离买卖触发线的实时差距
@@ -393,7 +395,7 @@ export default function QuantRescueSection({ jevLive, activeRegime, refreshTick 
         }
       }
 
-      const estProfit = monitorBuyBack && !noSell && sellTrigger && sellTrigger !== '--' && buyTrigger && buyTrigger !== '--'
+      const estProfit = monitorBuyBack && !effectiveNoSell && sellTrigger && sellTrigger !== '--' && buyTrigger && buyTrigger !== '--'
         ? Math.round((Number(sellTrigger) - Number(buyTrigger)) * cfg.unit - 10)
         : (fill && fill.side === 'SELL' && buyTrigger && buyTrigger !== '--'
           ? Math.round((fill.price - Number(buyTrigger)) * (fill.qty || cfg.unit) - 10)
@@ -405,7 +407,8 @@ export default function QuantRescueSection({ jevLive, activeRegime, refreshTick 
         strategy,
         strategyColor,
         noBuy: !monitorBuyBack,
-        noSell,
+        noSell: effectiveNoSell,
+        hitLockFloor,
         tip,
         gridProgress,
         gridProgressColor,
@@ -830,7 +833,7 @@ export default function QuantRescueSection({ jevLive, activeRegime, refreshTick 
                         fontSize: 12,
                         fontWeight: 600
                       }}>
-                        🔒 锁仓不卖（拿住主升）
+                        {r.hitLockFloor ? `🔒 已达底仓 ${r.lockQty}股（停卖等低吸）` : '🔒 锁仓不卖（拿住主升）'}
                       </span>
                     ) : (
                       <div>
