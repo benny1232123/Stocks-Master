@@ -1,9 +1,9 @@
-import React, { useState, useMemo, useEffect } from 'react'
+import React, { useState, useMemo, useEffect, useRef } from 'react'
 import { RESCUE_BACKTEST_DATABASE } from '../data/rescueBacktestData'
 import { fetchLiveStockQuotes } from '../lib/realtimeQuotes'
 import { fetchTradesFromCloud } from '../lib/supabaseTrades'
 import { SectionCard } from './cards'
-import { Compass, RefreshCw, Copy, Check, ShieldAlert, TrendingUp, Lock, RotateCcw } from 'lucide-react'
+import { Compass, RefreshCw, Copy, Check, ShieldAlert, TrendingUp, Lock, RotateCcw, Bell } from 'lucide-react'
 
 // 一票一策 · 按实扣5元最低佣金后的全周期/套牢期实测最优策略配置
 const RESCUE_STRATEGY_CFG = {
@@ -69,8 +69,23 @@ export default function QuantRescueSection({ jevLive, activeRegime, refreshTick 
   const [quoteLoading, setQuoteLoading] = useState(false)
   const [quoteTime, setQuoteTime] = useState('')
   const [copiedKey, setCopiedKey] = useState('')
-  const [ackInfo, setAckInfo] = useState(null)
+  const [ackInfo, setAckInfo] = useState(() => {
+    try {
+      const saved = localStorage.getItem('sm_grid_ack_v1')
+      return saved ? JSON.parse(saved) : null
+    } catch {
+      return null
+    }
+  })
   const [acking, setAcking] = useState(false)
+  const [browserNotify, setBrowserNotify] = useState(() => {
+    try {
+      return localStorage.getItem('sm_browser_notify_v1') === '1'
+    } catch {
+      return false
+    }
+  })
+  const notifiedKeysRef = useRef(new Set())
   const [lockedBenchmarks, setLockedBenchmarks] = useState(() => {
     try {
       const saved = localStorage.getItem('sm_locked_benchmarks_v1')
@@ -105,25 +120,54 @@ export default function QuantRescueSection({ jevLive, activeRegime, refreshTick 
 
   const checkAckStatus = async () => {
     try {
-      const res = await fetch(`${AZURE_ACK_API}/status`)
+      const ctrl = new AbortController()
+      const t = setTimeout(() => ctrl.abort(), 3000)
+      const res = await fetch(`${AZURE_ACK_API}/status`, { signal: ctrl.signal })
+      clearTimeout(t)
       if (res.ok) {
         const d = await res.json()
-        if (d.ack && d.ack.confirmed_at) setAckInfo(d.ack)
+        if (d.ack && d.ack.confirmed_at) {
+          setAckInfo(d.ack)
+          try { localStorage.setItem('sm_grid_ack_v1', JSON.stringify(d.ack)) } catch {}
+        }
       }
     } catch {}
   }
 
   const handleConfirmGrid = async () => {
     setAcking(true)
+    const nowStr = new Date().toLocaleString('zh-CN', { hour12: false })
+    let cloudAck = null
     try {
-      const res = await fetch(`${AZURE_ACK_API}/ack?token=sm_rescue_2026&format=json`)
+      const ctrl = new AbortController()
+      const t = setTimeout(() => ctrl.abort(), 3000)
+      const res = await fetch(`${AZURE_ACK_API}/ack?token=sm_rescue_2026&format=json`, { signal: ctrl.signal })
+      clearTimeout(t)
       if (res.ok) {
         const d = await res.json()
-        if (d.ack) setAckInfo(d.ack)
+        if (d.ack) cloudAck = d.ack
       }
-    } catch {} finally {
-      setAcking(false)
+    } catch {}
+
+    const finalAck = cloudAck || { confirmed_at: nowStr, offline: true }
+    setAckInfo(finalAck)
+    try { localStorage.setItem('sm_grid_ack_v1', JSON.stringify(finalAck)) } catch {}
+    setAcking(false)
+  }
+
+  const toggleBrowserNotify = async () => {
+    if (browserNotify) {
+      setBrowserNotify(false)
+      try { localStorage.setItem('sm_browser_notify_v1', '0') } catch {}
+      return
     }
+    if (typeof window !== 'undefined' && 'Notification' in window) {
+      if (Notification.permission === 'default') {
+        try { await Notification.requestPermission() } catch {}
+      }
+    }
+    setBrowserNotify(true)
+    try { localStorage.setItem('sm_browser_notify_v1', '1') } catch {}
   }
 
   const loadLivePlan = async () => {
@@ -389,6 +433,30 @@ export default function QuantRescueSection({ jevLive, activeRegime, refreshTick 
     })
   }, [liveQuotes, stockTech, holdingsQty, latestFills, lockedBenchmarks])
 
+  const activeAlerts = useMemo(() => {
+    const items = []
+    for (const r of actionRows) {
+      if (r.sellHit) items.push({ key: `${r.code}-SELL-HIT-${r.sellTrigger}`, level: 'hit', text: `✅ ${r.name}(${r.code}) 已触及高抛线 ¥${r.sellTrigger}（现价 ¥${r.price.toFixed(2)}），可卖出 ${r.unit} 股` })
+      else if (r.sellNear) items.push({ key: `${r.code}-SELL-NEAR-${r.sellTrigger}`, level: 'near', text: `🔥 ${r.name}(${r.code}) 接近高抛线 ¥${r.sellTrigger}（现价 ¥${r.price.toFixed(2)}，${r.sellDistText.replace('🔥 即将触及 · ', '')}）` })
+      if (r.buyHit) items.push({ key: `${r.code}-BUY-HIT-${r.buyTrigger}`, level: 'hit', text: `✅ ${r.name}(${r.code}) 已触及低吸线 ¥${r.buyTrigger}（现价 ¥${r.price.toFixed(2)}），可买入 ${r.unit} 股` })
+      else if (r.buyNear) items.push({ key: `${r.code}-BUY-NEAR-${r.buyTrigger}`, level: 'near', text: `🔥 ${r.name}(${r.code}) 接近低吸线 ¥${r.buyTrigger}（现价 ¥${r.price.toFixed(2)}，${r.buyDistText.replace('🔥 即将触及 · ', '')}）` })
+    }
+    return items
+  }, [actionRows])
+
+  useEffect(() => {
+    if (!browserNotify || !activeAlerts.length) return
+    if (typeof window === 'undefined' || !('Notification' in window) || Notification.permission !== 'granted') return
+    for (const a of activeAlerts) {
+      if (!notifiedKeysRef.current.has(a.key)) {
+        notifiedKeysRef.current.add(a.key)
+        try {
+          new Notification('Stocks-Master 网格到价提醒', { body: a.text })
+        } catch {}
+      }
+    }
+  }, [browserNotify, activeAlerts])
+
   const db = RESCUE_BACKTEST_DATABASE || {}
   const currentStockData = db[selectedStock] || db['TOTAL'] || {}
   const rawSeries = currentStockData.series || []
@@ -516,28 +584,69 @@ export default function QuantRescueSection({ jevLive, activeRegime, refreshTick 
         title="📋 今日「一票一策」上下网格进度与实时监测台 (每30秒自动刷新)"
         subtitle="自动追踪你每只股票做到哪一步（已高抛待接回 / 已低吸待高抛），实时计算距离上下触发线还差多少，接近 1.5% 内亮起 🔥 提醒"
         action={
-          <button
-            onClick={loadLivePlan}
-            disabled={quoteLoading}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 6,
-              padding: '6px 12px',
-              fontSize: 12,
-              fontWeight: 600,
-              borderRadius: 6,
-              border: '1px solid hsl(var(--border))',
-              background: 'hsl(var(--secondary))',
-              color: 'hsl(var(--foreground))',
-              cursor: quoteLoading ? 'wait' : 'pointer',
-            }}
-          >
-            <RefreshCw size={13} className={quoteLoading ? 'animate-spin' : ''} />
-            {quoteLoading ? '刷新中...' : `刷新实时点位${quoteTime ? ` (${quoteTime})` : ''}`}
-          </button>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+            <button
+              onClick={toggleBrowserNotify}
+              title="开启后，只要页面打开且股票接近(1.5%内)或触及触发线，自动弹出桌面通知"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 5,
+                padding: '6px 10px',
+                fontSize: 12,
+                fontWeight: 600,
+                borderRadius: 6,
+                border: browserNotify ? '1px solid #f59e0b' : '1px solid hsl(var(--border))',
+                background: browserNotify ? 'rgba(245, 158, 11, 0.12)' : 'hsl(var(--secondary))',
+                color: browserNotify ? '#d97706' : 'hsl(var(--muted-foreground))',
+                cursor: 'pointer',
+              }}
+            >
+              <Bell size={13} />
+              {browserNotify ? '到价弹窗已开启' : '开启到价提醒'}
+            </button>
+            <button
+              onClick={loadLivePlan}
+              disabled={quoteLoading}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 6,
+                padding: '6px 12px',
+                fontSize: 12,
+                fontWeight: 600,
+                borderRadius: 6,
+                border: '1px solid hsl(var(--border))',
+                background: 'hsl(var(--secondary))',
+                color: 'hsl(var(--foreground))',
+                cursor: quoteLoading ? 'wait' : 'pointer',
+              }}
+            >
+              <RefreshCw size={13} className={quoteLoading ? 'animate-spin' : ''} />
+              {quoteLoading ? '刷新中...' : `刷新实时点位${quoteTime ? ` (${quoteTime})` : ''}`}
+            </button>
+          </div>
         }
       >
+        {activeAlerts.length > 0 && (
+          <div style={{
+            marginBottom: 12,
+            padding: '10px 14px',
+            borderRadius: 8,
+            background: activeAlerts.some(a => a.level === 'hit') ? 'rgba(239, 68, 68, 0.10)' : 'rgba(245, 158, 11, 0.10)',
+            border: activeAlerts.some(a => a.level === 'hit') ? '1px solid rgba(239, 68, 68, 0.35)' : '1px solid rgba(245, 158, 11, 0.35)',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 4,
+            fontSize: 12.5,
+            fontWeight: 600,
+            color: activeAlerts.some(a => a.level === 'hit') ? '#dc2626' : '#d97706',
+          }}>
+            {activeAlerts.map((a) => (
+              <div key={a.key}>{a.text}</div>
+            ))}
+          </div>
+        )}
         <div style={{ overflowX: 'auto' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
             <thead>
@@ -818,9 +927,9 @@ export default function QuantRescueSection({ jevLive, activeRegime, refreshTick 
         }}>
           <span>
             {ackInfo ? (
-              <>✅ <strong>已确认最新网格参数</strong>（确认于 {ackInfo.confirmed_at}）——在波动率变化超 0.8% 前，Azure 每天 15:05 检测后将保持静默不再提醒。</>
+              <>✅ <strong>已确认最新网格参数</strong>（确认于 {ackInfo.confirmed_at}）{ackInfo.offline ? '——已本地记录（Azure 云端邮件服务器当前离线，盘中请开启右上角「开启到价提醒」）。' : '——在波动率变化超 0.8% 前，Azure 每天 15:05 检测后将保持静默不再提醒。'}</>
             ) : (
-              <>💡 <strong>手机按比例设置幅度（一票一策）</strong>：亚太 +5.3%/-5.8% (Almgren宽幅) · 海容 +2.1%/-3.9% (Avellaneda减仓) · 赣粤 +3.1%/-3.1% (低频平衡) · 通达停网格，仅急拉 +7.1% 高抛减仓。</>
+              <>💡 <strong>手机条件单设置参考（按今日实时比例）</strong>：{actionRows.map((r) => `${r.name.slice(0, 2)} ${r.noSell ? '锁仓不卖' : r.sellPctStr}/${r.noBuy ? '停买' : r.buyPctStr}`).join(' · ')}。</>
             )}
           </span>
           <button
