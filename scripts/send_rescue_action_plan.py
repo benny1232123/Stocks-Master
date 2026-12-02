@@ -168,6 +168,8 @@ def main() -> int:
                 strategy = "Almgren-Chriss 宽幅"
                 sell_mult, buy_mult, no_buy = 1.05, 1.15, False
 
+        if qty > 0 and qty <= cfg["lock_qty"] and code != "603390":
+            no_sell = True
         current_atrs[code] = round(atr, 4)
         current_strategies[code] = strategy
         current_bases[code] = round(base_ref, 2)
