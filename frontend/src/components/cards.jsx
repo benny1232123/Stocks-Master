@@ -26,12 +26,15 @@ function Field({ label, children, hint }) {
   )
 }
 
-function SectionCard({ title, subtitle, children, className = '' }) {
+function SectionCard({ title, subtitle, action, children, className = '' }) {
   return (
     <section className={cn('glass-card animate-fade-in', className)}>
-      <div className="section-head">
-        <h3>{title}</h3>
-        {subtitle ? <span>{subtitle}</span> : null}
+      <div className="section-head" style={action ? { display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 } : undefined}>
+        <div>
+          <h3>{title}</h3>
+          {subtitle ? <span>{subtitle}</span> : null}
+        </div>
+        {action ? <div>{action}</div> : null}
       </div>
       {children}
     </section>
