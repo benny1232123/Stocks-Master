@@ -154,7 +154,7 @@ export default function QuantRescueSection({ jevLive, activeRegime, refreshTick 
           net[c] = (net[c] || 0) + (side === 'BUY' ? q : -q)
           if (d >= '2026-11-24' && p > 0) {
             if (!latest[c] || d >= latest[c].date) {
-              latest[c] = { date: d, price: p, side }
+              latest[c] = { date: d, price: p, qty: q, side }
             }
           }
         }
@@ -171,6 +171,12 @@ export default function QuantRescueSection({ jevLive, activeRegime, refreshTick 
   useEffect(() => {
     loadLivePlan()
     checkAckStatus()
+    const timer = setInterval(() => {
+      if (typeof document !== 'undefined' && document.visibilityState === 'visible') {
+        loadLivePlan()
+      }
+    }, 30000)
+    return () => clearInterval(timer)
   }, [refreshTick])
 
   const copyText = (key, text) => {
@@ -245,20 +251,81 @@ export default function QuantRescueSection({ jevLive, activeRegime, refreshTick 
         }
       }
 
-      const sellTrigger = noSell ? null : (baseRef > 0 ? (baseRef * (1 + sellMult * atrPct)).toFixed(2) : '--')
-      const buyTrigger = noBuy ? null : (baseRef > 0 ? (baseRef * (1 - buyMult * atrPct)).toFixed(2) : '--')
-      const estProfit = !noBuy && !noSell && sellTrigger && sellTrigger !== '--' && buyTrigger && buyTrigger !== '--'
+      // 网格进度状态与上下触发线锚定：有近期已高抛/低吸记录则严格锚定上笔成交价，防止忘记做到哪一步
+      let gridProgress = '📌 持仓中 · 按最新价监控上下网格'
+      let gridProgressColor = '#64748b'
+      let sellAnchor = baseRef
+      let buyAnchor = baseRef
+      if (fill && fill.side === 'SELL') {
+        gridProgress = `⏳ 已高抛 ${fill.qty || cfg.unit}股 @ ¥${fill.price.toFixed(2)} (${fill.date.slice(5)}) → 待低吸接回`
+        gridProgressColor = '#2563eb'
+        buyAnchor = fill.price
+        sellAnchor = fill.price
+      } else if (fill && fill.side === 'BUY') {
+        gridProgress = `⏳ 已低吸 ${fill.qty || cfg.unit}股 @ ¥${fill.price.toFixed(2)} (${fill.date.slice(5)}) → 待高抛兑现`
+        gridProgressColor = '#d97706'
+        sellAnchor = fill.price
+        buyAnchor = fill.price
+      }
+
+      // 若是已高抛待接回（非停网格股），即便进入多头锁仓也继续监测该笔待接回的低吸线
+      const monitorBuyBack = !(noBuy && !(fill && fill.side === 'SELL' && code !== '603390'))
+      const sellTrigger = noSell ? null : (sellAnchor > 0 ? (sellAnchor * (1 + sellMult * atrPct)).toFixed(2) : '--')
+      const buyTrigger = !monitorBuyBack ? null : (buyAnchor > 0 ? (buyAnchor * (1 - buyMult * atrPct)).toFixed(2) : '--')
+
+      // 计算当前现价距离买卖触发线的实时差距
+      let sellDistText = ''
+      let sellNear = false
+      let sellHit = false
+      if (sellTrigger && sellTrigger !== '--' && price > 0) {
+        const sTarget = Number(sellTrigger)
+        const sPct = ((sTarget - price) / price) * 100
+        if (price >= sTarget) {
+          sellHit = true
+          sellDistText = `✅ 已触及卖出线 (+${(price - sTarget).toFixed(2)}元)`
+        } else {
+          sellNear = sPct <= 1.5
+          sellDistText = `${sellNear ? '🔥 即将触及 · ' : ''}还需涨 +${sPct.toFixed(1)}% (+¥${(sTarget - price).toFixed(2)})`
+        }
+      }
+
+      let buyDistText = ''
+      let buyNear = false
+      let buyHit = false
+      if (buyTrigger && buyTrigger !== '--' && price > 0) {
+        const bTarget = Number(buyTrigger)
+        const bPct = ((price - bTarget) / price) * 100
+        if (price <= bTarget) {
+          buyHit = true
+          buyDistText = `✅ 已触及买回线 (-${(bTarget - price).toFixed(2)}元)`
+        } else {
+          buyNear = bPct <= 1.5
+          buyDistText = `${buyNear ? '🔥 即将触及 · ' : ''}还需跌 -${bPct.toFixed(1)}% (-¥${(price - bTarget).toFixed(2)})`
+        }
+      }
+
+      const estProfit = monitorBuyBack && !noSell && sellTrigger && sellTrigger !== '--' && buyTrigger && buyTrigger !== '--'
         ? Math.round((Number(sellTrigger) - Number(buyTrigger)) * cfg.unit - 10)
-        : 0
+        : (fill && fill.side === 'SELL' && buyTrigger && buyTrigger !== '--'
+          ? Math.round((fill.price - Number(buyTrigger)) * (fill.qty || cfg.unit) - 10)
+          : 0)
 
       return {
         code,
         name: cfg.name,
         strategy,
         strategyColor,
-        noBuy,
+        noBuy: !monitorBuyBack,
         noSell,
         tip,
+        gridProgress,
+        gridProgressColor,
+        sellDistText,
+        sellNear,
+        sellHit,
+        buyDistText,
+        buyNear,
+        buyHit,
         baseRef,
         baseSource,
         sellPctStr: `+${(sellMult * atrPct * 100).toFixed(1)}%`,
@@ -400,8 +467,8 @@ export default function QuantRescueSection({ jevLive, activeRegime, refreshTick 
 
       {/* 1. 今日「一票一策」专属做 T / 减仓操作清单 */}
       <SectionCard
-        title="📋 今日「一票一策」专属条件单清单 (已扣最低5元佣金净差价)"
-        subtitle="已统一以「最新现价 / 收盘价」作为基准价（若有近期已录入成交则在下方标注参考）；策略变动或 ATR 变化时自动邮件提醒"
+        title="📋 今日「一票一策」上下网格进度与实时监测台 (每30秒自动刷新)"
+        subtitle="自动追踪你每只股票做到哪一步（已高抛待接回 / 已低吸待高抛），实时计算距离上下触发线还差多少，接近 1.5% 内亮起 🔥 提醒"
         action={
           <button
             onClick={loadLivePlan}
@@ -457,6 +524,18 @@ export default function QuantRescueSection({ jevLive, activeRegime, refreshTick 
                       {r.strategy}
                     </span>
                     <div style={{ fontSize: 11, color: 'hsl(var(--muted-foreground))', fontWeight: 400, marginTop: 2 }}>{r.tip}</div>
+                    <div style={{
+                      marginTop: 4,
+                      fontSize: 11,
+                      fontWeight: 600,
+                      color: r.gridProgressColor,
+                      background: `${r.gridProgressColor}12`,
+                      padding: '2px 6px',
+                      borderRadius: 4,
+                      display: 'inline-block'
+                    }}>
+                      {r.gridProgress}
+                    </div>
                   </td>
                   <td style={{ padding: '10px 8px' }}>
                     {r.price > 0 ? (
@@ -494,23 +573,30 @@ export default function QuantRescueSection({ jevLive, activeRegime, refreshTick 
                         🔒 锁仓不卖（拿住主升）
                       </span>
                     ) : (
-                      <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                        <span style={{
-                          padding: '2px 8px',
-                          borderRadius: 4,
-                          background: 'rgba(239, 68, 68, 0.12)',
-                          color: '#ef4444',
-                          fontWeight: 600
-                        }}>
-                          ≥ ¥{r.sellTrigger} ({r.sellPctStr})
-                        </span>
-                        <button
-                          onClick={() => copyText(`sell_${r.code}`, r.sellTrigger)}
-                          title="复制高抛价"
-                          style={{ border: 'none', background: 'transparent', cursor: 'pointer', color: 'hsl(var(--muted-foreground))', padding: 2 }}
-                        >
-                          {copiedKey === `sell_${r.code}` ? <Check size={13} color="#10b981" /> : <Copy size={13} />}
-                        </button>
+                      <div>
+                        <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                          <span style={{
+                            padding: '2px 8px',
+                            borderRadius: 4,
+                            background: r.sellHit ? 'rgba(239, 68, 68, 0.22)' : 'rgba(239, 68, 68, 0.12)',
+                            color: '#ef4444',
+                            fontWeight: 600
+                          }}>
+                            ≥ ¥{r.sellTrigger} ({r.sellPctStr})
+                          </span>
+                          <button
+                            onClick={() => copyText(`sell_${r.code}`, r.sellTrigger)}
+                            title="复制高抛价"
+                            style={{ border: 'none', background: 'transparent', cursor: 'pointer', color: 'hsl(var(--muted-foreground))', padding: 2 }}
+                          >
+                            {copiedKey === `sell_${r.code}` ? <Check size={13} color="#10b981" /> : <Copy size={13} />}
+                          </button>
+                        </div>
+                        {r.sellDistText && (
+                          <div style={{ fontSize: 11, marginTop: 3, fontWeight: (r.sellHit || r.sellNear) ? 700 : 400, color: r.sellHit ? '#ef4444' : (r.sellNear ? '#d97706' : 'hsl(var(--muted-foreground))') }}>
+                            {r.sellDistText}
+                          </div>
+                        )}
                       </div>
                     )}
                   </td>
@@ -527,23 +613,30 @@ export default function QuantRescueSection({ jevLive, activeRegime, refreshTick 
                         {r.noSell ? '⏸ 暂停低吸（拿住底仓）' : '⏸ 暂停低吸（只减不加）'}
                       </span>
                     ) : (
-                      <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                        <span style={{
-                          padding: '2px 8px',
-                          borderRadius: 4,
-                          background: 'rgba(59, 130, 246, 0.12)',
-                          color: '#3b82f6',
-                          fontWeight: 600
-                        }}>
-                          ≤ ¥{r.buyTrigger} ({r.buyPctStr})
-                        </span>
-                        <button
-                          onClick={() => copyText(`buy_${r.code}`, r.buyTrigger)}
-                          title="复制低吸价"
-                          style={{ border: 'none', background: 'transparent', cursor: 'pointer', color: 'hsl(var(--muted-foreground))', padding: 2 }}
-                        >
-                          {copiedKey === `buy_${r.code}` ? <Check size={13} color="#10b981" /> : <Copy size={13} />}
-                        </button>
+                      <div>
+                        <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                          <span style={{
+                            padding: '2px 8px',
+                            borderRadius: 4,
+                            background: r.buyHit ? 'rgba(16, 185, 129, 0.22)' : 'rgba(59, 130, 246, 0.12)',
+                            color: r.buyHit ? '#059669' : '#3b82f6',
+                            fontWeight: 600
+                          }}>
+                            ≤ ¥{r.buyTrigger} ({r.buyPctStr})
+                          </span>
+                          <button
+                            onClick={() => copyText(`buy_${r.code}`, r.buyTrigger)}
+                            title="复制低吸价"
+                            style={{ border: 'none', background: 'transparent', cursor: 'pointer', color: 'hsl(var(--muted-foreground))', padding: 2 }}
+                          >
+                            {copiedKey === `buy_${r.code}` ? <Check size={13} color="#10b981" /> : <Copy size={13} />}
+                          </button>
+                        </div>
+                        {r.buyDistText && (
+                          <div style={{ fontSize: 11, marginTop: 3, fontWeight: (r.buyHit || r.buyNear) ? 700 : 400, color: r.buyHit ? '#059669' : (r.buyNear ? '#d97706' : 'hsl(var(--muted-foreground))') }}>
+                            {r.buyDistText}
+                          </div>
+                        )}
                       </div>
                     )}
                   </td>
