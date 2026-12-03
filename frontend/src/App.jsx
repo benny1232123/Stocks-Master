@@ -23,7 +23,6 @@ import { StatCard, Field, SectionCard, MacroCard } from './components/cards'
 import DailyExpandableList from './components/DailyExpandableList'
 import TradeManager from './components/TradeManager'
 import QuantRescueSection from './components/QuantRescueSection'
-import NewsAiSection from './components/NewsAiSection'
 import FrontierAiSection from './components/FrontierAiSection'
 import { cn } from './lib/utils'
 import { factorTypesOfSource, getFactorTypeColor } from './lib/factorTypes'
@@ -1249,13 +1248,6 @@ function App() {
             >
               📈 策略调度与回测
             </button>
-            <button
-              type="button"
-              className={cn("c-nav-btn", activeView === 'ai' && "active")}
-              onClick={() => { setActiveView('ai'); window.scrollTo({ top: 0, behavior: 'smooth' }) }}
-            >
-              🤖 AI 投研
-            </button>
           </nav>
         </div>
         <div className="command-right">
@@ -1469,17 +1461,6 @@ function App() {
           </div>
         </section>
         </>
-        )}
-        {activeView === 'ai' && (
-        <section id="section-ai" className="page-section">
-          <div className="page-section-head">
-            <div>
-              <h2 className="page-section-title">🤖 智谱 AI 投研早报与深度穿透</h2>
-              <p className="page-section-sub">GLM-4 大模型智能早报 · 市场热点透视 · 交互式 AI 投研助理</p>
-            </div>
-          </div>
-          <NewsAiSection newsSurface={newsSurface} />
-        </section>
         )}
 
         {/* 3. 策略前向回测 (Backtest) */}
