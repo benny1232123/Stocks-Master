@@ -23,7 +23,7 @@ GUEANT_CFG = {
 }
 
 ACK_TOKEN = "sm_rescue_2026"
-ATR_DIFF_THRESHOLD = 0.008  # ATR 变化超过 0.8% 才提醒重新调整
+ATR_DIFF_THRESHOLD = 0.012  # ATR 变化超过 1.2%（或触发幅度变化>=1.0%）才提醒调整
 
 
 def load_dotenv(path: Path) -> None:
@@ -185,11 +185,13 @@ def main() -> int:
             "buy_pct": round(buy_mult * atr * 100, 1),
         }
 
-    pending_file = ROOT / "pending_plan.json"
-    pending_file.write_text(
-        json.dumps({"date": today_str, "atrs": current_atrs, "strategies": current_strategies, "bases": current_bases, "grid": grid_info}, ensure_ascii=False, indent=2),
-        encoding="utf-8",
+    pending_payload = json.dumps(
+        {"date": today_str, "atrs": current_atrs, "strategies": current_strategies, "bases": current_bases, "grid": grid_info},
+        ensure_ascii=False,
+        indent=2,
     )
+    pending_file = ROOT / "pending_plan.json"
+    pending_file.write_text(pending_payload, encoding="utf-8")
 
     ack_file = ROOT / "ack_state.json"
     changed_codes: list[str] = []
@@ -199,15 +201,21 @@ def main() -> int:
         try:
             ack_data = json.loads(ack_file.read_text(encoding="utf-8"))
             ack_atrs = ack_data.get("atrs", {})
-            ack_strats = ack_data.get("strategies", {})
             ack_bases = ack_data.get("bases", {})
+            ack_grid = ack_data.get("grid", {})
             for code in GUEANT_CFG:
                 reasons = []
                 old_atr = float(ack_atrs.get(code, 0.0))
-                if old_atr == 0.0 or abs(current_atrs[code] - old_atr) >= ATR_DIFF_THRESHOLD:
-                    reasons.append("ATR波动率变化")
-                if ack_strats.get(code) and ack_strats.get(code) != current_strategies[code]:
-                    reasons.append(f"策略切换为[{current_strategies[code]}]")
+                old_g = ack_grid.get(code, {})
+                cur_g = grid_info[code]
+                pct_diff = max(
+                    abs(cur_g["sell_pct"] - float(old_g.get("sell_pct", cur_g["sell_pct"]))),
+                    abs(cur_g["buy_pct"] - float(old_g.get("buy_pct", cur_g["buy_pct"]))),
+                )
+                if old_atr == 0.0 or abs(current_atrs[code] - old_atr) >= ATR_DIFF_THRESHOLD or pct_diff >= 1.0:
+                    reasons.append("触发幅度明显变化")
+                if old_g and (bool(old_g.get("no_sell")) != cur_g["no_sell"] or bool(old_g.get("no_buy")) != cur_g["no_buy"]):
+                    reasons.append("买卖开关状态变化")
                 if ack_bases.get(code) and latest_fills.get(code) and abs(float(ack_bases.get(code, 0)) - current_bases[code]) > 0.005:
                     reasons.append("新成交更新基准价")
                 if reasons:
@@ -304,6 +312,7 @@ def main() -> int:
         log_lines=logs,
     )
     if sent:
+        ack_file.write_text(pending_payload, encoding="utf-8")
         print(f"[OK] 收盘确认提醒邮件已发送！报告落盘: {out_html}")
     else:
         print(f"[INFO] 报告落盘: {out_html}；邮件未发: {'; '.join(logs)}")
