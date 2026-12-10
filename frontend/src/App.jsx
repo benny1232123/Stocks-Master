@@ -38,6 +38,7 @@ import OFI_CYCLES from './microstructure_ofi_curves.json'
 import CAUSAL_CYCLES from './causal_event_curves.json'
 import MARL_CYCLES from './multi_agent_rl_curves.json'
 import DD_CONTROL_CYCLES from './drawdown_control_curves.json'
+import DGT_GRID_CYCLES from './dgt_grid_curves.json'
 
 const TIMEFRAME_OPTIONS = [
   { id: 'day', short_name: '日', label: '日频 (近阶段逐日滚动)' },
@@ -1621,6 +1622,23 @@ function App() {
                   </button>
                   <button
                     type="button"
+                    onClick={() => setSelectedStrategyModel('dgt_grid')}
+                    style={{
+                      border: 'none',
+                      cursor: 'pointer',
+                      padding: '5px 11px',
+                      borderRadius: 6,
+                      fontSize: '0.8rem',
+                      fontWeight: selectedStrategyModel === 'dgt_grid' ? 600 : 400,
+                      background: selectedStrategyModel === 'dgt_grid' ? '#0284c7' : 'transparent',
+                      color: selectedStrategyModel === 'dgt_grid' ? '#fff' : 'hsl(var(--muted))',
+                      transition: 'all 0.15s ease'
+                    }}
+                  >
+                    🔄 DGT动态网格 (实盘级)
+                  </button>
+                  <button
+                    type="button"
                     onClick={() => setSelectedStrategyModel('jev_meta')}
                     style={{
                       border: 'none',
@@ -1646,6 +1664,7 @@ function App() {
                     : selectedStrategyModel === 'causal' ? '大模型结构因果推断网络 · 政策与突发利好因果图传导 · 前瞻事件驱动脉冲'
                     : selectedStrategyModel === 'marl' ? '多智能体沙盘博弈 · 纳什均衡最优反应 · 反向收割散户非理性恐慌踩踏'
                     : selectedStrategyModel === 'dd_ctrl' ? 'arXiv:2609.23272 严格因果零未来函数 · 纯510300 ETF+逆回购 · 12%回撤预算动态缩放仓位'
+                    : selectedStrategyModel === 'dgt_grid' ? 'arXiv:2506.11921 严格因果零未来函数 · 动态移位网格+熊市下界风控 · 最大回撤仅-5.06%'
                     : 'Jev底层毫秒级概率仲裁 · 随宏观周期动态调配并排策略权重'}
                 </span>
               </div>
@@ -1696,6 +1715,7 @@ function App() {
                   causal: CAUSAL_CYCLES,
                   marl: MARL_CYCLES,
                   dd_ctrl: DD_CONTROL_CYCLES,
+                  dgt_grid: DGT_GRID_CYCLES,
                   cash_defense: MACRO_CYCLES,
                   jev_meta: JEV_META_CYCLES,
                 }
@@ -1755,6 +1775,7 @@ function App() {
                         { id: 'causal', label: '🧠 因果事件' },
                         { id: 'marl', label: '♟️ 博弈 RL' },
                         { id: 'dd_ctrl', label: '🎯 回撤调制 (arXiv:2609)' },
+                        { id: 'dgt_grid', label: '🔄 DGT动态网格 (arXiv:2506)' },
                         { id: 'jev_meta', label: '⚡ Jev 综合' },
                       ]
                       const rows = STRAT_META.map((m) => {

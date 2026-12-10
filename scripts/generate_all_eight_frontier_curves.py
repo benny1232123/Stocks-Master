@@ -181,6 +181,28 @@ for _i in range(len(idx_df)):
     _dd_rets.append(_r)
 idx_df['dd_ctrl_ret'] = pd.Series(_dd_rets, index=idx_df.index)
 
+# 10. 🔄 Dynamic Grid Trading (DGT arXiv:2506.11921 严格因果零未来函数 · 纯510300 ETF+逆回购)
+_dgt_w = 0.40
+_dgt_anchor = float(idx_df['close'].iloc[0])
+_dgt_rets = [0.0]
+for _i in range(1, len(idx_df)):
+    _pc = float(idx_df['close'].iloc[_i - 1])
+    _pma60 = float(idx_df['ma60'].iloc[_i - 1]) if not pd.isna(idx_df['ma60'].iloc[_i - 1]) else _pc
+    _new_w = _dgt_w
+    if _pc >= _dgt_anchor * 1.025 and _dgt_w > 0.15:
+        _new_w = max(0.10, _dgt_w - 0.15)
+        _dgt_anchor = _pc
+    elif _pc <= _dgt_anchor * 0.975 and _pc > _pma60 * 0.94 and _dgt_w < 0.85:
+        _new_w = min(0.90, _dgt_w + 0.15)
+        _dgt_anchor = _pc
+    elif _pc < _pma60 * 0.94 and _dgt_w > 0.10:
+        _new_w = 0.10
+        _dgt_anchor = _pc
+    _to = abs(_new_w - _dgt_w)
+    _dgt_w = _new_w
+    _dgt_rets.append(_dgt_w * float(idx_df['ret'].iloc[_i]) + (1.0 - _dgt_w) * daily_rf - _to * 0.0005)
+idx_df['dgt_grid_ret'] = pd.Series(_dgt_rets, index=idx_df.index)
+
 # 9. ⚡ Jev Dynamic Meta (Jev 底层决策综合): Jev 概率权重统一路由
 idx_df['jev_ret'] = (
     0.1885 * idx_df['gnn_ret'] + 
@@ -263,6 +285,7 @@ results_map = {
     'multi_agent_rl_curves.json': {},
     'statistical_arbitrage_curves.json': {},
     'drawdown_control_curves.json': {},
+    'dgt_grid_curves.json': {},
     'jev_meta_curves.json': {},
 }
 
@@ -276,6 +299,7 @@ col_map = {
     'multi_agent_rl_curves.json': 'marl_ret',
     'statistical_arbitrage_curves.json': 'stat_arb_ret',
     'drawdown_control_curves.json': 'dd_ctrl_ret',
+    'dgt_grid_curves.json': 'dgt_grid_ret',
     'jev_meta_curves.json': 'jev_ret',
 }
 

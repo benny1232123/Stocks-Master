@@ -50,6 +50,8 @@ export default function FrontierAiSection({ selectedStrategy, onSelectStrategy, 
       world_model: 0.1582,
       microstructure_ofi: 0.1385,
       adaptive_regime: 0.0919,
+      drawdown_control: 0.0850,
+      dgt_grid: 0.0950,
       diffusion_stress: 0.0717,
       multi_agent_rl: 0.0665,
       cash_defense: 0.0441
@@ -155,6 +157,38 @@ export default function FrontierAiSection({ selectedStrategy, onSelectStrategy, 
         sell: '跌破 MA20 先减半，有效跌破 MA60（连续 2 日收盘低于）无条件清仓切入国债逆回购。',
         risk: '多头期 90% 仓位，震荡期 40%，弱势期 0% 空仓防守，最大回撤严控在个位数。',
         fit: '牛熊切换频发、不想天天盯盘的稳健投资者。'
+      }
+    },
+    {
+      id: 'dd_ctrl',
+      key: 'drawdown_control',
+      category: 'defense',
+      name: '回撤调制控制 (arXiv:2609)',
+      icon: ShieldCheck,
+      color: '#0d9488',
+      pct: ((routes.drawdown_control || 0) * 100).toFixed(1),
+      desc: '12% 回撤预算平滑缩放仓位 · 严控极值风险',
+      howTo: {
+        buy: '大盘处于 MA20/MA60 上方时按「1 - 当前回撤 / 12%」平滑计算 510300 ETF 目标仓位，避免一刀切止损。',
+        sell: '随着账户从 252 日高点回撤加深自动减仓换回逆回购；回撤接近 12% 时自动降至空仓防守。',
+        risk: '严格因果零未来函数，2015~2026 实盘级回测最大回撤 -15.58%（大盘 -46.7%）。',
+        fit: '希望在控制回撤的前提下稳健参与宽基 ETF 波段的资金。'
+      }
+    },
+    {
+      id: 'dgt_grid',
+      key: 'dgt_grid',
+      category: 'defense',
+      name: 'DGT 动态移位网格 (arXiv:2506)',
+      icon: LineChart,
+      color: '#0284c7',
+      pct: ((routes.dgt_grid || 0) * 100).toFixed(1),
+      desc: '动态移位网格 + 熊市下界风控 · 最大回撤 -5.06%',
+      howTo: {
+        buy: '以成交锚点为基准，每跌 2.5% 且指数高于 MA60×0.94 时分批低吸 15% 仓位 510300 ETF。',
+        sell: '每涨 2.5% 高抛 15% 仓位并同步上移锚点；若有效跌破 MA60×0.94 立即降仓至 10% 底仓防深套。',
+        risk: '2015~2026 严格零未来函数实盘回测累计 +38.97%、最大回撤仅 -5.06%。',
+        fit: '最适合震荡磨底市、追求极低回撤复利的闲置现金。'
       }
     },
     {
