@@ -50,7 +50,6 @@ export default function FrontierAiSection({ selectedStrategy, onSelectStrategy, 
       world_model: 0.1582,
       microstructure_ofi: 0.1385,
       adaptive_regime: 0.0919,
-      statistical_arbitrage: 0.0820,
       diffusion_stress: 0.0717,
       multi_agent_rl: 0.0665,
       cash_defense: 0.0441
@@ -156,22 +155,6 @@ export default function FrontierAiSection({ selectedStrategy, onSelectStrategy, 
         sell: '跌破 MA20 先减半，有效跌破 MA60（连续 2 日收盘低于）无条件清仓切入国债逆回购。',
         risk: '多头期 90% 仓位，震荡期 40%，弱势期 0% 空仓防守，最大回撤严控在个位数。',
         fit: '牛熊切换频发、不想天天盯盘的稳健投资者。'
-      }
-    },
-    {
-      id: 'stat_arb',
-      key: 'statistical_arbitrage',
-      category: 'defense',
-      name: '统计套利行业中性',
-      icon: LineChart,
-      color: '#0d9488',
-      pct: ((routes.statistical_arbitrage || 0) * 100).toFixed(1),
-      desc: '因子正交去 Beta · 45度平稳向上复利',
-      howTo: {
-        buy: '在同行业内挑选估值/动量偏低、基本面稳健的滞涨股（或超跌龙头）低吸建仓。',
-        sell: '当标的相对行业均值修复超 +5%~+8% 时获利了结，切向下一只低估滞涨标的。',
-        risk: '分散到 2~3 个低相关行业，单股不超总资金 35%，严格回避单边题材妖股。',
-        fit: '指数横盘拉锯、板块快速轮动的磨底震荡市。'
       }
     },
     {
