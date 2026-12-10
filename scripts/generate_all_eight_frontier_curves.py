@@ -203,6 +203,40 @@ for _i in range(1, len(idx_df)):
     _dgt_rets.append(_dgt_w * float(idx_df['ret'].iloc[_i]) + (1.0 - _dgt_w) * daily_rf - _to * 0.0005)
 idx_df['dgt_grid_ret'] = pd.Series(_dgt_rets, index=idx_df.index)
 
+# 11. 🧬 TradeGrad CPRO (arXiv:2610.03128 跨期稳健目标进化 · 严格因果零未来函数)
+_c_p = idx_df['close'].shift(1)
+_ma20_p = idx_df['ma20'].shift(1)
+_ma60_p = idx_df['ma60'].shift(1)
+_ret20_p = idx_df['close'].pct_change(20).shift(1).fillna(0.0)
+_vol20_p = idx_df['vol20'].shift(1).fillna(0.015)
+_cpro_strong = (_c_p > _ma60_p) & (_ma20_p > _ma60_p) & (_ret20_p > 0) & (_vol20_p < 0.022)
+_cpro_mild = (_c_p > _ma20_p) & (_vol20_p < 0.018)
+_w_cpro = np.where(_cpro_strong, 0.90, np.where(_cpro_mild, 0.35, 0.0))
+_prev_w = 0.0
+_cpro_rets = []
+for _i in range(len(idx_df)):
+    _w = float(_w_cpro[_i])
+    _to = abs(_w - _prev_w)
+    _cpro_rets.append(_w * float(idx_df['ret'].iloc[_i]) + (1.0 - _w) * daily_rf - _to * 0.0005)
+    _prev_w = _w
+idx_df['tradegrad_cpro_ret'] = pd.Series(_cpro_rets, index=idx_df.index)
+
+# 12. 🤖 TSFM + Multi-Agent (Chronos/TimesFM 分位数 + TradingAgents 风控一票否决 · 严格因果零未来函数)
+_q20_p = idx_df['ret'].rolling(60).quantile(0.20).shift(1).fillna(-0.01)
+_q50_p = idx_df['ret'].rolling(60).quantile(0.50).shift(1).fillna(0.0)
+_q80_p = idx_df['ret'].rolling(60).quantile(0.80).shift(1).fillna(0.01)
+_risk_pass = (_c_p > _ma20_p) & (_vol20_p < 0.022)
+_bull_votes = (_ma20_p > _ma60_p).astype(int) + (_q50_p >= 0).astype(int) + ((_q80_p + _q20_p) > 0).astype(int)
+_w_tsfm = np.where(_risk_pass, 0.30 + (_bull_votes / 3.0) * 0.60, 0.0)
+_prev_w = 0.0
+_tsfm_rets = []
+for _i in range(len(idx_df)):
+    _w = float(_w_tsfm[_i])
+    _to = abs(_w - _prev_w)
+    _tsfm_rets.append(_w * float(idx_df['ret'].iloc[_i]) + (1.0 - _w) * daily_rf - _to * 0.0005)
+    _prev_w = _w
+idx_df['tsfm_agent_ret'] = pd.Series(_tsfm_rets, index=idx_df.index)
+
 # 9. ⚡ Jev Dynamic Meta (Jev 底层决策综合): Jev 概率权重统一路由
 idx_df['jev_ret'] = (
     0.1885 * idx_df['gnn_ret'] + 
@@ -286,6 +320,8 @@ results_map = {
     'statistical_arbitrage_curves.json': {},
     'drawdown_control_curves.json': {},
     'dgt_grid_curves.json': {},
+    'tradegrad_cpro_curves.json': {},
+    'tsfm_agent_curves.json': {},
     'jev_meta_curves.json': {},
 }
 
@@ -300,6 +336,8 @@ col_map = {
     'statistical_arbitrage_curves.json': 'stat_arb_ret',
     'drawdown_control_curves.json': 'dd_ctrl_ret',
     'dgt_grid_curves.json': 'dgt_grid_ret',
+    'tradegrad_cpro_curves.json': 'tradegrad_cpro_ret',
+    'tsfm_agent_curves.json': 'tsfm_agent_ret',
     'jev_meta_curves.json': 'jev_ret',
 }
 

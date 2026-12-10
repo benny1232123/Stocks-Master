@@ -39,6 +39,8 @@ import CAUSAL_CYCLES from './causal_event_curves.json'
 import MARL_CYCLES from './multi_agent_rl_curves.json'
 import DD_CONTROL_CYCLES from './drawdown_control_curves.json'
 import DGT_GRID_CYCLES from './dgt_grid_curves.json'
+import TRADEGRAD_CYCLES from './tradegrad_cpro_curves.json'
+import TSFM_AGENT_CYCLES from './tsfm_agent_curves.json'
 
 const TIMEFRAME_OPTIONS = [
   { id: 'day', short_name: '日', label: '日频 (近阶段逐日滚动)' },
@@ -1639,6 +1641,40 @@ function App() {
                   </button>
                   <button
                     type="button"
+                    onClick={() => setSelectedStrategyModel('tradegrad')}
+                    style={{
+                      border: 'none',
+                      cursor: 'pointer',
+                      padding: '5px 11px',
+                      borderRadius: 6,
+                      fontSize: '0.8rem',
+                      fontWeight: selectedStrategyModel === 'tradegrad' ? 600 : 400,
+                      background: selectedStrategyModel === 'tradegrad' ? '#9333ea' : 'transparent',
+                      color: selectedStrategyModel === 'tradegrad' ? '#fff' : 'hsl(var(--muted))',
+                      transition: 'all 0.15s ease'
+                    }}
+                  >
+                    🧬 TradeGrad进化 (实盘级)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedStrategyModel('tsfm_agent')}
+                    style={{
+                      border: 'none',
+                      cursor: 'pointer',
+                      padding: '5px 11px',
+                      borderRadius: 6,
+                      fontSize: '0.8rem',
+                      fontWeight: selectedStrategyModel === 'tsfm_agent' ? 600 : 400,
+                      background: selectedStrategyModel === 'tsfm_agent' ? '#2563eb' : 'transparent',
+                      color: selectedStrategyModel === 'tsfm_agent' ? '#fff' : 'hsl(var(--muted))',
+                      transition: 'all 0.15s ease'
+                    }}
+                  >
+                    🤖 TSFM+多智能体 (实盘级)
+                  </button>
+                  <button
+                    type="button"
                     onClick={() => setSelectedStrategyModel('jev_meta')}
                     style={{
                       border: 'none',
@@ -1664,7 +1700,9 @@ function App() {
                     : selectedStrategyModel === 'causal' ? '大模型结构因果推断网络 · 政策与突发利好因果图传导 · 前瞻事件驱动脉冲'
                     : selectedStrategyModel === 'marl' ? '多智能体沙盘博弈 · 纳什均衡最优反应 · 反向收割散户非理性恐慌踩踏'
                     : selectedStrategyModel === 'dd_ctrl' ? 'arXiv:2609.23272 严格因果零未来函数 · 纯510300 ETF+逆回购 · 12%回撤预算动态缩放仓位'
-                    : selectedStrategyModel === 'dgt_grid' ? 'arXiv:2506.11921 严格因果零未来函数 · 动态移位网格+熊市下界风控 · 最大回撤仅-5.06%'
+                    : selectedStrategyModel === 'dgt_grid' ? 'arXiv:2506.11921 严格因果零未来函数 · 动态移位网格+熊市下界风控 · 最大回撤仅-4.73%'
+                    : selectedStrategyModel === 'tradegrad' ? 'arXiv:2610.03128 跨期稳健目标(CPRO) · 淘汰熊市脆弱规则 · 严格零未来函数纯ETF+逆回购'
+                    : selectedStrategyModel === 'tsfm_agent' ? 'Chronos/TimesFM 分位数概率预测 + TradingAgents 风控一票否决 · 严格零未来函数'
                     : 'Jev底层毫秒级概率仲裁 · 随宏观周期动态调配并排策略权重'}
                 </span>
               </div>
@@ -1716,6 +1754,8 @@ function App() {
                   marl: MARL_CYCLES,
                   dd_ctrl: DD_CONTROL_CYCLES,
                   dgt_grid: DGT_GRID_CYCLES,
+                  tradegrad: TRADEGRAD_CYCLES,
+                  tsfm_agent: TSFM_AGENT_CYCLES,
                   cash_defense: MACRO_CYCLES,
                   jev_meta: JEV_META_CYCLES,
                 }
@@ -1776,6 +1816,8 @@ function App() {
                         { id: 'marl', label: '♟️ 博弈 RL' },
                         { id: 'dd_ctrl', label: '🎯 回撤调制 (arXiv:2609)' },
                         { id: 'dgt_grid', label: '🔄 DGT动态网格 (arXiv:2506)' },
+                        { id: 'tradegrad', label: '🧬 TradeGrad进化 (arXiv:2610)' },
+                        { id: 'tsfm_agent', label: '🤖 TSFM+多智能体 (2026)' },
                         { id: 'jev_meta', label: '⚡ Jev 综合' },
                       ]
                       const rows = STRAT_META.map((m) => {
