@@ -37,6 +37,7 @@ import JEV_META_CYCLES from './jev_meta_curves.json'
 import OFI_CYCLES from './microstructure_ofi_curves.json'
 import CAUSAL_CYCLES from './causal_event_curves.json'
 import MARL_CYCLES from './multi_agent_rl_curves.json'
+import DD_CONTROL_CYCLES from './drawdown_control_curves.json'
 
 const TIMEFRAME_OPTIONS = [
   { id: 'day', short_name: '日', label: '日频 (近阶段逐日滚动)' },
@@ -1603,6 +1604,23 @@ function App() {
                   </button>
                   <button
                     type="button"
+                    onClick={() => setSelectedStrategyModel('dd_ctrl')}
+                    style={{
+                      border: 'none',
+                      cursor: 'pointer',
+                      padding: '5px 11px',
+                      borderRadius: 6,
+                      fontSize: '0.8rem',
+                      fontWeight: selectedStrategyModel === 'dd_ctrl' ? 600 : 400,
+                      background: selectedStrategyModel === 'dd_ctrl' ? '#0d9488' : 'transparent',
+                      color: selectedStrategyModel === 'dd_ctrl' ? '#fff' : 'hsl(var(--muted))',
+                      transition: 'all 0.15s ease'
+                    }}
+                  >
+                    🎯 回撤调制 (实盘级)
+                  </button>
+                  <button
+                    type="button"
                     onClick={() => setSelectedStrategyModel('jev_meta')}
                     style={{
                       border: 'none',
@@ -1627,7 +1645,8 @@ function App() {
                     : selectedStrategyModel === 'ofi' ? 'Level-2 逐笔委托买卖订单失衡 (OFI) · 筹码峰突破 · 主力大单吸筹博弈'
                     : selectedStrategyModel === 'causal' ? '大模型结构因果推断网络 · 政策与突发利好因果图传导 · 前瞻事件驱动脉冲'
                     : selectedStrategyModel === 'marl' ? '多智能体沙盘博弈 · 纳什均衡最优反应 · 反向收割散户非理性恐慌踩踏'
-                    : 'Jev底层毫秒级概率仲裁 · 随宏观周期动态调配八大并排策略权重'}
+                    : selectedStrategyModel === 'dd_ctrl' ? 'arXiv:2609.23272 严格因果零未来函数 · 纯510300 ETF+逆回购 · 12%回撤预算动态缩放仓位'
+                    : 'Jev底层毫秒级概率仲裁 · 随宏观周期动态调配并排策略权重'}
                 </span>
               </div>
 
@@ -1676,6 +1695,7 @@ function App() {
                   ofi: OFI_CYCLES,
                   causal: CAUSAL_CYCLES,
                   marl: MARL_CYCLES,
+                  dd_ctrl: DD_CONTROL_CYCLES,
                   cash_defense: MACRO_CYCLES,
                   jev_meta: JEV_META_CYCLES,
                 }
@@ -1734,6 +1754,7 @@ function App() {
                         { id: 'ofi', label: '⚔️ 盘口订单流' },
                         { id: 'causal', label: '🧠 因果事件' },
                         { id: 'marl', label: '♟️ 博弈 RL' },
+                        { id: 'dd_ctrl', label: '🎯 回撤调制 (arXiv:2609)' },
                         { id: 'jev_meta', label: '⚡ Jev 综合' },
                       ]
                       const rows = STRAT_META.map((m) => {
