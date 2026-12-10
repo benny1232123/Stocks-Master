@@ -55,6 +55,8 @@ export default function FrontierAiSection({ selectedStrategy, onSelectStrategy, 
       dgt_grid: 0.0950,
       tradegrad_cpro: 0.0900,
       tsfm_agent: 0.0850,
+      conformal_kelly: 0.0950,
+      etf_rotation: 0.1200,
       diffusion_stress: 0.0717,
       multi_agent_rl: 0.0665,
       cash_defense: 0.0441
@@ -224,6 +226,38 @@ export default function FrontierAiSection({ selectedStrategy, onSelectStrategy, 
         sell: '只要大盘跌破 MA20 或波动率超限，风控 Agent 直接触发一票否决，全仓退回逆回购。',
         risk: '严格零未来函数实盘回测累计 +19.55%，最大回撤 -23.43%（大盘 -46.7%）。',
         fit: '看重概率分布预测与多角色风控投票的稳健波段资金。'
+      }
+    },
+    {
+      id: 'conformal_kelly',
+      key: 'conformal_kelly',
+      category: 'defense',
+      name: '保形凯利仓位 (arXiv:2608)',
+      icon: Sliders,
+      color: '#0f766e',
+      pct: ((routes.conformal_kelly || 0) * 100).toFixed(1),
+      desc: '保形预测区间缩放凯利仓位 · 最大回撤 -10.66%',
+      howTo: {
+        buy: '用 60 日保形区间宽度(q90-q10)的平方反比缩放凯利仓位：区间窄且 MA20 向上时加仓，最宽时缩仓。',
+        sell: '一旦跌破 MA20 或 20 日均值转负立刻清仓切回逆回购。',
+        risk: '2015~2026 严格零未来函数实盘回测累计 +88.39%，最大回撤仅 -10.66%（夏普 0.39）。',
+        fit: '希望用科学公式动态控制 510300 仓位比例的稳健资金。'
+      }
+    },
+    {
+      id: 'etf_rotation',
+      key: 'etf_rotation',
+      category: 'trend',
+      name: '多资产 ETF 动量轮动 (实盘级)',
+      icon: TrendingUp,
+      color: '#d97706',
+      pct: ((routes.etf_rotation || 0) * 100).toFixed(1),
+      desc: '沪深300/创业板/红利/黄金/逆回购 动量轮动 · +442.7%',
+      howTo: {
+        buy: '每日对比 510300(沪深300)、159915(创业板)、510880(红利)、518880(黄金) 近20日涨幅，买入排名第1且站上 MA20 的 ETF。',
+        sell: '一旦有另一只 ETF 动量反超，或全部 4 只均跌破 MA20/20日涨幅为负，则切换卖出换回逆回购。',
+        risk: '免印花税、一手几百元即可买，2015~2026 严格零未来函数实盘回测 +442.73%（年化 +15.83%）。',
+        fit: '最适合 ¥3,000~¥10,000 小资金直接实战的多资产顺势轮动策略。'
       }
     },
     {

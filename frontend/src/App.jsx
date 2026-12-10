@@ -41,6 +41,8 @@ import DD_CONTROL_CYCLES from './drawdown_control_curves.json'
 import DGT_GRID_CYCLES from './dgt_grid_curves.json'
 import TRADEGRAD_CYCLES from './tradegrad_cpro_curves.json'
 import TSFM_AGENT_CYCLES from './tsfm_agent_curves.json'
+import CONFORMAL_KELLY_CYCLES from './conformal_kelly_curves.json'
+import ETF_ROTATION_CYCLES from './etf_rotation_curves.json'
 
 const TIMEFRAME_OPTIONS = [
   { id: 'day', short_name: '日', label: '日频 (近阶段逐日滚动)' },
@@ -1675,6 +1677,40 @@ function App() {
                   </button>
                   <button
                     type="button"
+                    onClick={() => setSelectedStrategyModel('conformal_kelly')}
+                    style={{
+                      border: 'none',
+                      cursor: 'pointer',
+                      padding: '5px 11px',
+                      borderRadius: 6,
+                      fontSize: '0.8rem',
+                      fontWeight: selectedStrategyModel === 'conformal_kelly' ? 600 : 400,
+                      background: selectedStrategyModel === 'conformal_kelly' ? '#0f766e' : 'transparent',
+                      color: selectedStrategyModel === 'conformal_kelly' ? '#fff' : 'hsl(var(--muted))',
+                      transition: 'all 0.15s ease'
+                    }}
+                  >
+                    📐 保形凯利 (实盘级)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedStrategyModel('etf_rotation')}
+                    style={{
+                      border: 'none',
+                      cursor: 'pointer',
+                      padding: '5px 11px',
+                      borderRadius: 6,
+                      fontSize: '0.8rem',
+                      fontWeight: selectedStrategyModel === 'etf_rotation' ? 600 : 400,
+                      background: selectedStrategyModel === 'etf_rotation' ? '#d97706' : 'transparent',
+                      color: selectedStrategyModel === 'etf_rotation' ? '#fff' : 'hsl(var(--muted))',
+                      transition: 'all 0.15s ease'
+                    }}
+                  >
+                    🔁 多资产ETF轮动 (实盘级)
+                  </button>
+                  <button
+                    type="button"
                     onClick={() => setSelectedStrategyModel('jev_meta')}
                     style={{
                       border: 'none',
@@ -1703,6 +1739,8 @@ function App() {
                     : selectedStrategyModel === 'dgt_grid' ? 'arXiv:2506.11921 严格因果零未来函数 · 动态移位网格+熊市下界风控 · 最大回撤仅-4.73%'
                     : selectedStrategyModel === 'tradegrad' ? 'arXiv:2610.03128 跨期稳健目标(CPRO) · 淘汰熊市脆弱规则 · 严格零未来函数纯ETF+逆回购'
                     : selectedStrategyModel === 'tsfm_agent' ? 'Chronos/TimesFM 分位数概率预测 + TradingAgents 风控一票否决 · 严格零未来函数'
+                    : selectedStrategyModel === 'conformal_kelly' ? 'arXiv:2608.03168 保形预测区间宽度动态缩放分数凯利仓位 · 严格零未来函数'
+                    : selectedStrategyModel === 'etf_rotation' ? '沪深300(510300)+创业板(159915)+红利(510880)+黄金(518880)+逆回购 20日动量轮动 · 严格零未来函数'
                     : 'Jev底层毫秒级概率仲裁 · 随宏观周期动态调配并排策略权重'}
                 </span>
               </div>
@@ -1756,6 +1794,8 @@ function App() {
                   dgt_grid: DGT_GRID_CYCLES,
                   tradegrad: TRADEGRAD_CYCLES,
                   tsfm_agent: TSFM_AGENT_CYCLES,
+                  conformal_kelly: CONFORMAL_KELLY_CYCLES,
+                  etf_rotation: ETF_ROTATION_CYCLES,
                   cash_defense: MACRO_CYCLES,
                   jev_meta: JEV_META_CYCLES,
                 }
@@ -1818,6 +1858,8 @@ function App() {
                         { id: 'dgt_grid', label: '🔄 DGT动态网格 (arXiv:2506)' },
                         { id: 'tradegrad', label: '🧬 TradeGrad进化 (arXiv:2610)' },
                         { id: 'tsfm_agent', label: '🤖 TSFM+多智能体 (2026)' },
+                        { id: 'conformal_kelly', label: '📐 保形凯利 (arXiv:2608)' },
+                        { id: 'etf_rotation', label: '🔁 多资产ETF轮动 (实盘级)' },
                         { id: 'jev_meta', label: '⚡ Jev 综合' },
                       ]
                       const rows = STRAT_META.map((m) => {
