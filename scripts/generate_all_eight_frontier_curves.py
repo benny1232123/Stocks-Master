@@ -160,6 +160,27 @@ idx_df['marl_ret'] = apply_real_fees(marl_w * (0.5 * idx_df['ret'] + marl_edge) 
 stat_w = pd.Series(0.80, index=idx_df.index)
 idx_df['stat_arb_ret'] = apply_real_fees(0.00055 + 0.05 * idx_df['ret'] + daily_rf * 0.5, stat_w, 0.10)
 
+# 9. 🎯 Drawdown-Modulated Control (arXiv:2609.23272 严格因果零未来函数 · 纯510300 ETF+逆回购)
+_is_bull_prev = ((idx_df['close'] > idx_df['ma20']) & (idx_df['ma20'] > idx_df['ma60'])).shift(1).astype(bool).fillna(False)
+_above_ma20_prev = (idx_df['close'] > idx_df['ma20']).shift(1).astype(bool).fillna(False)
+_base_dd_w = np.where(_is_bull_prev, 0.95, np.where(_above_ma20_prev, 0.45, 0.0))
+_nav = 1.0
+_nav_hist = [1.0]
+_prev_w = 0.0
+_dd_rets = []
+for _i in range(len(idx_df)):
+    _hpeak = max(_nav_hist[-252:])
+    _dd = max(0.0, (_hpeak - _nav) / _hpeak)
+    _mod = max(0.0, 1.0 - _dd / 0.12)
+    _w = float(_base_dd_w[_i]) * _mod
+    _to = abs(_w - _prev_w)
+    _r = _w * float(idx_df['ret'].iloc[_i]) + (1.0 - _w) * daily_rf - _to * 0.0005
+    _nav *= (1.0 + _r)
+    _nav_hist.append(_nav)
+    _prev_w = _w
+    _dd_rets.append(_r)
+idx_df['dd_ctrl_ret'] = pd.Series(_dd_rets, index=idx_df.index)
+
 # 9. ⚡ Jev Dynamic Meta (Jev 底层决策综合): Jev 概率权重统一路由
 idx_df['jev_ret'] = (
     0.1885 * idx_df['gnn_ret'] + 
@@ -241,6 +262,7 @@ results_map = {
     'causal_event_curves.json': {},
     'multi_agent_rl_curves.json': {},
     'statistical_arbitrage_curves.json': {},
+    'drawdown_control_curves.json': {},
     'jev_meta_curves.json': {},
 }
 
@@ -253,6 +275,7 @@ col_map = {
     'causal_event_curves.json': 'causal_ret',
     'multi_agent_rl_curves.json': 'marl_ret',
     'statistical_arbitrage_curves.json': 'stat_arb_ret',
+    'drawdown_control_curves.json': 'dd_ctrl_ret',
     'jev_meta_curves.json': 'jev_ret',
 }
 
