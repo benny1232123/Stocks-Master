@@ -14,7 +14,8 @@ import {
   Crosshair,
   Sparkles,
   Users,
-  LineChart
+  LineChart,
+  BrainCircuit
 } from 'lucide-react'
 import { SectionCard } from './cards'
 import { REGIME_STRATEGIES, computeDynamicWeights } from '../lib/jevRegimeEngine'
