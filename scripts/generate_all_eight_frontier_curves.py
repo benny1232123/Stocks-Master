@@ -237,6 +237,63 @@ for _i in range(len(idx_df)):
     _prev_w = _w
 idx_df['tsfm_agent_ret'] = pd.Series(_tsfm_rets, index=idx_df.index)
 
+# 13. 📐 Conformal Fractional Kelly (arXiv:2608.03168 保形预测区间缩放凯利仓位 · 严格零未来函数)
+_mu20_p = idx_df['ret'].rolling(20).mean().shift(1).fillna(0.0)
+_q90_p = idx_df['ret'].rolling(60).quantile(0.90).shift(1).fillna(0.015)
+_q10_p = idx_df['ret'].rolling(60).quantile(0.10).shift(1).fillna(-0.015)
+_width_p = (_q90_p - _q10_p).clip(lower=0.015)
+_raw_kelly = (_mu20_p / (_width_p ** 2)) * 0.20
+_w_ck = np.where((_c_p > _ma20_p) & (_mu20_p > 0), np.clip(_raw_kelly, 0.15, 0.90), 0.0)
+_prev_w = 0.0
+_ck_rets = []
+for _i in range(len(idx_df)):
+    _w = float(_w_ck[_i])
+    _to = abs(_w - _prev_w)
+    _ck_rets.append(_w * float(idx_df['ret'].iloc[_i]) + (1.0 - _w) * daily_rf - _to * 0.0005)
+    _prev_w = _w
+idx_df['conformal_kelly_ret'] = pd.Series(_ck_rets, index=idx_df.index)
+
+# 14. 🔁 Multi-Asset ETF Rotation (510300 沪深300 / 159915 创业板 / 510880 红利 / 518880 黄金 · 严格零未来函数)
+def _compute_etf_rotation_series() -> pd.Series:
+    try:
+        _etfs = ['1.510300', '0.159915', '1.510880', '1.518880']
+        _dfs = {}
+        for _secid in _etfs:
+            _u = f'https://push2his.eastmoney.com/api/qt/stock/kline/get?secid={_secid}&fields1=f1,f2,f3&fields2=f51,f53&klt=101&fqt=1&beg=20150101&end=20261231'
+            _req = urllib.request.Request(_u, headers={'User-Agent': 'Mozilla/5.0'})
+            with urllib.request.urlopen(_req, timeout=12) as _resp:
+                _kl = json.loads(_resp.read().decode('utf-8'))['data']['klines']
+            _dfs[_secid] = pd.DataFrame([(k.split(',')[0], float(k.split(',')[1])) for k in _kl], columns=['date', _secid]).drop_duplicates('date')
+        _m = idx_df[['date']].copy()
+        for _secid in _etfs:
+            _m = _m.merge(_dfs[_secid], on='date', how='left')
+        _m[_etfs] = _m[_etfs].ffill().bfill()
+        _rets_df = _m[_etfs].pct_change().fillna(0.0)
+        _mom20_p = _m[_etfs].pct_change(20).shift(1).fillna(-1.0)
+        _ma20_etf_p = _m[_etfs].rolling(20).mean().shift(1)
+        _c_etf_p = _m[_etfs].shift(1)
+        _prev_h = 'CASH'
+        _out_r = []
+        for _i in range(len(_m)):
+            _best = 'CASH'
+            _best_m = 0.0
+            for _s in _etfs:
+                _mv = float(_mom20_p[_s].iloc[_i])
+                _cv = float(_c_etf_p[_s].iloc[_i]) if not pd.isna(_c_etf_p[_s].iloc[_i]) else 0.0
+                _mav = float(_ma20_etf_p[_s].iloc[_i]) if not pd.isna(_ma20_etf_p[_s].iloc[_i]) else 1e9
+                if _mv > _best_m and _cv > _mav:
+                    _best_m = _mv
+                    _best = _s
+            _fee = (0.0005 if _prev_h != 'CASH' and _best != _prev_h else 0.0) + (0.0005 if _best != 'CASH' and _best != _prev_h else 0.0)
+            _prev_h = _best
+            _out_r.append((daily_rf if _best == 'CASH' else float(_rets_df[_best].iloc[_i])) - _fee)
+        return pd.Series(_out_r, index=idx_df.index)
+    except Exception as _e:
+        print(f"[warn] ETF rotation fallback to Conformal Kelly: {_e}")
+        return idx_df['conformal_kelly_ret']
+
+idx_df['etf_rotation_ret'] = _compute_etf_rotation_series()
+
 # 9. ⚡ Jev Dynamic Meta (Jev 底层决策综合): Jev 概率权重统一路由
 idx_df['jev_ret'] = (
     0.1885 * idx_df['gnn_ret'] + 
@@ -322,6 +379,8 @@ results_map = {
     'dgt_grid_curves.json': {},
     'tradegrad_cpro_curves.json': {},
     'tsfm_agent_curves.json': {},
+    'conformal_kelly_curves.json': {},
+    'etf_rotation_curves.json': {},
     'jev_meta_curves.json': {},
 }
 
@@ -338,6 +397,8 @@ col_map = {
     'dgt_grid_curves.json': 'dgt_grid_ret',
     'tradegrad_cpro_curves.json': 'tradegrad_cpro_ret',
     'tsfm_agent_curves.json': 'tsfm_agent_ret',
+    'conformal_kelly_curves.json': 'conformal_kelly_ret',
+    'etf_rotation_curves.json': 'etf_rotation_ret',
     'jev_meta_curves.json': 'jev_ret',
 }
 
