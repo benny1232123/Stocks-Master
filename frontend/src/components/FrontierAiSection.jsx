@@ -52,6 +52,8 @@ export default function FrontierAiSection({ selectedStrategy, onSelectStrategy, 
       adaptive_regime: 0.0919,
       drawdown_control: 0.0850,
       dgt_grid: 0.0950,
+      tradegrad_cpro: 0.0900,
+      tsfm_agent: 0.0850,
       diffusion_stress: 0.0717,
       multi_agent_rl: 0.0665,
       cash_defense: 0.0441
@@ -183,12 +185,44 @@ export default function FrontierAiSection({ selectedStrategy, onSelectStrategy, 
       icon: LineChart,
       color: '#0284c7',
       pct: ((routes.dgt_grid || 0) * 100).toFixed(1),
-      desc: '动态移位网格 + 熊市下界风控 · 最大回撤 -5.06%',
+      desc: '动态移位网格 + 熊市下界风控 · 最大回撤 -4.73%',
       howTo: {
         buy: '以成交锚点为基准，每跌 2.5% 且指数高于 MA60×0.94 时分批低吸 15% 仓位 510300 ETF。',
         sell: '每涨 2.5% 高抛 15% 仓位并同步上移锚点；若有效跌破 MA60×0.94 立即降仓至 10% 底仓防深套。',
-        risk: '2015~2026 严格零未来函数实盘回测累计 +38.97%、最大回撤仅 -5.06%。',
+        risk: '2015~2026 严格零未来函数实盘回测累计 +34.52%、最大回撤仅 -4.73%。',
         fit: '最适合震荡磨底市、追求极低回撤复利的闲置现金。'
+      }
+    },
+    {
+      id: 'tradegrad',
+      key: 'tradegrad_cpro',
+      category: 'trend',
+      name: 'TradeGrad 跨期进化 (arXiv:2610)',
+      icon: Sparkles,
+      color: '#9333ea',
+      pct: ((routes.tradegrad_cpro || 0) * 100).toFixed(1),
+      desc: '跨期稳健目标(CPRO) · 淘汰熊市脆弱规则',
+      howTo: {
+        buy: '严格要求 MA20 > MA60、20日动量为正且波动率低于 2.2%（四重门控全过）才打入 90% 仓位 510300 ETF。',
+        sell: '任一跨期稳健门控失效立刻降仓或切入逆回购，拒绝在弱势震荡期反复挨耳光。',
+        risk: '严格零未来函数实盘回测累计 +36.02%（大盘 +14.54%），最大回撤 -23.30%。',
+        fit: '追求跨牛熊周期稳健性、宁可少做也要过滤垃圾行情的资金。'
+      }
+    },
+    {
+      id: 'tsfm_agent',
+      key: 'tsfm_agent',
+      category: 'trend',
+      name: 'TSFM + 多智能体风控 (2026)',
+      icon: BrainCircuit,
+      color: '#2563eb',
+      pct: ((routes.tsfm_agent || 0) * 100).toFixed(1),
+      desc: '时序分位数预测 + TradingAgents 风控一票否决',
+      howTo: {
+        buy: '先由时序分位数层计算 60 日上下分位(q20/q50/q80)偏移，再由趋势与风控 Agent 投票决定 30%~90% 仓位。',
+        sell: '只要大盘跌破 MA20 或波动率超限，风控 Agent 直接触发一票否决，全仓退回逆回购。',
+        risk: '严格零未来函数实盘回测累计 +19.55%，最大回撤 -23.43%（大盘 -46.7%）。',
+        fit: '看重概率分布预测与多角色风控投票的稳健波段资金。'
       }
     },
     {
