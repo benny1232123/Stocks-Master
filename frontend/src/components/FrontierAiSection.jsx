@@ -57,6 +57,9 @@ export default function FrontierAiSection({ selectedStrategy, onSelectStrategy, 
       tsfm_agent: 0.0850,
       conformal_kelly: 0.0950,
       etf_rotation: 0.1200,
+      trendfolios: 0.1100,
+      lrev_reversion: 0.0850,
+      cvar_tail: 0.0850,
       diffusion_stress: 0.0717,
       multi_agent_rl: 0.0665,
       cash_defense: 0.0441
@@ -252,12 +255,60 @@ export default function FrontierAiSection({ selectedStrategy, onSelectStrategy, 
       icon: TrendingUp,
       color: '#d97706',
       pct: ((routes.etf_rotation || 0) * 100).toFixed(1),
-      desc: '沪深300/创业板/红利/黄金/逆回购 动量轮动 · +442.7%',
+      desc: '沪深300/创业板/红利/黄金/逆回购 动量轮动 · +506.4%',
       howTo: {
         buy: '每日对比 510300(沪深300)、159915(创业板)、510880(红利)、518880(黄金) 近20日涨幅，买入排名第1且站上 MA20 的 ETF。',
         sell: '一旦有另一只 ETF 动量反超，或全部 4 只均跌破 MA20/20日涨幅为负，则切换卖出换回逆回购。',
-        risk: '免印花税、一手几百元即可买，2015~2026 严格零未来函数实盘回测 +442.73%（年化 +15.83%）。',
+        risk: '免印花税、一手几百元即可买，2015~2026 严格零未来函数实盘回测 +506.40%（年化 +16.95%）。',
         fit: '最适合 ¥3,000~¥10,000 小资金直接实战的多资产顺势轮动策略。'
+      }
+    },
+    {
+      id: 'trendfolios',
+      key: 'trendfolios',
+      category: 'trend',
+      name: 'TrendFolios 趋势风险平价 (2025)',
+      icon: TrendingUp,
+      color: '#059669',
+      pct: ((routes.trendfolios || 0) * 100).toFixed(1),
+      desc: '多资产趋势 × 波动率倒数平价 · 最大回撤 -23.22%',
+      howTo: {
+        buy: '在同时满足收盘 > MA20 且 20日涨幅 > 0 的 ETF 中，按 1/波动率 分配权重（高波少配、低波多配，单只上限 45%）。',
+        sell: '任一 ETF 跌破 MA20 立即归零切回逆回购，不再单押单一标的扛波动。',
+        risk: '2015~2026 严格零未来函数实盘回测 +132.52%（年化 +7.61%），最大回撤仅 -23.22%（夏普 0.43）。',
+        fit: '想把单押 ETF 的 -33% 回撤压得更稳的中线配置资金。'
+      }
+    },
+    {
+      id: 'lrev',
+      key: 'lrev_reversion',
+      category: 'defense',
+      name: 'LREV 波动率过滤均值回归 (2026)',
+      icon: ShieldCheck,
+      color: '#4f46e5',
+      pct: ((routes.lrev_reversion || 0) * 100).toFixed(1),
+      desc: '纯多头低吸反弹 · LREV 过滤结构性暴跌 · 最大回撤 -11.20%',
+      howTo: {
+        buy: '仅当 5日/20日波动率比 < 1.35（非恐慌突变期）、RSI14 < 38 且指数高于 MA60×0.94 时，低吸 65% 仓位 510300 ETF。',
+        sell: '反弹至 RSI14 > 58 止盈卖出；若波动率比突发飙升 ≥ 1.50，立刻停止接飞刀并清仓。',
+        risk: '2015~2026 严格零未来函数实盘回测 +58.47%，最大回撤仅 -11.20%。',
+        fit: '震荡市想抄底做短线反弹、但怕接在半山腰飞刀上的资金。'
+      }
+    },
+    {
+      id: 'cvar_tail',
+      key: 'cvar_tail',
+      category: 'defense',
+      name: 'CVaR 双层尾部风控 (2026)',
+      icon: ShieldAlert,
+      color: '#dc2626',
+      pct: ((routes.cvar_tail || 0) * 100).toFixed(1),
+      desc: '突发跳空减半 + 均线破位切黄金/逆回购 · 最大回撤 -20.72%',
+      howTo: {
+        buy: '沪深300(510300) 与 红利(510880) 站上 MA20 时各配 45%，其余仓位若黄金 ETF(518880) 走强则配最高 35% 黄金对冲。',
+        sell: '第一层：单日跌超 2% 或短波飙升 1.45x 立刻减半；第二层：跌破 MA20 无条件清仓切黄金或逆回购。',
+        risk: '2015~2026 严格零未来函数实盘回测 +61.67%，最大回撤 -20.72%（大盘 -46.7%）。',
+        fit: '既怕突然黑天鹅跳空、又怕长期阴跌的保守防守型资金。'
       }
     },
     {
