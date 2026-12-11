@@ -1,0 +1,7 @@
+{
+ "storage_backend": "supabase",
+ "supabase_configured": true,
+ "api_auth": "disabled(仅本机回环可调用写接口；公网需配置 API_AUTH_TOKEN)",
+ "backend_commit": null,
+ "lite_mode": false
+}

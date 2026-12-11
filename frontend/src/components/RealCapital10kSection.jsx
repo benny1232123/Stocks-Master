@@ -62,8 +62,8 @@ export default function RealCapital10kSection({ data, capitalBase = 10000, activ
     : ''
 
   const tfLabels = [
-    { key: 'day', label: '日 (近10日独立建仓)' },
     { key: 'week', label: '周 (近5日独立建仓)' },
+    { key: 'day', label: '双周 (近10日独立建仓)' },
     { key: 'month', label: '月 (近1月独立建仓)' },
     { key: 'quarter', label: '季 (近1季独立建仓)' },
     { key: 'year', label: '年 (近1年独立建仓)' },

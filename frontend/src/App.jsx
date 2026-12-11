@@ -48,8 +48,8 @@ import LREV_CYCLES from './lrev_reversion_curves.json'
 import CVAR_TAIL_CYCLES from './cvar_tail_curves.json'
 
 const TIMEFRAME_OPTIONS = [
-  { id: 'day', short_name: '日', label: '日频 (近阶段逐日滚动)' },
-  { id: 'week', short_name: '周', label: '周度 (近1周实盘区间)' },
+  { id: 'week', short_name: '周', label: '周度 (近5日实盘区间)' },
+  { id: 'day', short_name: '双周', label: '双周 (近10日实盘区间)' },
   { id: 'month', short_name: '月', label: '月度 (近1月实盘区间)' },
   { id: 'quarter', short_name: '季', label: '季度 (近1季滚动区间)' },
   { id: 'year', short_name: '年', label: '年度 (近1年年度表现)' },

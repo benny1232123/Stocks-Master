@@ -465,8 +465,8 @@ export default function QuantRescueSection({ jevLive, activeRegime, refreshTick 
   const rawSeries = currentStockData.series || []
 
   const periodRanges = [
-    { id: 'day', label: '日', title: '日频 (近10个交易日)', count: 10 },
-    { id: 'week', label: '周', title: '周度 (近1周5个交易日)', count: 5 },
+    { id: 'week', label: '周', title: '周度 (近5个交易日)', count: 5 },
+    { id: 'day', label: '双周', title: '双周 (近10个交易日)', count: 10 },
     { id: 'month', label: '月', title: '月度 (近1月22个交易日)', count: 22 },
     { id: 'quarter', label: '季', title: '季度 (近1季66个交易日)', count: 66 },
     { id: 'year', label: '年', title: '年度 (近1年250个交易日)', count: 250 },

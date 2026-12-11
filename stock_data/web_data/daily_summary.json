@@ -1,29 +1,292 @@
 {
- "count": 30,
- "lookback": 30,
- "completed_count": 29,
- "avg_return": -0.51,
- "median_return": -0.72,
- "avg_drawdown": -1.2,
- "median_drawdown": -1.09,
- "avg_win_rate": 52.2,
- "median_win_rate": 40.0,
- "avg_sharpe": -0.41,
- "total_trades": 2722,
- "positive_days": 10,
- "positive_ratio": 34.5,
- "avg_hold_days": 11.3,
- "best_day": {
-  "date": "20260915",
-  "return": 2.27
- },
- "worst_day": {
-  "date": "20260901",
-  "return": -2.02
- },
- "benchmark_name": "沪深300",
- "benchmark_return": -1.66,
- "excess_return": 1.15,
- "excluded_trades": 0,
- "avg_trade_return": 0.41
+  "count": 30,
+  "lookback": 30,
+  "completed_count": 29,
+  "curve": [
+    {
+      "date": "2026-08-17",
+      "strategy_nav": 1.0002,
+      "benchmark_nav": 0.9977,
+      "strategy_return": 0.02,
+      "benchmark_return": -0.23,
+      "excess_return": 0.25,
+      "batch_return": 0.19
+    },
+    {
+      "date": "2026-08-18",
+      "strategy_nav": 1.0003,
+      "benchmark_nav": 0.9956,
+      "strategy_return": 0.03,
+      "benchmark_return": -0.44,
+      "excess_return": 0.47,
+      "batch_return": 0.22
+    },
+    {
+      "date": "2026-08-19",
+      "strategy_nav": 1.0029,
+      "benchmark_nav": 0.9963,
+      "strategy_return": 0.29,
+      "benchmark_return": -0.37,
+      "excess_return": 0.66,
+      "batch_return": 3.03
+    },
+    {
+      "date": "2026-08-20",
+      "strategy_nav": 1.0043,
+      "benchmark_nav": 0.9966,
+      "strategy_return": 0.43,
+      "benchmark_return": -0.34,
+      "excess_return": 0.77,
+      "batch_return": 1.67
+    },
+    {
+      "date": "2026-08-21",
+      "strategy_nav": 1.0043,
+      "benchmark_nav": 0.9953,
+      "strategy_return": 0.43,
+      "benchmark_return": -0.47,
+      "excess_return": 0.9,
+      "batch_return": 0.09
+    },
+    {
+      "date": "2026-08-24",
+      "strategy_nav": 1.0047,
+      "benchmark_nav": 0.9951,
+      "strategy_return": 0.47,
+      "benchmark_return": -0.49,
+      "excess_return": 0.96,
+      "batch_return": 0.38
+    },
+    {
+      "date": "2026-08-25",
+      "strategy_nav": 1.005,
+      "benchmark_nav": 0.995,
+      "strategy_return": 0.5,
+      "benchmark_return": -0.5,
+      "excess_return": 1.0,
+      "batch_return": 0.4
+    },
+    {
+      "date": "2026-08-26",
+      "strategy_nav": 1.0054,
+      "benchmark_nav": 0.9947,
+      "strategy_return": 0.54,
+      "benchmark_return": -0.53,
+      "excess_return": 1.07,
+      "batch_return": 0.46
+    },
+    {
+      "date": "2026-08-27",
+      "strategy_nav": 1.0054,
+      "benchmark_nav": 0.9934,
+      "strategy_return": 0.54,
+      "benchmark_return": -0.66,
+      "excess_return": 1.2,
+      "batch_return": 0.0
+    },
+    {
+      "date": "2026-08-28",
+      "strategy_nav": 1.0055,
+      "benchmark_nav": 0.9928,
+      "strategy_return": 0.55,
+      "benchmark_return": -0.72,
+      "excess_return": 1.27,
+      "batch_return": 0.15
+    },
+    {
+      "date": "2026-08-31",
+      "strategy_nav": 1.0057,
+      "benchmark_nav": 0.9907,
+      "strategy_return": 0.57,
+      "benchmark_return": -0.93,
+      "excess_return": 1.5,
+      "batch_return": 0.29
+    },
+    {
+      "date": "2026-09-01",
+      "strategy_nav": 1.0057,
+      "benchmark_nav": 0.9889,
+      "strategy_return": 0.57,
+      "benchmark_return": -1.11,
+      "excess_return": 1.68,
+      "batch_return": -0.0
+    },
+    {
+      "date": "2026-09-02",
+      "strategy_nav": 1.0058,
+      "benchmark_nav": 0.9877,
+      "strategy_return": 0.58,
+      "benchmark_return": -1.23,
+      "excess_return": 1.81,
+      "batch_return": 0.08
+    },
+    {
+      "date": "2026-09-03",
+      "strategy_nav": 1.0061,
+      "benchmark_nav": 0.9858,
+      "strategy_return": 0.61,
+      "benchmark_return": -1.42,
+      "excess_return": 2.03,
+      "batch_return": 0.33
+    },
+    {
+      "date": "2026-09-04",
+      "strategy_nav": 1.0063,
+      "benchmark_nav": 0.9846,
+      "strategy_return": 0.63,
+      "benchmark_return": -1.54,
+      "excess_return": 2.17,
+      "batch_return": 0.29
+    },
+    {
+      "date": "2026-09-07",
+      "strategy_nav": 1.0064,
+      "benchmark_nav": 0.9834,
+      "strategy_return": 0.64,
+      "benchmark_return": -1.66,
+      "excess_return": 2.3,
+      "batch_return": 0.03
+    },
+    {
+      "date": "2026-09-08",
+      "strategy_nav": 1.0064,
+      "benchmark_nav": 0.9825,
+      "strategy_return": 0.64,
+      "benchmark_return": -1.75,
+      "excess_return": 2.39,
+      "batch_return": 0.0
+    },
+    {
+      "date": "2026-09-09",
+      "strategy_nav": 1.0064,
+      "benchmark_nav": 0.9819,
+      "strategy_return": 0.64,
+      "benchmark_return": -1.81,
+      "excess_return": 2.45,
+      "batch_return": 0.0
+    },
+    {
+      "date": "2026-09-10",
+      "strategy_nav": 1.0066,
+      "benchmark_nav": 0.9818,
+      "strategy_return": 0.66,
+      "benchmark_return": -1.82,
+      "excess_return": 2.48,
+      "batch_return": 0.23
+    },
+    {
+      "date": "2026-09-11",
+      "strategy_nav": 1.0067,
+      "benchmark_nav": 0.9819,
+      "strategy_return": 0.67,
+      "benchmark_return": -1.81,
+      "excess_return": 2.48,
+      "batch_return": 0.21
+    },
+    {
+      "date": "2026-09-14",
+      "strategy_nav": 1.0067,
+      "benchmark_nav": 0.9812,
+      "strategy_return": 0.67,
+      "benchmark_return": -1.88,
+      "excess_return": 2.55,
+      "batch_return": 0.02
+    },
+    {
+      "date": "2026-09-15",
+      "strategy_nav": 1.0073,
+      "benchmark_nav": 0.981,
+      "strategy_return": 0.73,
+      "benchmark_return": -1.9,
+      "excess_return": 2.63,
+      "batch_return": 0.64
+    },
+    {
+      "date": "2026-09-16",
+      "strategy_nav": 1.0076,
+      "benchmark_nav": 0.9785,
+      "strategy_return": 0.76,
+      "benchmark_return": -2.15,
+      "excess_return": 2.91,
+      "batch_return": 0.43
+    },
+    {
+      "date": "2026-09-17",
+      "strategy_nav": 1.0081,
+      "benchmark_nav": 0.9764,
+      "strategy_return": 0.81,
+      "benchmark_return": -2.36,
+      "excess_return": 3.17,
+      "batch_return": 0.6
+    },
+    {
+      "date": "2026-09-18",
+      "strategy_nav": 1.0084,
+      "benchmark_nav": 0.9732,
+      "strategy_return": 0.84,
+      "benchmark_return": -2.68,
+      "excess_return": 3.52,
+      "batch_return": 0.29
+    },
+    {
+      "date": "2026-09-21",
+      "strategy_nav": 1.0084,
+      "benchmark_nav": 0.969,
+      "strategy_return": 0.84,
+      "benchmark_return": -3.1,
+      "excess_return": 3.94,
+      "batch_return": -0.01
+    },
+    {
+      "date": "2026-09-22",
+      "strategy_nav": 1.0084,
+      "benchmark_nav": 0.9641,
+      "strategy_return": 0.84,
+      "benchmark_return": -3.59,
+      "excess_return": 4.43,
+      "batch_return": 0.02
+    },
+    {
+      "date": "2026-09-23",
+      "strategy_nav": 1.0084,
+      "benchmark_nav": 0.9595,
+      "strategy_return": 0.84,
+      "benchmark_return": -4.05,
+      "excess_return": 4.89,
+      "batch_return": -0.03
+    },
+    {
+      "date": "2026-09-24",
+      "strategy_nav": 1.0086,
+      "benchmark_nav": 0.9567,
+      "strategy_return": 0.86,
+      "benchmark_return": -4.33,
+      "excess_return": 5.19,
+      "batch_return": 0.1
+    }
+  ],
+  "avg_return": 0.86,
+  "median_return": 0.33,
+  "avg_drawdown": -0.0,
+  "median_drawdown": -0.0,
+  "avg_win_rate": 79.3,
+  "median_win_rate": 79.3,
+  "avg_sharpe": 9.13,
+  "total_trades": 2722,
+  "positive_days": 23,
+  "positive_ratio": 79.3,
+  "avg_hold_days": 11.3,
+  "best_day": {
+    "date": "20260915",
+    "return": 2.27
+  },
+  "worst_day": {
+    "date": "20260901",
+    "return": -2.02
+  },
+  "benchmark_name": "沪深300",
+  "benchmark_return": -4.33,
+  "excess_return": 5.19,
+  "excluded_trades": 0,
+  "avg_trade_return": 1.01
 }

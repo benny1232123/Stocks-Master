@@ -1,160 +1,139 @@
 {
-  "day": {
-    "id": "day",
-    "name": "📅 日 (近阶段逐日滚动)",
-    "short_name": "日",
-    "start": "2026-11-26",
+  "week": {
+    "id": "week",
+    "name": "📅 周 (近5日实盘区间)",
+    "short_name": "周",
+    "start": "2026-12-07",
     "end": "2026-12-11",
-    "days": 12,
-    "total_strategy_return": -1.09,
-    "total_benchmark_return": 2.35,
-    "total_excess_return": -3.44,
-    "max_drawdown": -1.1,
-    "benchmark_max_drawdown": -3.03,
-    "sharpe": -5.13,
-    "win_rate": 33.3,
+    "days": 5,
+    "total_strategy_return": -0.29,
+    "total_benchmark_return": -0.4,
+    "total_excess_return": 0.11,
+    "max_drawdown": -0.79,
+    "benchmark_max_drawdown": -1.42,
+    "sharpe": -2.32,
+    "win_rate": 40.0,
     "curve": [
       {
-        "date": "2026-11-26",
-        "strategy_return": 0.01,
-        "benchmark_return": 0.06,
-        "excess_return": -0.05,
-        "batch_return": 0.01
-      },
-      {
-        "date": "2026-11-27",
-        "strategy_return": -0.17,
-        "benchmark_return": 4.23,
-        "excess_return": -4.4,
-        "batch_return": -0.18
-      },
-      {
-        "date": "2026-11-30",
-        "strategy_return": -0.08,
-        "benchmark_return": 5.54,
-        "excess_return": -5.62,
-        "batch_return": 0.09
-      },
-      {
-        "date": "2026-12-01",
-        "strategy_return": -0.2,
-        "benchmark_return": 4.72,
-        "excess_return": -4.92,
-        "batch_return": -0.12
-      },
-      {
-        "date": "2026-12-02",
-        "strategy_return": -0.41,
-        "benchmark_return": 4.56,
-        "excess_return": -4.97,
-        "batch_return": -0.21
-      },
-      {
-        "date": "2026-12-03",
-        "strategy_return": -0.54,
-        "benchmark_return": 4.15,
-        "excess_return": -4.69,
-        "batch_return": -0.13
-      },
-      {
-        "date": "2026-12-04",
-        "strategy_return": -0.8,
-        "benchmark_return": 2.76,
-        "excess_return": -3.56,
-        "batch_return": -0.26
-      },
-      {
         "date": "2026-12-07",
-        "strategy_return": -0.8,
-        "benchmark_return": 2.46,
-        "excess_return": -3.26,
+        "strategy_return": -0.0,
+        "benchmark_return": -0.29,
+        "excess_return": 0.29,
         "batch_return": -0.0
       },
       {
         "date": "2026-12-08",
-        "strategy_return": -0.3,
-        "benchmark_return": 2.97,
-        "excess_return": -3.27,
+        "strategy_return": 0.5,
+        "benchmark_return": 0.2,
+        "excess_return": 0.3,
         "batch_return": 0.5
       },
       {
         "date": "2026-12-09",
-        "strategy_return": -0.68,
-        "benchmark_return": 2.5,
-        "excess_return": -3.18,
+        "strategy_return": 0.12,
+        "benchmark_return": -0.25,
+        "excess_return": 0.37,
         "batch_return": -0.38
       },
       {
         "date": "2026-12-10",
-        "strategy_return": -0.49,
-        "benchmark_return": 3.83,
-        "excess_return": -4.32,
+        "strategy_return": 0.31,
+        "benchmark_return": 1.04,
+        "excess_return": -0.73,
         "batch_return": 0.2
       },
       {
         "date": "2026-12-11",
-        "strategy_return": -1.09,
-        "benchmark_return": 2.35,
-        "excess_return": -3.44,
+        "strategy_return": -0.29,
+        "benchmark_return": -0.4,
+        "excess_return": 0.11,
         "batch_return": -0.61
       }
     ]
   },
-  "week": {
-    "id": "week",
-    "name": "📅 周 (近1周实盘区间)",
-    "short_name": "周",
-    "start": "2026-12-04",
+  "day": {
+    "id": "day",
+    "name": "📅 双周 (近10日实盘区间)",
+    "short_name": "双周",
+    "start": "2026-11-30",
     "end": "2026-12-11",
-    "days": 6,
-    "total_strategy_return": -0.55,
-    "total_benchmark_return": -1.73,
-    "total_excess_return": 1.18,
-    "max_drawdown": -0.79,
-    "benchmark_max_drawdown": -1.42,
-    "sharpe": -3.62,
-    "win_rate": 33.3,
+    "days": 10,
+    "total_strategy_return": -0.93,
+    "total_benchmark_return": -1.8,
+    "total_excess_return": 0.87,
+    "max_drawdown": -1.01,
+    "benchmark_max_drawdown": -3.03,
+    "sharpe": -4.75,
+    "win_rate": 30.0,
     "curve": [
       {
+        "date": "2026-11-30",
+        "strategy_return": 0.09,
+        "benchmark_return": 1.26,
+        "excess_return": -1.17,
+        "batch_return": 0.09
+      },
+      {
+        "date": "2026-12-01",
+        "strategy_return": -0.03,
+        "benchmark_return": 0.47,
+        "excess_return": -0.5,
+        "batch_return": -0.12
+      },
+      {
+        "date": "2026-12-02",
+        "strategy_return": -0.24,
+        "benchmark_return": 0.32,
+        "excess_return": -0.56,
+        "batch_return": -0.21
+      },
+      {
+        "date": "2026-12-03",
+        "strategy_return": -0.38,
+        "benchmark_return": -0.08,
+        "excess_return": -0.3,
+        "batch_return": -0.13
+      },
+      {
         "date": "2026-12-04",
-        "strategy_return": -0.26,
-        "benchmark_return": -1.33,
-        "excess_return": 1.07,
+        "strategy_return": -0.63,
+        "benchmark_return": -1.41,
+        "excess_return": 0.78,
         "batch_return": -0.26
       },
       {
         "date": "2026-12-07",
-        "strategy_return": -0.26,
-        "benchmark_return": -1.62,
-        "excess_return": 1.36,
+        "strategy_return": -0.64,
+        "benchmark_return": -1.7,
+        "excess_return": 1.06,
         "batch_return": -0.0
       },
       {
         "date": "2026-12-08",
-        "strategy_return": 0.24,
-        "benchmark_return": -1.14,
-        "excess_return": 1.38,
+        "strategy_return": -0.14,
+        "benchmark_return": -1.21,
+        "excess_return": 1.07,
         "batch_return": 0.5
       },
       {
         "date": "2026-12-09",
-        "strategy_return": -0.14,
-        "benchmark_return": -1.58,
-        "excess_return": 1.44,
+        "strategy_return": -0.52,
+        "benchmark_return": -1.65,
+        "excess_return": 1.13,
         "batch_return": -0.38
       },
       {
         "date": "2026-12-10",
-        "strategy_return": 0.05,
-        "benchmark_return": -0.31,
-        "excess_return": 0.36,
+        "strategy_return": -0.32,
+        "benchmark_return": -0.39,
+        "excess_return": 0.07,
         "batch_return": 0.2
       },
       {
         "date": "2026-12-11",
-        "strategy_return": -0.55,
-        "benchmark_return": -1.73,
-        "excess_return": 1.18,
+        "strategy_return": -0.93,
+        "benchmark_return": -1.8,
+        "excess_return": 0.87,
         "batch_return": -0.61
       }
     ]

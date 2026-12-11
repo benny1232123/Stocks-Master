@@ -1,0 +1,107 @@
+{
+ "date": "20260929",
+ "hot_sectors": [
+  {
+   "sector": "航空机场",
+   "heat": 4.0,
+   "sentiment": 2.0,
+   "mentions": 1.0,
+   "change": "+2.0"
+  },
+  {
+   "sector": "金融",
+   "heat": 3.8,
+   "sentiment": 1.8,
+   "mentions": 1.0,
+   "change": "NEW"
+  },
+  {
+   "sector": "农业",
+   "heat": 3.0,
+   "sentiment": 1.0,
+   "mentions": 1.0,
+   "change": "-1.0"
+  },
+  {
+   "sector": "机器人",
+   "heat": 2.0,
+   "sentiment": 0.0,
+   "mentions": 1.0,
+   "change": "NEW"
+  },
+  {
+   "sector": "消费",
+   "heat": 2.0,
+   "sentiment": 0.0,
+   "mentions": 1.0,
+   "change": "NEW"
+  }
+ ],
+ "stock_sectors": [],
+ "news_items": [
+  {
+   "title": "交通部门多措并举服务国庆假期出行",
+   "preview": "记者从交通运输部获悉，今年国庆假期，交通出行预计高位运行，10月1日出行人次将达到3.4亿人次，为日常人数的近2倍，租车出行量增长20%以上。",
+   "sector": "航空机场",
+   "sentiment": 2.0,
+   "sentiment_label": "bull",
+   "pos": 2.0,
+   "neg": 0,
+   "keywords": [
+    "民航",
+    "航空"
+   ]
+  },
+  {
+   "title": "八部门出台19项金融支持服务业扩能提质举措近期，中国人民银行等",
+   "preview": "八部门出台19项金融支持服务业举措，着力解决轻资产企业融资难题，持续提升中小企业、个体工商户等服务业经营主体的金融服务触达率，加大生产性服务业金融支持力度，更好支持服务业扩能提质。",
+   "sector": "金融",
+   "sentiment": 1.8,
+   "sentiment_label": "neutral",
+   "pos": 1.0,
+   "neg": 0,
+   "keywords": [
+    "金融"
+   ]
+  },
+  {
+   "title": "【“十五五”开好局起好步】我国加快推进农业农村现代化",
+   "preview": "国务院新闻办今天（9月29日）举行“开局起步‘十五五’”系列主题新闻发布会，农业农村部相关负责人介绍了“十五五”时期加快农业农村现代化、扎实推进乡村全面振兴的有关情况。",
+   "sector": "农业",
+   "sentiment": 1.0,
+   "sentiment_label": "neutral",
+   "pos": 1.0,
+   "neg": 0,
+   "keywords": [
+    "农业"
+   ]
+  },
+  {
+   "title": "其间将围绕全球治理倡议网络空间合作",
+   "preview": "、机器人与具身智能等话题举办27场分论坛和“互联网之光”博览会等活动。",
+   "sector": "机器人",
+   "sentiment": 0.0,
+   "sentiment_label": "neutral",
+   "pos": 0,
+   "neg": 0,
+   "keywords": [
+    "机器人"
+   ]
+  },
+  {
+   "title": "“中国乡村旅游大会・乡村文旅促消费”北方主会场活动启动昨天（9月28日），",
+   "preview": "由中央广播电视总台主办的“中国乡村旅游大会・乡村文旅促消费”北方主会场活动在河北邯郸举行。",
+   "sector": "消费",
+   "sentiment": 0.0,
+   "sentiment_label": "neutral",
+   "pos": 0,
+   "neg": 0,
+   "keywords": [
+    "旅游",
+    "消费"
+   ]
+  }
+ ],
+ "has_data": true,
+ "in_pool": false
+}

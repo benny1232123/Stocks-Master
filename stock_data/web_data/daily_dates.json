@@ -1,0 +1,2516 @@
+{
+ "items": [
+  {
+   "date": "20261120",
+   "name": "Daily-Action-List-20261120.csv",
+   "path": "stock_data\\Daily-Action-List-20261120.csv",
+   "modified_at": 1795419610.1388135,
+   "total": 21,
+   "has_backtest": false
+  },
+  {
+   "date": "20261119",
+   "name": "Daily-Action-List-20261119.csv",
+   "path": "stock_data\\Daily-Action-List-20261119.csv",
+   "modified_at": 1795419607.270589,
+   "total": 22,
+   "has_backtest": false
+  },
+  {
+   "date": "20261118",
+   "name": "Daily-Action-List-20261118.csv",
+   "path": "stock_data\\Daily-Action-List-20261118.csv",
+   "modified_at": 1795419604.7522335,
+   "total": 26,
+   "has_backtest": false
+  },
+  {
+   "date": "20261117",
+   "name": "Daily-Action-List-20261117.csv",
+   "path": "stock_data\\Daily-Action-List-20261117.csv",
+   "modified_at": 1795419602.3136451,
+   "total": 24,
+   "has_backtest": false
+  },
+  {
+   "date": "20261116",
+   "name": "Daily-Action-List-20261116.csv",
+   "path": "stock_data\\Daily-Action-List-20261116.csv",
+   "modified_at": 1795419599.4821687,
+   "total": 18,
+   "has_backtest": false
+  },
+  {
+   "date": "20261113",
+   "name": "Daily-Action-List-20261113.csv",
+   "path": "stock_data\\Daily-Action-List-20261113.csv",
+   "modified_at": 1795419597.0738192,
+   "total": 17,
+   "has_backtest": false
+  },
+  {
+   "date": "20261112",
+   "name": "Daily-Action-List-20261112.csv",
+   "path": "stock_data\\Daily-Action-List-20261112.csv",
+   "modified_at": 1795419594.6916332,
+   "total": 19,
+   "has_backtest": false
+  },
+  {
+   "date": "20261111",
+   "name": "Daily-Action-List-20261111.csv",
+   "path": "stock_data\\Daily-Action-List-20261111.csv",
+   "modified_at": 1795419592.2638273,
+   "total": 9,
+   "has_backtest": false
+  },
+  {
+   "date": "20261110",
+   "name": "Daily-Action-List-20261110.csv",
+   "path": "stock_data\\Daily-Action-List-20261110.csv",
+   "modified_at": 1795419589.7692254,
+   "total": 16,
+   "has_backtest": false
+  },
+  {
+   "date": "20261109",
+   "name": "Daily-Action-List-20261109.csv",
+   "path": "stock_data\\Daily-Action-List-20261109.csv",
+   "modified_at": 1795419587.3115907,
+   "total": 19,
+   "has_backtest": false
+  },
+  {
+   "date": "20261106",
+   "name": "Daily-Action-List-20261106.csv",
+   "path": "stock_data\\Daily-Action-List-20261106.csv",
+   "modified_at": 1795419584.8420825,
+   "total": 21,
+   "has_backtest": false
+  },
+  {
+   "date": "20261105",
+   "name": "Daily-Action-List-20261105.csv",
+   "path": "stock_data\\Daily-Action-List-20261105.csv",
+   "modified_at": 1795419582.320967,
+   "total": 25,
+   "has_backtest": false
+  },
+  {
+   "date": "20261104",
+   "name": "Daily-Action-List-20261104.csv",
+   "path": "stock_data\\Daily-Action-List-20261104.csv",
+   "modified_at": 1795419579.9180727,
+   "total": 23,
+   "has_backtest": false
+  },
+  {
+   "date": "20261103",
+   "name": "Daily-Action-List-20261103.csv",
+   "path": "stock_data\\Daily-Action-List-20261103.csv",
+   "modified_at": 1795419577.5111346,
+   "total": 18,
+   "has_backtest": false
+  },
+  {
+   "date": "20261102",
+   "name": "Daily-Action-List-20261102.csv",
+   "path": "stock_data\\Daily-Action-List-20261102.csv",
+   "modified_at": 1795419575.126833,
+   "total": 33,
+   "has_backtest": false
+  },
+  {
+   "date": "20261028",
+   "name": "Daily-Action-List-20261028.csv",
+   "path": "stock_data\\Daily-Action-List-20261028.csv",
+   "modified_at": 1795419537.0001163,
+   "total": 19,
+   "has_backtest": false
+  },
+  {
+   "date": "20261027",
+   "name": "Daily-Action-List-20261027.csv",
+   "path": "stock_data\\Daily-Action-List-20261027.csv",
+   "modified_at": 1795419534.6909957,
+   "total": 29,
+   "has_backtest": false
+  },
+  {
+   "date": "20261026",
+   "name": "Daily-Action-List-20261026.csv",
+   "path": "stock_data\\Daily-Action-List-20261026.csv",
+   "modified_at": 1795419532.2925775,
+   "total": 40,
+   "has_backtest": false
+  },
+  {
+   "date": "20261023",
+   "name": "Daily-Action-List-20261023.csv",
+   "path": "stock_data\\Daily-Action-List-20261023.csv",
+   "modified_at": 1795419529.8587122,
+   "total": 50,
+   "has_backtest": false
+  },
+  {
+   "date": "20261022",
+   "name": "Daily-Action-List-20261022.csv",
+   "path": "stock_data\\Daily-Action-List-20261022.csv",
+   "modified_at": 1795419526.9178114,
+   "total": 40,
+   "has_backtest": false
+  },
+  {
+   "date": "20261021",
+   "name": "Daily-Action-List-20261021.csv",
+   "path": "stock_data\\Daily-Action-List-20261021.csv",
+   "modified_at": 1795419524.5514228,
+   "total": 48,
+   "has_backtest": false
+  },
+  {
+   "date": "20261020",
+   "name": "Daily-Action-List-20261020.csv",
+   "path": "stock_data\\Daily-Action-List-20261020.csv",
+   "modified_at": 1795419522.1495886,
+   "total": 45,
+   "has_backtest": false
+  },
+  {
+   "date": "20261019",
+   "name": "Daily-Action-List-20261019.csv",
+   "path": "stock_data\\Daily-Action-List-20261019.csv",
+   "modified_at": 1795419519.377513,
+   "total": 37,
+   "has_backtest": false
+  },
+  {
+   "date": "20261016",
+   "name": "Daily-Action-List-20261016.csv",
+   "path": "stock_data\\Daily-Action-List-20261016.csv",
+   "modified_at": 1795419516.9418778,
+   "total": 39,
+   "has_backtest": false
+  },
+  {
+   "date": "20261015",
+   "name": "Daily-Action-List-20261015.csv",
+   "path": "stock_data\\Daily-Action-List-20261015.csv",
+   "modified_at": 1795419514.586808,
+   "total": 34,
+   "has_backtest": false
+  },
+  {
+   "date": "20261014",
+   "name": "Daily-Action-List-20261014.csv",
+   "path": "stock_data\\Daily-Action-List-20261014.csv",
+   "modified_at": 1795419512.181485,
+   "total": 43,
+   "has_backtest": false
+  },
+  {
+   "date": "20261013",
+   "name": "Daily-Action-List-20261013.csv",
+   "path": "stock_data\\Daily-Action-List-20261013.csv",
+   "modified_at": 1795419509.7980666,
+   "total": 44,
+   "has_backtest": false
+  },
+  {
+   "date": "20261012",
+   "name": "Daily-Action-List-20261012.csv",
+   "path": "stock_data\\Daily-Action-List-20261012.csv",
+   "modified_at": 1795419508.5677588,
+   "total": 46,
+   "has_backtest": false
+  },
+  {
+   "date": "20261009",
+   "name": "Daily-Action-List-20261009.csv",
+   "path": "stock_data\\Daily-Action-List-20261009.csv",
+   "modified_at": 1795419505.9497738,
+   "total": 47,
+   "has_backtest": false
+  },
+  {
+   "date": "20261008",
+   "name": "Daily-Action-List-20261008.csv",
+   "path": "stock_data\\Daily-Action-List-20261008.csv",
+   "modified_at": 1792171822.3075852,
+   "total": 50,
+   "has_backtest": false
+  },
+  {
+   "date": "20260930",
+   "name": "Daily-Action-List-20260930.csv",
+   "path": "stock_data\\Daily-Action-List-20260930.csv",
+   "modified_at": 1792171704.603325,
+   "total": 50,
+   "has_backtest": false
+  },
+  {
+   "date": "20260929",
+   "name": "Daily-Action-List-20260929.csv",
+   "path": "stock_data\\Daily-Action-List-20260929.csv",
+   "modified_at": 1790775901.8468485,
+   "total": 31,
+   "has_backtest": true
+  },
+  {
+   "date": "20260928",
+   "name": "Daily-Action-List-20260928.csv",
+   "path": "stock_data\\Daily-Action-List-20260928.csv",
+   "modified_at": 1792166456.4056225,
+   "total": 50,
+   "has_backtest": false
+  },
+  {
+   "date": "20260924",
+   "name": "Daily-Action-List-20260924.csv",
+   "path": "stock_data\\Daily-Action-List-20260924.csv",
+   "modified_at": 1790602935.108081,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260923",
+   "name": "Daily-Action-List-20260923.csv",
+   "path": "stock_data\\Daily-Action-List-20260923.csv",
+   "modified_at": 1790602795.6151254,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260922",
+   "name": "Daily-Action-List-20260922.csv",
+   "path": "stock_data\\Daily-Action-List-20260922.csv",
+   "modified_at": 1790602660.946041,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260921",
+   "name": "Daily-Action-List-20260921.csv",
+   "path": "stock_data\\Daily-Action-List-20260921.csv",
+   "modified_at": 1790602535.213292,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260918",
+   "name": "Daily-Action-List-20260918.csv",
+   "path": "stock_data\\Daily-Action-List-20260918.csv",
+   "modified_at": 1790602400.7218945,
+   "total": 10,
+   "has_backtest": true
+  },
+  {
+   "date": "20260917",
+   "name": "Daily-Action-List-20260917.csv",
+   "path": "stock_data\\Daily-Action-List-20260917.csv",
+   "modified_at": 1790602238.344894,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260916",
+   "name": "Daily-Action-List-20260916.csv",
+   "path": "stock_data\\Daily-Action-List-20260916.csv",
+   "modified_at": 1790602087.3785272,
+   "total": 11,
+   "has_backtest": true
+  },
+  {
+   "date": "20260915",
+   "name": "Daily-Action-List-20260915.csv",
+   "path": "stock_data\\Daily-Action-List-20260915.csv",
+   "modified_at": 1790601951.409029,
+   "total": 10,
+   "has_backtest": true
+  },
+  {
+   "date": "20260914",
+   "name": "Daily-Action-List-20260914.csv",
+   "path": "stock_data\\Daily-Action-List-20260914.csv",
+   "modified_at": 1790601817.004392,
+   "total": 9,
+   "has_backtest": true
+  },
+  {
+   "date": "20260911",
+   "name": "Daily-Action-List-20260911.csv",
+   "path": "stock_data\\Daily-Action-List-20260911.csv",
+   "modified_at": 1790601657.489733,
+   "total": 10,
+   "has_backtest": true
+  },
+  {
+   "date": "20260910",
+   "name": "Daily-Action-List-20260910.csv",
+   "path": "stock_data\\Daily-Action-List-20260910.csv",
+   "modified_at": 1790601519.358917,
+   "total": 11,
+   "has_backtest": true
+  },
+  {
+   "date": "20260909",
+   "name": "Daily-Action-List-20260909.csv",
+   "path": "stock_data\\Daily-Action-List-20260909.csv",
+   "modified_at": 1790601380.4423044,
+   "total": 12,
+   "has_backtest": true
+  },
+  {
+   "date": "20260908",
+   "name": "Daily-Action-List-20260908.csv",
+   "path": "stock_data\\Daily-Action-List-20260908.csv",
+   "modified_at": 1790601235.3631794,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260907",
+   "name": "Daily-Action-List-20260907.csv",
+   "path": "stock_data\\Daily-Action-List-20260907.csv",
+   "modified_at": 1790601094.8277338,
+   "total": 13,
+   "has_backtest": true
+  },
+  {
+   "date": "20260904",
+   "name": "Daily-Action-List-20260904.csv",
+   "path": "stock_data\\Daily-Action-List-20260904.csv",
+   "modified_at": 1790600955.4405944,
+   "total": 14,
+   "has_backtest": true
+  },
+  {
+   "date": "20260903",
+   "name": "Daily-Action-List-20260903.csv",
+   "path": "stock_data\\Daily-Action-List-20260903.csv",
+   "modified_at": 1790600763.4608397,
+   "total": 14,
+   "has_backtest": true
+  },
+  {
+   "date": "20260902",
+   "name": "Daily-Action-List-20260902.csv",
+   "path": "stock_data\\Daily-Action-List-20260902.csv",
+   "modified_at": 1790600588.815283,
+   "total": 14,
+   "has_backtest": true
+  },
+  {
+   "date": "20260901",
+   "name": "Daily-Action-List-20260901.csv",
+   "path": "stock_data\\Daily-Action-List-20260901.csv",
+   "modified_at": 1790600401.524004,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260831",
+   "name": "Daily-Action-List-20260831.csv",
+   "path": "stock_data\\Daily-Action-List-20260831.csv",
+   "modified_at": 1790600244.6814826,
+   "total": 14,
+   "has_backtest": true
+  },
+  {
+   "date": "20260828",
+   "name": "Daily-Action-List-20260828.csv",
+   "path": "stock_data\\Daily-Action-List-20260828.csv",
+   "modified_at": 1790600081.9721394,
+   "total": 14,
+   "has_backtest": true
+  },
+  {
+   "date": "20260827",
+   "name": "Daily-Action-List-20260827.csv",
+   "path": "stock_data\\Daily-Action-List-20260827.csv",
+   "modified_at": 1790599931.7041755,
+   "total": 14,
+   "has_backtest": true
+  },
+  {
+   "date": "20260826",
+   "name": "Daily-Action-List-20260826.csv",
+   "path": "stock_data\\Daily-Action-List-20260826.csv",
+   "modified_at": 1790599780.5483878,
+   "total": 12,
+   "has_backtest": true
+  },
+  {
+   "date": "20260825",
+   "name": "Daily-Action-List-20260825.csv",
+   "path": "stock_data\\Daily-Action-List-20260825.csv",
+   "modified_at": 1790599610.9570036,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260824",
+   "name": "Daily-Action-List-20260824.csv",
+   "path": "stock_data\\Daily-Action-List-20260824.csv",
+   "modified_at": 1790599434.6764693,
+   "total": 12,
+   "has_backtest": true
+  },
+  {
+   "date": "20260821",
+   "name": "Daily-Action-List-20260821.csv",
+   "path": "stock_data\\Daily-Action-List-20260821.csv",
+   "modified_at": 1790599275.4200587,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260820",
+   "name": "Daily-Action-List-20260820.csv",
+   "path": "stock_data\\Daily-Action-List-20260820.csv",
+   "modified_at": 1790599123.9793775,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260819",
+   "name": "Daily-Action-List-20260819.csv",
+   "path": "stock_data\\Daily-Action-List-20260819.csv",
+   "modified_at": 1790598962.4807174,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260818",
+   "name": "Daily-Action-List-20260818.csv",
+   "path": "stock_data\\Daily-Action-List-20260818.csv",
+   "modified_at": 1790598799.628344,
+   "total": 12,
+   "has_backtest": true
+  },
+  {
+   "date": "20260817",
+   "name": "Daily-Action-List-20260817.csv",
+   "path": "stock_data\\Daily-Action-List-20260817.csv",
+   "modified_at": 1790598621.6412742,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260814",
+   "name": "Daily-Action-List-20260814.csv",
+   "path": "stock_data\\Daily-Action-List-20260814.csv",
+   "modified_at": 1790598442.8341107,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260813",
+   "name": "Daily-Action-List-20260813.csv",
+   "path": "stock_data\\Daily-Action-List-20260813.csv",
+   "modified_at": 1790598269.1361146,
+   "total": 10,
+   "has_backtest": true
+  },
+  {
+   "date": "20260812",
+   "name": "Daily-Action-List-20260812.csv",
+   "path": "stock_data\\Daily-Action-List-20260812.csv",
+   "modified_at": 1790598092.906787,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260811",
+   "name": "Daily-Action-List-20260811.csv",
+   "path": "stock_data\\Daily-Action-List-20260811.csv",
+   "modified_at": 1790597910.382836,
+   "total": 10,
+   "has_backtest": true
+  },
+  {
+   "date": "20260810",
+   "name": "Daily-Action-List-20260810.csv",
+   "path": "stock_data\\Daily-Action-List-20260810.csv",
+   "modified_at": 1790597741.0284123,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260807",
+   "name": "Daily-Action-List-20260807.csv",
+   "path": "stock_data\\Daily-Action-List-20260807.csv",
+   "modified_at": 1790597580.4345336,
+   "total": 10,
+   "has_backtest": true
+  },
+  {
+   "date": "20260806",
+   "name": "Daily-Action-List-20260806.csv",
+   "path": "stock_data\\Daily-Action-List-20260806.csv",
+   "modified_at": 1790597421.3065925,
+   "total": 11,
+   "has_backtest": true
+  },
+  {
+   "date": "20260805",
+   "name": "Daily-Action-List-20260805.csv",
+   "path": "stock_data\\Daily-Action-List-20260805.csv",
+   "modified_at": 1790597263.2366707,
+   "total": 11,
+   "has_backtest": true
+  },
+  {
+   "date": "20260804",
+   "name": "Daily-Action-List-20260804.csv",
+   "path": "stock_data\\Daily-Action-List-20260804.csv",
+   "modified_at": 1790597085.4285634,
+   "total": 10,
+   "has_backtest": true
+  },
+  {
+   "date": "20260803",
+   "name": "Daily-Action-List-20260803.csv",
+   "path": "stock_data\\Daily-Action-List-20260803.csv",
+   "modified_at": 1790596917.861742,
+   "total": 13,
+   "has_backtest": true
+  },
+  {
+   "date": "20260731",
+   "name": "Daily-Action-List-20260731.csv",
+   "path": "stock_data\\Daily-Action-List-20260731.csv",
+   "modified_at": 1790596760.9574866,
+   "total": 12,
+   "has_backtest": true
+  },
+  {
+   "date": "20260730",
+   "name": "Daily-Action-List-20260730.csv",
+   "path": "stock_data\\Daily-Action-List-20260730.csv",
+   "modified_at": 1790596599.1234026,
+   "total": 12,
+   "has_backtest": true
+  },
+  {
+   "date": "20260729",
+   "name": "Daily-Action-List-20260729.csv",
+   "path": "stock_data\\Daily-Action-List-20260729.csv",
+   "modified_at": 1790596437.4068098,
+   "total": 9,
+   "has_backtest": true
+  },
+  {
+   "date": "20260728",
+   "name": "Daily-Action-List-20260728.csv",
+   "path": "stock_data\\Daily-Action-List-20260728.csv",
+   "modified_at": 1790596281.1467605,
+   "total": 11,
+   "has_backtest": true
+  },
+  {
+   "date": "20260727",
+   "name": "Daily-Action-List-20260727.csv",
+   "path": "stock_data\\Daily-Action-List-20260727.csv",
+   "modified_at": 1790596123.4717584,
+   "total": 10,
+   "has_backtest": true
+  },
+  {
+   "date": "20260724",
+   "name": "Daily-Action-List-20260724.csv",
+   "path": "stock_data\\Daily-Action-List-20260724.csv",
+   "modified_at": 1790595973.5844646,
+   "total": 12,
+   "has_backtest": true
+  },
+  {
+   "date": "20260723",
+   "name": "Daily-Action-List-20260723.csv",
+   "path": "stock_data\\Daily-Action-List-20260723.csv",
+   "modified_at": 1790595819.8147252,
+   "total": 10,
+   "has_backtest": true
+  },
+  {
+   "date": "20260722",
+   "name": "Daily-Action-List-20260722.csv",
+   "path": "stock_data\\Daily-Action-List-20260722.csv",
+   "modified_at": 1790595655.2138782,
+   "total": 12,
+   "has_backtest": true
+  },
+  {
+   "date": "20260721",
+   "name": "Daily-Action-List-20260721.csv",
+   "path": "stock_data\\Daily-Action-List-20260721.csv",
+   "modified_at": 1790595499.0501955,
+   "total": 11,
+   "has_backtest": true
+  },
+  {
+   "date": "20260720",
+   "name": "Daily-Action-List-20260720.csv",
+   "path": "stock_data\\Daily-Action-List-20260720.csv",
+   "modified_at": 1790595328.6721327,
+   "total": 11,
+   "has_backtest": true
+  },
+  {
+   "date": "20260717",
+   "name": "Daily-Action-List-20260717.csv",
+   "path": "stock_data\\Daily-Action-List-20260717.csv",
+   "modified_at": 1790595154.7886808,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260716",
+   "name": "Daily-Action-List-20260716.csv",
+   "path": "stock_data\\Daily-Action-List-20260716.csv",
+   "modified_at": 1790595019.7312994,
+   "total": 14,
+   "has_backtest": true
+  },
+  {
+   "date": "20260715",
+   "name": "Daily-Action-List-20260715.csv",
+   "path": "stock_data\\Daily-Action-List-20260715.csv",
+   "modified_at": 1790594845.655182,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260714",
+   "name": "Daily-Action-List-20260714.csv",
+   "path": "stock_data\\Daily-Action-List-20260714.csv",
+   "modified_at": 1790594666.1958704,
+   "total": 9,
+   "has_backtest": true
+  },
+  {
+   "date": "20260713",
+   "name": "Daily-Action-List-20260713.csv",
+   "path": "stock_data\\Daily-Action-List-20260713.csv",
+   "modified_at": 1790594549.1393292,
+   "total": 12,
+   "has_backtest": true
+  },
+  {
+   "date": "20260710",
+   "name": "Daily-Action-List-20260710.csv",
+   "path": "stock_data\\Daily-Action-List-20260710.csv",
+   "modified_at": 1790594413.4676552,
+   "total": 13,
+   "has_backtest": true
+  },
+  {
+   "date": "20260709",
+   "name": "Daily-Action-List-20260709.csv",
+   "path": "stock_data\\Daily-Action-List-20260709.csv",
+   "modified_at": 1790594289.077237,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260708",
+   "name": "Daily-Action-List-20260708.csv",
+   "path": "stock_data\\Daily-Action-List-20260708.csv",
+   "modified_at": 1790594161.4489703,
+   "total": 13,
+   "has_backtest": true
+  },
+  {
+   "date": "20260707",
+   "name": "Daily-Action-List-20260707.csv",
+   "path": "stock_data\\Daily-Action-List-20260707.csv",
+   "modified_at": 1790594035.5244079,
+   "total": 14,
+   "has_backtest": true
+  },
+  {
+   "date": "20260706",
+   "name": "Daily-Action-List-20260706.csv",
+   "path": "stock_data\\Daily-Action-List-20260706.csv",
+   "modified_at": 1790593902.1026087,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260703",
+   "name": "Daily-Action-List-20260703.csv",
+   "path": "stock_data\\Daily-Action-List-20260703.csv",
+   "modified_at": 1790593776.1815178,
+   "total": 10,
+   "has_backtest": true
+  },
+  {
+   "date": "20260702",
+   "name": "Daily-Action-List-20260702.csv",
+   "path": "stock_data\\Daily-Action-List-20260702.csv",
+   "modified_at": 1790593657.4921505,
+   "total": 11,
+   "has_backtest": true
+  },
+  {
+   "date": "20260701",
+   "name": "Daily-Action-List-20260701.csv",
+   "path": "stock_data\\Daily-Action-List-20260701.csv",
+   "modified_at": 1790593532.389074,
+   "total": 14,
+   "has_backtest": true
+  },
+  {
+   "date": "20260630",
+   "name": "Daily-Action-List-20260630.csv",
+   "path": "stock_data\\Daily-Action-List-20260630.csv",
+   "modified_at": 1790593423.0918124,
+   "total": 9,
+   "has_backtest": true
+  },
+  {
+   "date": "20260629",
+   "name": "Daily-Action-List-20260629.csv",
+   "path": "stock_data\\Daily-Action-List-20260629.csv",
+   "modified_at": 1790593315.3448117,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260626",
+   "name": "Daily-Action-List-20260626.csv",
+   "path": "stock_data\\Daily-Action-List-20260626.csv",
+   "modified_at": 1790593201.4352636,
+   "total": 8,
+   "has_backtest": true
+  },
+  {
+   "date": "20260625",
+   "name": "Daily-Action-List-20260625.csv",
+   "path": "stock_data\\Daily-Action-List-20260625.csv",
+   "modified_at": 1790593080.74474,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260624",
+   "name": "Daily-Action-List-20260624.csv",
+   "path": "stock_data\\Daily-Action-List-20260624.csv",
+   "modified_at": 1790592983.172091,
+   "total": 13,
+   "has_backtest": true
+  },
+  {
+   "date": "20260623",
+   "name": "Daily-Action-List-20260623.csv",
+   "path": "stock_data\\Daily-Action-List-20260623.csv",
+   "modified_at": 1790592885.4808066,
+   "total": 10,
+   "has_backtest": true
+  },
+  {
+   "date": "20260622",
+   "name": "Daily-Action-List-20260622.csv",
+   "path": "stock_data\\Daily-Action-List-20260622.csv",
+   "modified_at": 1790592787.0440712,
+   "total": 5,
+   "has_backtest": true
+  },
+  {
+   "date": "20260618",
+   "name": "Daily-Action-List-20260618.csv",
+   "path": "stock_data\\Daily-Action-List-20260618.csv",
+   "modified_at": 1790592689.9892778,
+   "total": 9,
+   "has_backtest": true
+  },
+  {
+   "date": "20260617",
+   "name": "Daily-Action-List-20260617.csv",
+   "path": "stock_data\\Daily-Action-List-20260617.csv",
+   "modified_at": 1790592593.5679529,
+   "total": 6,
+   "has_backtest": true
+  },
+  {
+   "date": "20260616",
+   "name": "Daily-Action-List-20260616.csv",
+   "path": "stock_data\\Daily-Action-List-20260616.csv",
+   "modified_at": 1790592497.9801083,
+   "total": 11,
+   "has_backtest": true
+  },
+  {
+   "date": "20260615",
+   "name": "Daily-Action-List-20260615.csv",
+   "path": "stock_data\\Daily-Action-List-20260615.csv",
+   "modified_at": 1790592401.5955586,
+   "total": 7,
+   "has_backtest": true
+  },
+  {
+   "date": "20260612",
+   "name": "Daily-Action-List-20260612.csv",
+   "path": "stock_data\\Daily-Action-List-20260612.csv",
+   "modified_at": 1790592306.4430723,
+   "total": 11,
+   "has_backtest": true
+  },
+  {
+   "date": "20260611",
+   "name": "Daily-Action-List-20260611.csv",
+   "path": "stock_data\\Daily-Action-List-20260611.csv",
+   "modified_at": 1790592208.846382,
+   "total": 11,
+   "has_backtest": true
+  },
+  {
+   "date": "20260610",
+   "name": "Daily-Action-List-20260610.csv",
+   "path": "stock_data\\Daily-Action-List-20260610.csv",
+   "modified_at": 1790592114.6021676,
+   "total": 6,
+   "has_backtest": true
+  },
+  {
+   "date": "20260609",
+   "name": "Daily-Action-List-20260609.csv",
+   "path": "stock_data\\Daily-Action-List-20260609.csv",
+   "modified_at": 1790592019.8105185,
+   "total": 7,
+   "has_backtest": true
+  },
+  {
+   "date": "20260608",
+   "name": "Daily-Action-List-20260608.csv",
+   "path": "stock_data\\Daily-Action-List-20260608.csv",
+   "modified_at": 1790591926.699176,
+   "total": 13,
+   "has_backtest": true
+  },
+  {
+   "date": "20260605",
+   "name": "Daily-Action-List-20260605.csv",
+   "path": "stock_data\\Daily-Action-List-20260605.csv",
+   "modified_at": 1790591831.6729434,
+   "total": 14,
+   "has_backtest": true
+  },
+  {
+   "date": "20260604",
+   "name": "Daily-Action-List-20260604.csv",
+   "path": "stock_data\\Daily-Action-List-20260604.csv",
+   "modified_at": 1790591739.7300453,
+   "total": 14,
+   "has_backtest": true
+  },
+  {
+   "date": "20260603",
+   "name": "Daily-Action-List-20260603.csv",
+   "path": "stock_data\\Daily-Action-List-20260603.csv",
+   "modified_at": 1790591647.2926142,
+   "total": 14,
+   "has_backtest": true
+  },
+  {
+   "date": "20260602",
+   "name": "Daily-Action-List-20260602.csv",
+   "path": "stock_data\\Daily-Action-List-20260602.csv",
+   "modified_at": 1790591554.918527,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260601",
+   "name": "Daily-Action-List-20260601.csv",
+   "path": "stock_data\\Daily-Action-List-20260601.csv",
+   "modified_at": 1790591463.7523122,
+   "total": 8,
+   "has_backtest": true
+  },
+  {
+   "date": "20260529",
+   "name": "Daily-Action-List-20260529.csv",
+   "path": "stock_data\\Daily-Action-List-20260529.csv",
+   "modified_at": 1790591369.88704,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260528",
+   "name": "Daily-Action-List-20260528.csv",
+   "path": "stock_data\\Daily-Action-List-20260528.csv",
+   "modified_at": 1790591278.2417555,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260527",
+   "name": "Daily-Action-List-20260527.csv",
+   "path": "stock_data\\Daily-Action-List-20260527.csv",
+   "modified_at": 1790591187.856383,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260526",
+   "name": "Daily-Action-List-20260526.csv",
+   "path": "stock_data\\Daily-Action-List-20260526.csv",
+   "modified_at": 1790591097.9254155,
+   "total": 14,
+   "has_backtest": true
+  },
+  {
+   "date": "20260525",
+   "name": "Daily-Action-List-20260525.csv",
+   "path": "stock_data\\Daily-Action-List-20260525.csv",
+   "modified_at": 1790591008.9040437,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260522",
+   "name": "Daily-Action-List-20260522.csv",
+   "path": "stock_data\\Daily-Action-List-20260522.csv",
+   "modified_at": 1790590919.3447618,
+   "total": 10,
+   "has_backtest": true
+  },
+  {
+   "date": "20260521",
+   "name": "Daily-Action-List-20260521.csv",
+   "path": "stock_data\\Daily-Action-List-20260521.csv",
+   "modified_at": 1790590832.276867,
+   "total": 12,
+   "has_backtest": true
+  },
+  {
+   "date": "20260520",
+   "name": "Daily-Action-List-20260520.csv",
+   "path": "stock_data\\Daily-Action-List-20260520.csv",
+   "modified_at": 1790590744.818068,
+   "total": 7,
+   "has_backtest": true
+  },
+  {
+   "date": "20260519",
+   "name": "Daily-Action-List-20260519.csv",
+   "path": "stock_data\\Daily-Action-List-20260519.csv",
+   "modified_at": 1790590657.5247507,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260518",
+   "name": "Daily-Action-List-20260518.csv",
+   "path": "stock_data\\Daily-Action-List-20260518.csv",
+   "modified_at": 1790590571.282121,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260515",
+   "name": "Daily-Action-List-20260515.csv",
+   "path": "stock_data\\Daily-Action-List-20260515.csv",
+   "modified_at": 1790590478.0485823,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260514",
+   "name": "Daily-Action-List-20260514.csv",
+   "path": "stock_data\\Daily-Action-List-20260514.csv",
+   "modified_at": 1790590383.3830302,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260513",
+   "name": "Daily-Action-List-20260513.csv",
+   "path": "stock_data\\Daily-Action-List-20260513.csv",
+   "modified_at": 1790590293.107661,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260512",
+   "name": "Daily-Action-List-20260512.csv",
+   "path": "stock_data\\Daily-Action-List-20260512.csv",
+   "modified_at": 1790590202.247535,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260511",
+   "name": "Daily-Action-List-20260511.csv",
+   "path": "stock_data\\Daily-Action-List-20260511.csv",
+   "modified_at": 1790590103.1651354,
+   "total": 7,
+   "has_backtest": true
+  },
+  {
+   "date": "20260508",
+   "name": "Daily-Action-List-20260508.csv",
+   "path": "stock_data\\Daily-Action-List-20260508.csv",
+   "modified_at": 1790590002.7636561,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260507",
+   "name": "Daily-Action-List-20260507.csv",
+   "path": "stock_data\\Daily-Action-List-20260507.csv",
+   "modified_at": 1790589893.6372454,
+   "total": 9,
+   "has_backtest": true
+  },
+  {
+   "date": "20260506",
+   "name": "Daily-Action-List-20260506.csv",
+   "path": "stock_data\\Daily-Action-List-20260506.csv",
+   "modified_at": 1790589797.1088715,
+   "total": 12,
+   "has_backtest": true
+  },
+  {
+   "date": "20260430",
+   "name": "Daily-Action-List-20260430.csv",
+   "path": "stock_data\\Daily-Action-List-20260430.csv",
+   "modified_at": 1790589704.2225325,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260429",
+   "name": "Daily-Action-List-20260429.csv",
+   "path": "stock_data\\Daily-Action-List-20260429.csv",
+   "modified_at": 1790589607.1019552,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260428",
+   "name": "Daily-Action-List-20260428.csv",
+   "path": "stock_data\\Daily-Action-List-20260428.csv",
+   "modified_at": 1790589514.6156344,
+   "total": 4,
+   "has_backtest": true
+  },
+  {
+   "date": "20260427",
+   "name": "Daily-Action-List-20260427.csv",
+   "path": "stock_data\\Daily-Action-List-20260427.csv",
+   "modified_at": 1790589416.0894701,
+   "total": 9,
+   "has_backtest": true
+  },
+  {
+   "date": "20260424",
+   "name": "Daily-Action-List-20260424.csv",
+   "path": "stock_data\\Daily-Action-List-20260424.csv",
+   "modified_at": 1790589301.4370148,
+   "total": 11,
+   "has_backtest": true
+  },
+  {
+   "date": "20260423",
+   "name": "Daily-Action-List-20260423.csv",
+   "path": "stock_data\\Daily-Action-List-20260423.csv",
+   "modified_at": 1790589197.1675415,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260422",
+   "name": "Daily-Action-List-20260422.csv",
+   "path": "stock_data\\Daily-Action-List-20260422.csv",
+   "modified_at": 1790589092.0660546,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260421",
+   "name": "Daily-Action-List-20260421.csv",
+   "path": "stock_data\\Daily-Action-List-20260421.csv",
+   "modified_at": 1790588994.6150286,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260420",
+   "name": "Daily-Action-List-20260420.csv",
+   "path": "stock_data\\Daily-Action-List-20260420.csv",
+   "modified_at": 1790588831.785081,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260417",
+   "name": "Daily-Action-List-20260417.csv",
+   "path": "stock_data\\Daily-Action-List-20260417.csv",
+   "modified_at": 1790588628.7517161,
+   "total": 8,
+   "has_backtest": true
+  },
+  {
+   "date": "20260416",
+   "name": "Daily-Action-List-20260416.csv",
+   "path": "stock_data\\Daily-Action-List-20260416.csv",
+   "modified_at": 1790588471.7253342,
+   "total": 10,
+   "has_backtest": true
+  },
+  {
+   "date": "20260415",
+   "name": "Daily-Action-List-20260415.csv",
+   "path": "stock_data\\Daily-Action-List-20260415.csv",
+   "modified_at": 1790588303.5886414,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260414",
+   "name": "Daily-Action-List-20260414.csv",
+   "path": "stock_data\\Daily-Action-List-20260414.csv",
+   "modified_at": 1790588121.2628944,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260413",
+   "name": "Daily-Action-List-20260413.csv",
+   "path": "stock_data\\Daily-Action-List-20260413.csv",
+   "modified_at": 1790587941.8630018,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260410",
+   "name": "Daily-Action-List-20260410.csv",
+   "path": "stock_data\\Daily-Action-List-20260410.csv",
+   "modified_at": 1790587754.128328,
+   "total": 8,
+   "has_backtest": true
+  },
+  {
+   "date": "20260409",
+   "name": "Daily-Action-List-20260409.csv",
+   "path": "stock_data\\Daily-Action-List-20260409.csv",
+   "modified_at": 1790587585.8969042,
+   "total": 10,
+   "has_backtest": true
+  },
+  {
+   "date": "20260408",
+   "name": "Daily-Action-List-20260408.csv",
+   "path": "stock_data\\Daily-Action-List-20260408.csv",
+   "modified_at": 1790587415.3570304,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260407",
+   "name": "Daily-Action-List-20260407.csv",
+   "path": "stock_data\\Daily-Action-List-20260407.csv",
+   "modified_at": 1790587174.1584957,
+   "total": 11,
+   "has_backtest": true
+  },
+  {
+   "date": "20260403",
+   "name": "Daily-Action-List-20260403.csv",
+   "path": "stock_data\\Daily-Action-List-20260403.csv",
+   "modified_at": 1790586980.2113702,
+   "total": 9,
+   "has_backtest": true
+  },
+  {
+   "date": "20260402",
+   "name": "Daily-Action-List-20260402.csv",
+   "path": "stock_data\\Daily-Action-List-20260402.csv",
+   "modified_at": 1790586861.8914926,
+   "total": 10,
+   "has_backtest": true
+  },
+  {
+   "date": "20260401",
+   "name": "Daily-Action-List-20260401.csv",
+   "path": "stock_data\\Daily-Action-List-20260401.csv",
+   "modified_at": 1790586757.184223,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260331",
+   "name": "Daily-Action-List-20260331.csv",
+   "path": "stock_data\\Daily-Action-List-20260331.csv",
+   "modified_at": 1790586615.599373,
+   "total": 11,
+   "has_backtest": true
+  },
+  {
+   "date": "20260330",
+   "name": "Daily-Action-List-20260330.csv",
+   "path": "stock_data\\Daily-Action-List-20260330.csv",
+   "modified_at": 1790584329.639014,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260327",
+   "name": "Daily-Action-List-20260327.csv",
+   "path": "stock_data\\Daily-Action-List-20260327.csv",
+   "modified_at": 1790584054.73596,
+   "total": 10,
+   "has_backtest": true
+  },
+  {
+   "date": "20260326",
+   "name": "Daily-Action-List-20260326.csv",
+   "path": "stock_data\\Daily-Action-List-20260326.csv",
+   "modified_at": 1790583899.2455418,
+   "total": 7,
+   "has_backtest": true
+  },
+  {
+   "date": "20260325",
+   "name": "Daily-Action-List-20260325.csv",
+   "path": "stock_data\\Daily-Action-List-20260325.csv",
+   "modified_at": 1790583770.982726,
+   "total": 12,
+   "has_backtest": true
+  },
+  {
+   "date": "20260324",
+   "name": "Daily-Action-List-20260324.csv",
+   "path": "stock_data\\Daily-Action-List-20260324.csv",
+   "modified_at": 1790583433.73596,
+   "total": 9,
+   "has_backtest": true
+  },
+  {
+   "date": "20260323",
+   "name": "Daily-Action-List-20260323.csv",
+   "path": "stock_data\\Daily-Action-List-20260323.csv",
+   "modified_at": 1790583095.680154,
+   "total": 11,
+   "has_backtest": true
+  },
+  {
+   "date": "20260320",
+   "name": "Daily-Action-List-20260320.csv",
+   "path": "stock_data\\Daily-Action-List-20260320.csv",
+   "modified_at": 1790582726.3068962,
+   "total": 9,
+   "has_backtest": true
+  },
+  {
+   "date": "20260319",
+   "name": "Daily-Action-List-20260319.csv",
+   "path": "stock_data\\Daily-Action-List-20260319.csv",
+   "modified_at": 1790582617.145749,
+   "total": 10,
+   "has_backtest": true
+  },
+  {
+   "date": "20260318",
+   "name": "Daily-Action-List-20260318.csv",
+   "path": "stock_data\\Daily-Action-List-20260318.csv",
+   "modified_at": 1790582496.3997364,
+   "total": 10,
+   "has_backtest": true
+  },
+  {
+   "date": "20260317",
+   "name": "Daily-Action-List-20260317.csv",
+   "path": "stock_data\\Daily-Action-List-20260317.csv",
+   "modified_at": 1790582387.8105662,
+   "total": 11,
+   "has_backtest": true
+  },
+  {
+   "date": "20260316",
+   "name": "Daily-Action-List-20260316.csv",
+   "path": "stock_data\\Daily-Action-List-20260316.csv",
+   "modified_at": 1790582274.07349,
+   "total": 10,
+   "has_backtest": true
+  },
+  {
+   "date": "20260313",
+   "name": "Daily-Action-List-20260313.csv",
+   "path": "stock_data\\Daily-Action-List-20260313.csv",
+   "modified_at": 1790582123.842353,
+   "total": 9,
+   "has_backtest": true
+  },
+  {
+   "date": "20260312",
+   "name": "Daily-Action-List-20260312.csv",
+   "path": "stock_data\\Daily-Action-List-20260312.csv",
+   "modified_at": 1790581856.7543204,
+   "total": 8,
+   "has_backtest": true
+  },
+  {
+   "date": "20260311",
+   "name": "Daily-Action-List-20260311.csv",
+   "path": "stock_data\\Daily-Action-List-20260311.csv",
+   "modified_at": 1790581746.6651554,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260310",
+   "name": "Daily-Action-List-20260310.csv",
+   "path": "stock_data\\Daily-Action-List-20260310.csv",
+   "modified_at": 1790580108.797378,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260309",
+   "name": "Daily-Action-List-20260309.csv",
+   "path": "stock_data\\Daily-Action-List-20260309.csv",
+   "modified_at": 1790580025.2065196,
+   "total": 8,
+   "has_backtest": true
+  },
+  {
+   "date": "20260306",
+   "name": "Daily-Action-List-20260306.csv",
+   "path": "stock_data\\Daily-Action-List-20260306.csv",
+   "modified_at": 1790579937.1611853,
+   "total": 10,
+   "has_backtest": true
+  },
+  {
+   "date": "20260305",
+   "name": "Daily-Action-List-20260305.csv",
+   "path": "stock_data\\Daily-Action-List-20260305.csv",
+   "modified_at": 1790579772.3584273,
+   "total": 9,
+   "has_backtest": true
+  },
+  {
+   "date": "20260304",
+   "name": "Daily-Action-List-20260304.csv",
+   "path": "stock_data\\Daily-Action-List-20260304.csv",
+   "modified_at": 1790579621.8000953,
+   "total": 10,
+   "has_backtest": true
+  },
+  {
+   "date": "20260303",
+   "name": "Daily-Action-List-20260303.csv",
+   "path": "stock_data\\Daily-Action-List-20260303.csv",
+   "modified_at": 1790579512.942806,
+   "total": 9,
+   "has_backtest": true
+  },
+  {
+   "date": "20260302",
+   "name": "Daily-Action-List-20260302.csv",
+   "path": "stock_data\\Daily-Action-List-20260302.csv",
+   "modified_at": 1790579431.8118508,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260227",
+   "name": "Daily-Action-List-20260227.csv",
+   "path": "stock_data\\Daily-Action-List-20260227.csv",
+   "modified_at": 1790579280.7256851,
+   "total": 11,
+   "has_backtest": true
+  },
+  {
+   "date": "20260226",
+   "name": "Daily-Action-List-20260226.csv",
+   "path": "stock_data\\Daily-Action-List-20260226.csv",
+   "modified_at": 1790579164.3194177,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260225",
+   "name": "Daily-Action-List-20260225.csv",
+   "path": "stock_data\\Daily-Action-List-20260225.csv",
+   "modified_at": 1790578993.5857277,
+   "total": 10,
+   "has_backtest": true
+  },
+  {
+   "date": "20260224",
+   "name": "Daily-Action-List-20260224.csv",
+   "path": "stock_data\\Daily-Action-List-20260224.csv",
+   "modified_at": 1790578856.6593828,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260213",
+   "name": "Daily-Action-List-20260213.csv",
+   "path": "stock_data\\Daily-Action-List-20260213.csv",
+   "modified_at": 1790578702.4015744,
+   "total": 11,
+   "has_backtest": true
+  },
+  {
+   "date": "20260212",
+   "name": "Daily-Action-List-20260212.csv",
+   "path": "stock_data\\Daily-Action-List-20260212.csv",
+   "modified_at": 1790578548.9704816,
+   "total": 9,
+   "has_backtest": true
+  },
+  {
+   "date": "20260211",
+   "name": "Daily-Action-List-20260211.csv",
+   "path": "stock_data\\Daily-Action-List-20260211.csv",
+   "modified_at": 1790578441.985092,
+   "total": 9,
+   "has_backtest": true
+  },
+  {
+   "date": "20260210",
+   "name": "Daily-Action-List-20260210.csv",
+   "path": "stock_data\\Daily-Action-List-20260210.csv",
+   "modified_at": 1790578309.2004383,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260209",
+   "name": "Daily-Action-List-20260209.csv",
+   "path": "stock_data\\Daily-Action-List-20260209.csv",
+   "modified_at": 1790578243.1428523,
+   "total": 10,
+   "has_backtest": true
+  },
+  {
+   "date": "20260206",
+   "name": "Daily-Action-List-20260206.csv",
+   "path": "stock_data\\Daily-Action-List-20260206.csv",
+   "modified_at": 1790578158.3635583,
+   "total": 7,
+   "has_backtest": true
+  },
+  {
+   "date": "20260205",
+   "name": "Daily-Action-List-20260205.csv",
+   "path": "stock_data\\Daily-Action-List-20260205.csv",
+   "modified_at": 1790578079.0712893,
+   "total": 10,
+   "has_backtest": true
+  },
+  {
+   "date": "20260204",
+   "name": "Daily-Action-List-20260204.csv",
+   "path": "stock_data\\Daily-Action-List-20260204.csv",
+   "modified_at": 1790577999.5832956,
+   "total": 9,
+   "has_backtest": true
+  },
+  {
+   "date": "20260203",
+   "name": "Daily-Action-List-20260203.csv",
+   "path": "stock_data\\Daily-Action-List-20260203.csv",
+   "modified_at": 1790577920.575191,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260202",
+   "name": "Daily-Action-List-20260202.csv",
+   "path": "stock_data\\Daily-Action-List-20260202.csv",
+   "modified_at": 1790577846.1787431,
+   "total": 11,
+   "has_backtest": true
+  },
+  {
+   "date": "20260130",
+   "name": "Daily-Action-List-20260130.csv",
+   "path": "stock_data\\Daily-Action-List-20260130.csv",
+   "modified_at": 1790577757.6142478,
+   "total": 11,
+   "has_backtest": true
+  },
+  {
+   "date": "20260129",
+   "name": "Daily-Action-List-20260129.csv",
+   "path": "stock_data\\Daily-Action-List-20260129.csv",
+   "modified_at": 1790577630.067457,
+   "total": 12,
+   "has_backtest": true
+  },
+  {
+   "date": "20260128",
+   "name": "Daily-Action-List-20260128.csv",
+   "path": "stock_data\\Daily-Action-List-20260128.csv",
+   "modified_at": 1790577531.6142569,
+   "total": 10,
+   "has_backtest": true
+  },
+  {
+   "date": "20260127",
+   "name": "Daily-Action-List-20260127.csv",
+   "path": "stock_data\\Daily-Action-List-20260127.csv",
+   "modified_at": 1790577464.1118834,
+   "total": 11,
+   "has_backtest": true
+  },
+  {
+   "date": "20260126",
+   "name": "Daily-Action-List-20260126.csv",
+   "path": "stock_data\\Daily-Action-List-20260126.csv",
+   "modified_at": 1790577394.2594874,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260123",
+   "name": "Daily-Action-List-20260123.csv",
+   "path": "stock_data\\Daily-Action-List-20260123.csv",
+   "modified_at": 1790577329.8455007,
+   "total": 12,
+   "has_backtest": true
+  },
+  {
+   "date": "20260122",
+   "name": "Daily-Action-List-20260122.csv",
+   "path": "stock_data\\Daily-Action-List-20260122.csv",
+   "modified_at": 1790577261.7690153,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260121",
+   "name": "Daily-Action-List-20260121.csv",
+   "path": "stock_data\\Daily-Action-List-20260121.csv",
+   "modified_at": 1790577188.1255953,
+   "total": 11,
+   "has_backtest": true
+  },
+  {
+   "date": "20260120",
+   "name": "Daily-Action-List-20260120.csv",
+   "path": "stock_data\\Daily-Action-List-20260120.csv",
+   "modified_at": 1790577109.4953556,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260119",
+   "name": "Daily-Action-List-20260119.csv",
+   "path": "stock_data\\Daily-Action-List-20260119.csv",
+   "modified_at": 1790576965.4470756,
+   "total": 11,
+   "has_backtest": true
+  },
+  {
+   "date": "20260116",
+   "name": "Daily-Action-List-20260116.csv",
+   "path": "stock_data\\Daily-Action-List-20260116.csv",
+   "modified_at": 1790576874.3946712,
+   "total": 11,
+   "has_backtest": true
+  },
+  {
+   "date": "20260115",
+   "name": "Daily-Action-List-20260115.csv",
+   "path": "stock_data\\Daily-Action-List-20260115.csv",
+   "modified_at": 1790576802.8361964,
+   "total": 13,
+   "has_backtest": true
+  },
+  {
+   "date": "20260114",
+   "name": "Daily-Action-List-20260114.csv",
+   "path": "stock_data\\Daily-Action-List-20260114.csv",
+   "modified_at": 1790576731.5913372,
+   "total": 10,
+   "has_backtest": true
+  },
+  {
+   "date": "20260113",
+   "name": "Daily-Action-List-20260113.csv",
+   "path": "stock_data\\Daily-Action-List-20260113.csv",
+   "modified_at": 1790576667.731112,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260112",
+   "name": "Daily-Action-List-20260112.csv",
+   "path": "stock_data\\Daily-Action-List-20260112.csv",
+   "modified_at": 1790576595.174577,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20260109",
+   "name": "Daily-Action-List-20260109.csv",
+   "path": "stock_data\\Daily-Action-List-20260109.csv",
+   "modified_at": 1790576529.7185488,
+   "total": 10,
+   "has_backtest": true
+  },
+  {
+   "date": "20260108",
+   "name": "Daily-Action-List-20260108.csv",
+   "path": "stock_data\\Daily-Action-List-20260108.csv",
+   "modified_at": 1790576467.8120594,
+   "total": 11,
+   "has_backtest": true
+  },
+  {
+   "date": "20260107",
+   "name": "Daily-Action-List-20260107.csv",
+   "path": "stock_data\\Daily-Action-List-20260107.csv",
+   "modified_at": 1790576403.2318597,
+   "total": 11,
+   "has_backtest": true
+  },
+  {
+   "date": "20260106",
+   "name": "Daily-Action-List-20260106.csv",
+   "path": "stock_data\\Daily-Action-List-20260106.csv",
+   "modified_at": 1790576344.2143922,
+   "total": 11,
+   "has_backtest": true
+  },
+  {
+   "date": "20260105",
+   "name": "Daily-Action-List-20260105.csv",
+   "path": "stock_data\\Daily-Action-List-20260105.csv",
+   "modified_at": 1790576279.5628731,
+   "total": 12,
+   "has_backtest": true
+  },
+  {
+   "date": "20251231",
+   "name": "Daily-Action-List-20251231.csv",
+   "path": "stock_data\\Daily-Action-List-20251231.csv",
+   "modified_at": 1790576160.1664772,
+   "total": 11,
+   "has_backtest": true
+  },
+  {
+   "date": "20251230",
+   "name": "Daily-Action-List-20251230.csv",
+   "path": "stock_data\\Daily-Action-List-20251230.csv",
+   "modified_at": 1790576053.7545848,
+   "total": 13,
+   "has_backtest": true
+  },
+  {
+   "date": "20251229",
+   "name": "Daily-Action-List-20251229.csv",
+   "path": "stock_data\\Daily-Action-List-20251229.csv",
+   "modified_at": 1790575991.0766861,
+   "total": 12,
+   "has_backtest": true
+  },
+  {
+   "date": "20251226",
+   "name": "Daily-Action-List-20251226.csv",
+   "path": "stock_data\\Daily-Action-List-20251226.csv",
+   "modified_at": 1790575936.7874327,
+   "total": 13,
+   "has_backtest": true
+  },
+  {
+   "date": "20251225",
+   "name": "Daily-Action-List-20251225.csv",
+   "path": "stock_data\\Daily-Action-List-20251225.csv",
+   "modified_at": 1790575860.05078,
+   "total": 13,
+   "has_backtest": true
+  },
+  {
+   "date": "20251224",
+   "name": "Daily-Action-List-20251224.csv",
+   "path": "stock_data\\Daily-Action-List-20251224.csv",
+   "modified_at": 1790575809.8820822,
+   "total": 11,
+   "has_backtest": true
+  },
+  {
+   "date": "20251223",
+   "name": "Daily-Action-List-20251223.csv",
+   "path": "stock_data\\Daily-Action-List-20251223.csv",
+   "modified_at": 1790575756.4341643,
+   "total": 12,
+   "has_backtest": true
+  },
+  {
+   "date": "20251222",
+   "name": "Daily-Action-List-20251222.csv",
+   "path": "stock_data\\Daily-Action-List-20251222.csv",
+   "modified_at": 1790575708.836282,
+   "total": 12,
+   "has_backtest": true
+  },
+  {
+   "date": "20251219",
+   "name": "Daily-Action-List-20251219.csv",
+   "path": "stock_data\\Daily-Action-List-20251219.csv",
+   "modified_at": 1790575660.8306167,
+   "total": 11,
+   "has_backtest": true
+  },
+  {
+   "date": "20251218",
+   "name": "Daily-Action-List-20251218.csv",
+   "path": "stock_data\\Daily-Action-List-20251218.csv",
+   "modified_at": 1790575612.1055918,
+   "total": 13,
+   "has_backtest": true
+  },
+  {
+   "date": "20251217",
+   "name": "Daily-Action-List-20251217.csv",
+   "path": "stock_data\\Daily-Action-List-20251217.csv",
+   "modified_at": 1790575545.523103,
+   "total": 13,
+   "has_backtest": true
+  },
+  {
+   "date": "20251216",
+   "name": "Daily-Action-List-20251216.csv",
+   "path": "stock_data\\Daily-Action-List-20251216.csv",
+   "modified_at": 1790575436.98904,
+   "total": 11,
+   "has_backtest": true
+  },
+  {
+   "date": "20251215",
+   "name": "Daily-Action-List-20251215.csv",
+   "path": "stock_data\\Daily-Action-List-20251215.csv",
+   "modified_at": 1790575356.8199773,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20251212",
+   "name": "Daily-Action-List-20251212.csv",
+   "path": "stock_data\\Daily-Action-List-20251212.csv",
+   "modified_at": 1790575278.6648166,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20251211",
+   "name": "Daily-Action-List-20251211.csv",
+   "path": "stock_data\\Daily-Action-List-20251211.csv",
+   "modified_at": 1790575200.238817,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20251210",
+   "name": "Daily-Action-List-20251210.csv",
+   "path": "stock_data\\Daily-Action-List-20251210.csv",
+   "modified_at": 1790575121.7561524,
+   "total": 10,
+   "has_backtest": true
+  },
+  {
+   "date": "20251209",
+   "name": "Daily-Action-List-20251209.csv",
+   "path": "stock_data\\Daily-Action-List-20251209.csv",
+   "modified_at": 1790575044.2287028,
+   "total": 10,
+   "has_backtest": true
+  },
+  {
+   "date": "20251208",
+   "name": "Daily-Action-List-20251208.csv",
+   "path": "stock_data\\Daily-Action-List-20251208.csv",
+   "modified_at": 1790574968.4085224,
+   "total": 13,
+   "has_backtest": true
+  },
+  {
+   "date": "20251205",
+   "name": "Daily-Action-List-20251205.csv",
+   "path": "stock_data\\Daily-Action-List-20251205.csv",
+   "modified_at": 1790574888.633456,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20251204",
+   "name": "Daily-Action-List-20251204.csv",
+   "path": "stock_data\\Daily-Action-List-20251204.csv",
+   "modified_at": 1790574809.6901956,
+   "total": 12,
+   "has_backtest": true
+  },
+  {
+   "date": "20251203",
+   "name": "Daily-Action-List-20251203.csv",
+   "path": "stock_data\\Daily-Action-List-20251203.csv",
+   "modified_at": 1790574717.615709,
+   "total": 12,
+   "has_backtest": true
+  },
+  {
+   "date": "20251202",
+   "name": "Daily-Action-List-20251202.csv",
+   "path": "stock_data\\Daily-Action-List-20251202.csv",
+   "modified_at": 1790574643.8651085,
+   "total": 12,
+   "has_backtest": true
+  },
+  {
+   "date": "20251201",
+   "name": "Daily-Action-List-20251201.csv",
+   "path": "stock_data\\Daily-Action-List-20251201.csv",
+   "modified_at": 1790574564.3700192,
+   "total": 11,
+   "has_backtest": true
+  },
+  {
+   "date": "20251128",
+   "name": "Daily-Action-List-20251128.csv",
+   "path": "stock_data\\Daily-Action-List-20251128.csv",
+   "modified_at": 1790574474.5852425,
+   "total": 12,
+   "has_backtest": true
+  },
+  {
+   "date": "20251127",
+   "name": "Daily-Action-List-20251127.csv",
+   "path": "stock_data\\Daily-Action-List-20251127.csv",
+   "modified_at": 1790574422.559487,
+   "total": 14,
+   "has_backtest": true
+  },
+  {
+   "date": "20251126",
+   "name": "Daily-Action-List-20251126.csv",
+   "path": "stock_data\\Daily-Action-List-20251126.csv",
+   "modified_at": 1790574340.6199818,
+   "total": 13,
+   "has_backtest": true
+  },
+  {
+   "date": "20251125",
+   "name": "Daily-Action-List-20251125.csv",
+   "path": "stock_data\\Daily-Action-List-20251125.csv",
+   "modified_at": 1790574272.3251796,
+   "total": 13,
+   "has_backtest": true
+  },
+  {
+   "date": "20251124",
+   "name": "Daily-Action-List-20251124.csv",
+   "path": "stock_data\\Daily-Action-List-20251124.csv",
+   "modified_at": 1790574202.018063,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20251121",
+   "name": "Daily-Action-List-20251121.csv",
+   "path": "stock_data\\Daily-Action-List-20251121.csv",
+   "modified_at": 1790574129.3227615,
+   "total": 13,
+   "has_backtest": true
+  },
+  {
+   "date": "20251120",
+   "name": "Daily-Action-List-20251120.csv",
+   "path": "stock_data\\Daily-Action-List-20251120.csv",
+   "modified_at": 1790574061.114569,
+   "total": 13,
+   "has_backtest": true
+  },
+  {
+   "date": "20251119",
+   "name": "Daily-Action-List-20251119.csv",
+   "path": "stock_data\\Daily-Action-List-20251119.csv",
+   "modified_at": 1790573996.6125958,
+   "total": 13,
+   "has_backtest": true
+  },
+  {
+   "date": "20251118",
+   "name": "Daily-Action-List-20251118.csv",
+   "path": "stock_data\\Daily-Action-List-20251118.csv",
+   "modified_at": 1790573925.4929683,
+   "total": 14,
+   "has_backtest": true
+  },
+  {
+   "date": "20251117",
+   "name": "Daily-Action-List-20251117.csv",
+   "path": "stock_data\\Daily-Action-List-20251117.csv",
+   "modified_at": 1790573855.2727046,
+   "total": 13,
+   "has_backtest": true
+  },
+  {
+   "date": "20251114",
+   "name": "Daily-Action-List-20251114.csv",
+   "path": "stock_data\\Daily-Action-List-20251114.csv",
+   "modified_at": 1790573781.613317,
+   "total": 13,
+   "has_backtest": true
+  },
+  {
+   "date": "20251113",
+   "name": "Daily-Action-List-20251113.csv",
+   "path": "stock_data\\Daily-Action-List-20251113.csv",
+   "modified_at": 1790573715.7884278,
+   "total": 13,
+   "has_backtest": true
+  },
+  {
+   "date": "20251112",
+   "name": "Daily-Action-List-20251112.csv",
+   "path": "stock_data\\Daily-Action-List-20251112.csv",
+   "modified_at": 1790573650.6871662,
+   "total": 14,
+   "has_backtest": true
+  },
+  {
+   "date": "20251111",
+   "name": "Daily-Action-List-20251111.csv",
+   "path": "stock_data\\Daily-Action-List-20251111.csv",
+   "modified_at": 1790573582.7058938,
+   "total": 13,
+   "has_backtest": true
+  },
+  {
+   "date": "20251110",
+   "name": "Daily-Action-List-20251110.csv",
+   "path": "stock_data\\Daily-Action-List-20251110.csv",
+   "modified_at": 1790573507.8799121,
+   "total": 12,
+   "has_backtest": true
+  },
+  {
+   "date": "20251107",
+   "name": "Daily-Action-List-20251107.csv",
+   "path": "stock_data\\Daily-Action-List-20251107.csv",
+   "modified_at": 1790527664.149377,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20251106",
+   "name": "Daily-Action-List-20251106.csv",
+   "path": "stock_data\\Daily-Action-List-20251106.csv",
+   "modified_at": 1790527627.787542,
+   "total": 12,
+   "has_backtest": true
+  },
+  {
+   "date": "20251105",
+   "name": "Daily-Action-List-20251105.csv",
+   "path": "stock_data\\Daily-Action-List-20251105.csv",
+   "modified_at": 1790527546.2934752,
+   "total": 13,
+   "has_backtest": true
+  },
+  {
+   "date": "20251104",
+   "name": "Daily-Action-List-20251104.csv",
+   "path": "stock_data\\Daily-Action-List-20251104.csv",
+   "modified_at": 1790527467.4584947,
+   "total": 12,
+   "has_backtest": true
+  },
+  {
+   "date": "20251103",
+   "name": "Daily-Action-List-20251103.csv",
+   "path": "stock_data\\Daily-Action-List-20251103.csv",
+   "modified_at": 1790527411.9935787,
+   "total": 12,
+   "has_backtest": true
+  },
+  {
+   "date": "20251031",
+   "name": "Daily-Action-List-20251031.csv",
+   "path": "stock_data\\Daily-Action-List-20251031.csv",
+   "modified_at": 1790527363.4703152,
+   "total": 13,
+   "has_backtest": true
+  },
+  {
+   "date": "20251030",
+   "name": "Daily-Action-List-20251030.csv",
+   "path": "stock_data\\Daily-Action-List-20251030.csv",
+   "modified_at": 1790527306.6549997,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20251029",
+   "name": "Daily-Action-List-20251029.csv",
+   "path": "stock_data\\Daily-Action-List-20251029.csv",
+   "modified_at": 1790527268.762887,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20251028",
+   "name": "Daily-Action-List-20251028.csv",
+   "path": "stock_data\\Daily-Action-List-20251028.csv",
+   "modified_at": 1790527228.05676,
+   "total": 12,
+   "has_backtest": true
+  },
+  {
+   "date": "20251027",
+   "name": "Daily-Action-List-20251027.csv",
+   "path": "stock_data\\Daily-Action-List-20251027.csv",
+   "modified_at": 1790527187.64302,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20251024",
+   "name": "Daily-Action-List-20251024.csv",
+   "path": "stock_data\\Daily-Action-List-20251024.csv",
+   "modified_at": 1790527145.8920555,
+   "total": 11,
+   "has_backtest": true
+  },
+  {
+   "date": "20251023",
+   "name": "Daily-Action-List-20251023.csv",
+   "path": "stock_data\\Daily-Action-List-20251023.csv",
+   "modified_at": 1790527107.7877285,
+   "total": 11,
+   "has_backtest": true
+  },
+  {
+   "date": "20251022",
+   "name": "Daily-Action-List-20251022.csv",
+   "path": "stock_data\\Daily-Action-List-20251022.csv",
+   "modified_at": 1790527076.5794728,
+   "total": 12,
+   "has_backtest": true
+  },
+  {
+   "date": "20251021",
+   "name": "Daily-Action-List-20251021.csv",
+   "path": "stock_data\\Daily-Action-List-20251021.csv",
+   "modified_at": 1790527037.30935,
+   "total": 13,
+   "has_backtest": true
+  },
+  {
+   "date": "20251020",
+   "name": "Daily-Action-List-20251020.csv",
+   "path": "stock_data\\Daily-Action-List-20251020.csv",
+   "modified_at": 1790527002.4213765,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20251017",
+   "name": "Daily-Action-List-20251017.csv",
+   "path": "stock_data\\Daily-Action-List-20251017.csv",
+   "modified_at": 1790526969.4801314,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20251016",
+   "name": "Daily-Action-List-20251016.csv",
+   "path": "stock_data\\Daily-Action-List-20251016.csv",
+   "modified_at": 1790526914.517953,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20251015",
+   "name": "Daily-Action-List-20251015.csv",
+   "path": "stock_data\\Daily-Action-List-20251015.csv",
+   "modified_at": 1790526875.104212,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20251014",
+   "name": "Daily-Action-List-20251014.csv",
+   "path": "stock_data\\Daily-Action-List-20251014.csv",
+   "modified_at": 1790526848.4645493,
+   "total": 13,
+   "has_backtest": true
+  },
+  {
+   "date": "20251013",
+   "name": "Daily-Action-List-20251013.csv",
+   "path": "stock_data\\Daily-Action-List-20251013.csv",
+   "modified_at": 1790526798.1369226,
+   "total": 13,
+   "has_backtest": true
+  },
+  {
+   "date": "20251010",
+   "name": "Daily-Action-List-20251010.csv",
+   "path": "stock_data\\Daily-Action-List-20251010.csv",
+   "modified_at": 1790526799.5296004,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20251009",
+   "name": "Daily-Action-List-20251009.csv",
+   "path": "stock_data\\Daily-Action-List-20251009.csv",
+   "modified_at": 1790526763.11995,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20250930",
+   "name": "Daily-Action-List-20250930.csv",
+   "path": "stock_data\\Daily-Action-List-20250930.csv",
+   "modified_at": 1790526722.5072937,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20250929",
+   "name": "Daily-Action-List-20250929.csv",
+   "path": "stock_data\\Daily-Action-List-20250929.csv",
+   "modified_at": 1790526702.1469898,
+   "total": 14,
+   "has_backtest": true
+  },
+  {
+   "date": "20250926",
+   "name": "Daily-Action-List-20250926.csv",
+   "path": "stock_data\\Daily-Action-List-20250926.csv",
+   "modified_at": 1790526674.032367,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20250925",
+   "name": "Daily-Action-List-20250925.csv",
+   "path": "stock_data\\Daily-Action-List-20250925.csv",
+   "modified_at": 1790526636.612698,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20250924",
+   "name": "Daily-Action-List-20250924.csv",
+   "path": "stock_data\\Daily-Action-List-20250924.csv",
+   "modified_at": 1790526587.284687,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20250923",
+   "name": "Daily-Action-List-20250923.csv",
+   "path": "stock_data\\Daily-Action-List-20250923.csv",
+   "modified_at": 1790526511.8478858,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20250922",
+   "name": "Daily-Action-List-20250922.csv",
+   "path": "stock_data\\Daily-Action-List-20250922.csv",
+   "modified_at": 1790526433.4363368,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20250919",
+   "name": "Daily-Action-List-20250919.csv",
+   "path": "stock_data\\Daily-Action-List-20250919.csv",
+   "modified_at": 1790526323.5093694,
+   "total": 11,
+   "has_backtest": true
+  },
+  {
+   "date": "20250918",
+   "name": "Daily-Action-List-20250918.csv",
+   "path": "stock_data\\Daily-Action-List-20250918.csv",
+   "modified_at": 1790526212.3913898,
+   "total": 11,
+   "has_backtest": true
+  },
+  {
+   "date": "20250917",
+   "name": "Daily-Action-List-20250917.csv",
+   "path": "stock_data\\Daily-Action-List-20250917.csv",
+   "modified_at": 1790526134.2172053,
+   "total": 11,
+   "has_backtest": true
+  },
+  {
+   "date": "20250916",
+   "name": "Daily-Action-List-20250916.csv",
+   "path": "stock_data\\Daily-Action-List-20250916.csv",
+   "modified_at": 1790526106.166264,
+   "total": 3,
+   "has_backtest": true
+  },
+  {
+   "date": "20250915",
+   "name": "Daily-Action-List-20250915.csv",
+   "path": "stock_data\\Daily-Action-List-20250915.csv",
+   "modified_at": 1790526065.0525439,
+   "total": 10,
+   "has_backtest": true
+  },
+  {
+   "date": "20250912",
+   "name": "Daily-Action-List-20250912.csv",
+   "path": "stock_data\\Daily-Action-List-20250912.csv",
+   "modified_at": 1790526067.1348457,
+   "total": 8,
+   "has_backtest": true
+  },
+  {
+   "date": "20250911",
+   "name": "Daily-Action-List-20250911.csv",
+   "path": "stock_data\\Daily-Action-List-20250911.csv",
+   "modified_at": 1790526000.5241115,
+   "total": 12,
+   "has_backtest": true
+  },
+  {
+   "date": "20250910",
+   "name": "Daily-Action-List-20250910.csv",
+   "path": "stock_data\\Daily-Action-List-20250910.csv",
+   "modified_at": 1790525967.5785265,
+   "total": 9,
+   "has_backtest": true
+  },
+  {
+   "date": "20250909",
+   "name": "Daily-Action-List-20250909.csv",
+   "path": "stock_data\\Daily-Action-List-20250909.csv",
+   "modified_at": 1790525929.2787175,
+   "total": 12,
+   "has_backtest": true
+  },
+  {
+   "date": "20250908",
+   "name": "Daily-Action-List-20250908.csv",
+   "path": "stock_data\\Daily-Action-List-20250908.csv",
+   "modified_at": 1790526018.1350665,
+   "total": 9,
+   "has_backtest": true
+  },
+  {
+   "date": "20250905",
+   "name": "Daily-Action-List-20250905.csv",
+   "path": "stock_data\\Daily-Action-List-20250905.csv",
+   "modified_at": 1790525862.807433,
+   "total": 11,
+   "has_backtest": true
+  },
+  {
+   "date": "20250904",
+   "name": "Daily-Action-List-20250904.csv",
+   "path": "stock_data\\Daily-Action-List-20250904.csv",
+   "modified_at": 1790525826.3497827,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20250903",
+   "name": "Daily-Action-List-20250903.csv",
+   "path": "stock_data\\Daily-Action-List-20250903.csv",
+   "modified_at": 1790525806.619608,
+   "total": 11,
+   "has_backtest": true
+  },
+  {
+   "date": "20250902",
+   "name": "Daily-Action-List-20250902.csv",
+   "path": "stock_data\\Daily-Action-List-20250902.csv",
+   "modified_at": 1790525786.5934565,
+   "total": 12,
+   "has_backtest": true
+  },
+  {
+   "date": "20250901",
+   "name": "Daily-Action-List-20250901.csv",
+   "path": "stock_data\\Daily-Action-List-20250901.csv",
+   "modified_at": 1790525774.5708995,
+   "total": 5,
+   "has_backtest": true
+  },
+  {
+   "date": "20250829",
+   "name": "Daily-Action-List-20250829.csv",
+   "path": "stock_data\\Daily-Action-List-20250829.csv",
+   "modified_at": 1790525758.652613,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20250828",
+   "name": "Daily-Action-List-20250828.csv",
+   "path": "stock_data\\Daily-Action-List-20250828.csv",
+   "modified_at": 1790525745.5534456,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20250827",
+   "name": "Daily-Action-List-20250827.csv",
+   "path": "stock_data\\Daily-Action-List-20250827.csv",
+   "modified_at": 1790525733.0713887,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20250826",
+   "name": "Daily-Action-List-20250826.csv",
+   "path": "stock_data\\Daily-Action-List-20250826.csv",
+   "modified_at": 1790525722.064724,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20250825",
+   "name": "Daily-Action-List-20250825.csv",
+   "path": "stock_data\\Daily-Action-List-20250825.csv",
+   "modified_at": 1790525714.1551616,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20250822",
+   "name": "Daily-Action-List-20250822.csv",
+   "path": "stock_data\\Daily-Action-List-20250822.csv",
+   "modified_at": 1790525705.3611865,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20250821",
+   "name": "Daily-Action-List-20250821.csv",
+   "path": "stock_data\\Daily-Action-List-20250821.csv",
+   "modified_at": 1790525694.4706826,
+   "total": 11,
+   "has_backtest": true
+  },
+  {
+   "date": "20250820",
+   "name": "Daily-Action-List-20250820.csv",
+   "path": "stock_data\\Daily-Action-List-20250820.csv",
+   "modified_at": 1790525676.8450148,
+   "total": 10,
+   "has_backtest": true
+  },
+  {
+   "date": "20250819",
+   "name": "Daily-Action-List-20250819.csv",
+   "path": "stock_data\\Daily-Action-List-20250819.csv",
+   "modified_at": 1790525669.58694,
+   "total": 10,
+   "has_backtest": true
+  },
+  {
+   "date": "20250818",
+   "name": "Daily-Action-List-20250818.csv",
+   "path": "stock_data\\Daily-Action-List-20250818.csv",
+   "modified_at": 1790525661.0533977,
+   "total": 10,
+   "has_backtest": true
+  },
+  {
+   "date": "20250815",
+   "name": "Daily-Action-List-20250815.csv",
+   "path": "stock_data\\Daily-Action-List-20250815.csv",
+   "modified_at": 1790525652.1186416,
+   "total": 10,
+   "has_backtest": true
+  },
+  {
+   "date": "20250814",
+   "name": "Daily-Action-List-20250814.csv",
+   "path": "stock_data\\Daily-Action-List-20250814.csv",
+   "modified_at": 1790525643.8593645,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20250813",
+   "name": "Daily-Action-List-20250813.csv",
+   "path": "stock_data\\Daily-Action-List-20250813.csv",
+   "modified_at": 1790525630.169739,
+   "total": 12,
+   "has_backtest": true
+  },
+  {
+   "date": "20250812",
+   "name": "Daily-Action-List-20250812.csv",
+   "path": "stock_data\\Daily-Action-List-20250812.csv",
+   "modified_at": 1790525615.2156026,
+   "total": 11,
+   "has_backtest": true
+  },
+  {
+   "date": "20250811",
+   "name": "Daily-Action-List-20250811.csv",
+   "path": "stock_data\\Daily-Action-List-20250811.csv",
+   "modified_at": 1790525589.9830797,
+   "total": 12,
+   "has_backtest": true
+  },
+  {
+   "date": "20250808",
+   "name": "Daily-Action-List-20250808.csv",
+   "path": "stock_data\\Daily-Action-List-20250808.csv",
+   "modified_at": 1790525552.4690828,
+   "total": 12,
+   "has_backtest": true
+  },
+  {
+   "date": "20250807",
+   "name": "Daily-Action-List-20250807.csv",
+   "path": "stock_data\\Daily-Action-List-20250807.csv",
+   "modified_at": 1790525518.1900644,
+   "total": 13,
+   "has_backtest": true
+  },
+  {
+   "date": "20250806",
+   "name": "Daily-Action-List-20250806.csv",
+   "path": "stock_data\\Daily-Action-List-20250806.csv",
+   "modified_at": 1790525409.2495003,
+   "total": 15,
+   "has_backtest": true
+  },
+  {
+   "date": "20250805",
+   "name": "Daily-Action-List-20250805.csv",
+   "path": "stock_data\\Daily-Action-List-20250805.csv",
+   "modified_at": 1790525348.559472,
+   "total": 11,
+   "has_backtest": true
+  },
+  {
+   "date": "20250804",
+   "name": "Daily-Action-List-20250804.csv",
+   "path": "stock_data\\Daily-Action-List-20250804.csv",
+   "modified_at": 1790525253.3025446,
+   "total": 11,
+   "has_backtest": true
+  },
+  {
+   "date": "20250801",
+   "name": "Daily-Action-List-20250801.csv",
+   "path": "stock_data\\Daily-Action-List-20250801.csv",
+   "modified_at": 1790525230.1628666,
+   "total": 15,
+   "has_backtest": true
+  }
+ ]
+}

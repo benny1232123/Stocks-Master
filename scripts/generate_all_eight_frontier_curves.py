@@ -52,17 +52,17 @@ today_dt = idx_df['date_dt'].iloc[-1]
 
 timeframes_def = [
     {
-        "id": "day",
-        "name": "📅 日 (近阶段逐日滚动)",
-        "short_name": "日",
-        "start": (today_dt - pd.DateOffset(days=15)).strftime('%Y-%m-%d'),
+        "id": "week",
+        "name": "📅 周 (近5日实盘区间)",
+        "short_name": "周",
+        "start": str(idx_df['date'].iloc[-min(5, len(idx_df))]),
         "end": today_str
     },
     {
-        "id": "week",
-        "name": "📅 周 (近1周实盘区间)",
-        "short_name": "周",
-        "start": (today_dt - pd.DateOffset(days=7)).strftime('%Y-%m-%d'),
+        "id": "day",
+        "name": "📅 双周 (近10日实盘区间)",
+        "short_name": "双周",
+        "start": str(idx_df['date'].iloc[-min(10, len(idx_df))]),
         "end": today_str
     },
     {
