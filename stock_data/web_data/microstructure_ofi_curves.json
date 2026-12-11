@@ -3,100 +3,100 @@
     "id": "day",
     "name": "📅 日 (近阶段逐日滚动)",
     "short_name": "日",
-    "start": "2026-11-25",
-    "end": "2026-12-10",
+    "start": "2026-11-26",
+    "end": "2026-12-11",
     "days": 12,
-    "total_strategy_return": 0.69,
-    "total_benchmark_return": 2.11,
-    "total_excess_return": -1.42,
+    "total_strategy_return": 0.72,
+    "total_benchmark_return": 2.35,
+    "total_excess_return": -1.63,
     "max_drawdown": -0.2,
-    "benchmark_max_drawdown": -2.92,
-    "sharpe": 4.26,
+    "benchmark_max_drawdown": -3.03,
+    "sharpe": 4.56,
     "win_rate": 50.0,
     "curve": [
       {
-        "date": "2026-11-25",
-        "strategy_return": -0.17,
-        "benchmark_return": -1.65,
-        "excess_return": 1.48,
-        "batch_return": -0.17
-      },
-      {
         "date": "2026-11-26",
-        "strategy_return": -0.13,
-        "benchmark_return": -1.6,
-        "excess_return": 1.47,
+        "strategy_return": 0.04,
+        "benchmark_return": 0.06,
+        "excess_return": -0.02,
         "batch_return": 0.04
       },
       {
         "date": "2026-11-27",
-        "strategy_return": 0.42,
-        "benchmark_return": 2.5,
-        "excess_return": -2.08,
+        "strategy_return": 0.6,
+        "benchmark_return": 4.23,
+        "excess_return": -3.63,
         "batch_return": 0.56
       },
       {
         "date": "2026-11-30",
-        "strategy_return": 0.62,
-        "benchmark_return": 3.8,
-        "excess_return": -3.18,
+        "strategy_return": 0.79,
+        "benchmark_return": 5.54,
+        "excess_return": -4.75,
         "batch_return": 0.19
       },
       {
         "date": "2026-12-01",
-        "strategy_return": 0.55,
-        "benchmark_return": 2.99,
-        "excess_return": -2.44,
+        "strategy_return": 0.73,
+        "benchmark_return": 4.72,
+        "excess_return": -3.99,
         "batch_return": -0.06
       },
       {
         "date": "2026-12-02",
-        "strategy_return": 0.57,
-        "benchmark_return": 2.83,
-        "excess_return": -2.26,
+        "strategy_return": 0.74,
+        "benchmark_return": 4.56,
+        "excess_return": -3.82,
         "batch_return": 0.02
       },
       {
         "date": "2026-12-03",
-        "strategy_return": 0.55,
-        "benchmark_return": 2.42,
-        "excess_return": -1.87,
+        "strategy_return": 0.73,
+        "benchmark_return": 4.15,
+        "excess_return": -3.42,
         "batch_return": -0.02
       },
       {
         "date": "2026-12-04",
-        "strategy_return": 0.42,
-        "benchmark_return": 1.06,
-        "excess_return": -0.64,
+        "strategy_return": 0.59,
+        "benchmark_return": 2.76,
+        "excess_return": -2.17,
         "batch_return": -0.13
       },
       {
         "date": "2026-12-07",
-        "strategy_return": 0.42,
-        "benchmark_return": 0.76,
-        "excess_return": -0.34,
+        "strategy_return": 0.59,
+        "benchmark_return": 2.46,
+        "excess_return": -1.87,
         "batch_return": -0.0
       },
       {
         "date": "2026-12-08",
-        "strategy_return": 0.51,
-        "benchmark_return": 1.26,
-        "excess_return": -0.75,
+        "strategy_return": 0.69,
+        "benchmark_return": 2.97,
+        "excess_return": -2.28,
         "batch_return": 0.1
       },
       {
         "date": "2026-12-09",
-        "strategy_return": 0.49,
-        "benchmark_return": 0.81,
-        "excess_return": -0.32,
+        "strategy_return": 0.67,
+        "benchmark_return": 2.5,
+        "excess_return": -1.83,
         "batch_return": -0.02
       },
       {
         "date": "2026-12-10",
-        "strategy_return": 0.69,
-        "benchmark_return": 2.11,
-        "excess_return": -1.42,
+        "strategy_return": 0.86,
+        "benchmark_return": 3.83,
+        "excess_return": -2.97,
         "batch_return": 0.2
+      },
+      {
+        "date": "2026-12-11",
+        "strategy_return": 0.72,
+        "benchmark_return": 2.35,
+        "excess_return": -1.63,
+        "batch_return": -0.14
       }
     ]
   },
@@ -104,58 +104,58 @@
     "id": "week",
     "name": "📅 周 (近1周实盘区间)",
     "short_name": "周",
-    "start": "2026-12-03",
-    "end": "2026-12-10",
+    "start": "2026-12-04",
+    "end": "2026-12-11",
     "days": 6,
-    "total_strategy_return": 0.12,
-    "total_benchmark_return": -0.71,
-    "total_excess_return": 0.83,
-    "max_drawdown": -0.13,
-    "benchmark_max_drawdown": -1.62,
-    "sharpe": 1.49,
+    "total_strategy_return": -0.01,
+    "total_benchmark_return": -1.73,
+    "total_excess_return": 1.72,
+    "max_drawdown": -0.14,
+    "benchmark_max_drawdown": -1.42,
+    "sharpe": -1.38,
     "win_rate": 33.3,
     "curve": [
       {
-        "date": "2026-12-03",
-        "strategy_return": -0.02,
-        "benchmark_return": -0.4,
-        "excess_return": 0.38,
-        "batch_return": -0.02
-      },
-      {
         "date": "2026-12-04",
-        "strategy_return": -0.15,
-        "benchmark_return": -1.72,
-        "excess_return": 1.57,
+        "strategy_return": -0.13,
+        "benchmark_return": -1.33,
+        "excess_return": 1.2,
         "batch_return": -0.13
       },
       {
         "date": "2026-12-07",
-        "strategy_return": -0.15,
-        "benchmark_return": -2.01,
-        "excess_return": 1.86,
+        "strategy_return": -0.13,
+        "benchmark_return": -1.62,
+        "excess_return": 1.49,
         "batch_return": -0.0
       },
       {
         "date": "2026-12-08",
-        "strategy_return": -0.05,
-        "benchmark_return": -1.53,
-        "excess_return": 1.48,
+        "strategy_return": -0.04,
+        "benchmark_return": -1.14,
+        "excess_return": 1.1,
         "batch_return": 0.1
       },
       {
         "date": "2026-12-09",
-        "strategy_return": -0.08,
-        "benchmark_return": -1.97,
-        "excess_return": 1.89,
+        "strategy_return": -0.06,
+        "benchmark_return": -1.58,
+        "excess_return": 1.52,
         "batch_return": -0.02
       },
       {
         "date": "2026-12-10",
-        "strategy_return": 0.12,
-        "benchmark_return": -0.71,
-        "excess_return": 0.83,
+        "strategy_return": 0.14,
+        "benchmark_return": -0.31,
+        "excess_return": 0.45,
         "batch_return": 0.2
+      },
+      {
+        "date": "2026-12-11",
+        "strategy_return": -0.01,
+        "benchmark_return": -1.73,
+        "excess_return": 1.72,
+        "batch_return": -0.14
       }
     ]
   },
@@ -163,177 +163,177 @@
     "id": "month",
     "name": "📅 月 (近1月实盘区间)",
     "short_name": "月",
-    "start": "2026-11-10",
-    "end": "2026-12-10",
+    "start": "2026-11-11",
+    "end": "2026-12-11",
     "days": 23,
-    "total_strategy_return": 0.78,
-    "total_benchmark_return": -0.22,
-    "total_excess_return": 1.0,
+    "total_strategy_return": 0.59,
+    "total_benchmark_return": -1.71,
+    "total_excess_return": 2.3,
     "max_drawdown": -0.21,
     "benchmark_max_drawdown": -4.35,
-    "sharpe": 2.8,
-    "win_rate": 56.5,
+    "sharpe": 1.77,
+    "win_rate": 52.2,
     "curve": [
       {
-        "date": "2026-11-10",
-        "strategy_return": 0.04,
-        "benchmark_return": 0.07,
-        "excess_return": -0.03,
-        "batch_return": 0.04
-      },
-      {
         "date": "2026-11-11",
-        "strategy_return": 0.13,
-        "benchmark_return": 0.48,
-        "excess_return": -0.35,
+        "strategy_return": 0.09,
+        "benchmark_return": 0.41,
+        "excess_return": -0.32,
         "batch_return": 0.09
       },
       {
         "date": "2026-11-12",
-        "strategy_return": 0.07,
-        "benchmark_return": -0.3,
-        "excess_return": 0.37,
+        "strategy_return": 0.02,
+        "benchmark_return": -0.37,
+        "excess_return": 0.39,
         "batch_return": -0.06
       },
       {
         "date": "2026-11-13",
-        "strategy_return": 0.01,
-        "benchmark_return": -0.98,
-        "excess_return": 0.99,
+        "strategy_return": -0.03,
+        "benchmark_return": -1.05,
+        "excess_return": 1.02,
         "batch_return": -0.05
       },
       {
         "date": "2026-11-16",
-        "strategy_return": -0.06,
-        "benchmark_return": -1.88,
-        "excess_return": 1.82,
+        "strategy_return": -0.11,
+        "benchmark_return": -1.95,
+        "excess_return": 1.84,
         "batch_return": -0.08
       },
       {
         "date": "2026-11-17",
-        "strategy_return": -0.04,
-        "benchmark_return": -1.96,
-        "excess_return": 1.92,
+        "strategy_return": -0.08,
+        "benchmark_return": -2.04,
+        "excess_return": 1.96,
         "batch_return": 0.02
       },
       {
         "date": "2026-11-18",
-        "strategy_return": 0.02,
-        "benchmark_return": -1.78,
-        "excess_return": 1.8,
+        "strategy_return": -0.03,
+        "benchmark_return": -1.86,
+        "excess_return": 1.83,
         "batch_return": 0.06
       },
       {
         "date": "2026-11-19",
-        "strategy_return": 0.05,
-        "benchmark_return": -1.76,
-        "excess_return": 1.81,
+        "strategy_return": 0.01,
+        "benchmark_return": -1.83,
+        "excess_return": 1.84,
         "batch_return": 0.04
       },
       {
         "date": "2026-11-20",
-        "strategy_return": -0.01,
-        "benchmark_return": -2.5,
-        "excess_return": 2.49,
+        "strategy_return": -0.05,
+        "benchmark_return": -2.58,
+        "excess_return": 2.53,
         "batch_return": -0.06
       },
       {
         "date": "2026-11-23",
-        "strategy_return": 0.04,
-        "benchmark_return": -2.41,
-        "excess_return": 2.45,
+        "strategy_return": -0.0,
+        "benchmark_return": -2.48,
+        "excess_return": 2.48,
         "batch_return": 0.05
       },
       {
         "date": "2026-11-24",
-        "strategy_return": 0.09,
-        "benchmark_return": -2.28,
-        "excess_return": 2.37,
+        "strategy_return": 0.05,
+        "benchmark_return": -2.35,
+        "excess_return": 2.4,
         "batch_return": 0.05
       },
       {
         "date": "2026-11-25",
-        "strategy_return": -0.08,
-        "benchmark_return": -3.89,
-        "excess_return": 3.81,
+        "strategy_return": -0.12,
+        "benchmark_return": -3.96,
+        "excess_return": 3.84,
         "batch_return": -0.17
       },
       {
         "date": "2026-11-26",
-        "strategy_return": -0.04,
-        "benchmark_return": -3.84,
-        "excess_return": 3.8,
+        "strategy_return": -0.08,
+        "benchmark_return": -3.91,
+        "excess_return": 3.83,
         "batch_return": 0.04
       },
       {
         "date": "2026-11-27",
-        "strategy_return": 0.52,
-        "benchmark_return": 0.17,
-        "excess_return": 0.35,
+        "strategy_return": 0.47,
+        "benchmark_return": 0.1,
+        "excess_return": 0.37,
         "batch_return": 0.56
       },
       {
         "date": "2026-11-30",
-        "strategy_return": 0.71,
-        "benchmark_return": 1.44,
-        "excess_return": -0.73,
+        "strategy_return": 0.66,
+        "benchmark_return": 1.36,
+        "excess_return": -0.7,
         "batch_return": 0.19
       },
       {
         "date": "2026-12-01",
-        "strategy_return": 0.64,
-        "benchmark_return": 0.65,
-        "excess_return": -0.01,
+        "strategy_return": 0.6,
+        "benchmark_return": 0.57,
+        "excess_return": 0.03,
         "batch_return": -0.06
       },
       {
         "date": "2026-12-02",
-        "strategy_return": 0.66,
-        "benchmark_return": 0.49,
-        "excess_return": 0.17,
+        "strategy_return": 0.62,
+        "benchmark_return": 0.42,
+        "excess_return": 0.2,
         "batch_return": 0.02
       },
       {
         "date": "2026-12-03",
-        "strategy_return": 0.65,
-        "benchmark_return": 0.09,
-        "excess_return": 0.56,
+        "strategy_return": 0.6,
+        "benchmark_return": 0.02,
+        "excess_return": 0.58,
         "batch_return": -0.02
       },
       {
         "date": "2026-12-04",
-        "strategy_return": 0.51,
-        "benchmark_return": -1.24,
-        "excess_return": 1.75,
+        "strategy_return": 0.47,
+        "benchmark_return": -1.31,
+        "excess_return": 1.78,
         "batch_return": -0.13
       },
       {
         "date": "2026-12-07",
-        "strategy_return": 0.51,
-        "benchmark_return": -1.53,
-        "excess_return": 2.04,
+        "strategy_return": 0.47,
+        "benchmark_return": -1.6,
+        "excess_return": 2.07,
         "batch_return": -0.0
       },
       {
         "date": "2026-12-08",
-        "strategy_return": 0.61,
-        "benchmark_return": -1.04,
-        "excess_return": 1.65,
+        "strategy_return": 0.56,
+        "benchmark_return": -1.12,
+        "excess_return": 1.68,
         "batch_return": 0.1
       },
       {
         "date": "2026-12-09",
-        "strategy_return": 0.58,
-        "benchmark_return": -1.49,
-        "excess_return": 2.07,
+        "strategy_return": 0.54,
+        "benchmark_return": -1.56,
+        "excess_return": 2.1,
         "batch_return": -0.02
       },
       {
         "date": "2026-12-10",
-        "strategy_return": 0.78,
-        "benchmark_return": -0.22,
-        "excess_return": 1.0,
+        "strategy_return": 0.74,
+        "benchmark_return": -0.29,
+        "excess_return": 1.03,
         "batch_return": 0.2
+      },
+      {
+        "date": "2026-12-11",
+        "strategy_return": 0.59,
+        "benchmark_return": -1.71,
+        "excess_return": 2.3,
+        "batch_return": -0.14
       }
     ]
   },
@@ -341,436 +341,436 @@
     "id": "quarter",
     "name": "📅 季 (近1季滚动区间)",
     "short_name": "季",
-    "start": "2026-09-10",
-    "end": "2026-12-10",
+    "start": "2026-09-11",
+    "end": "2026-12-11",
     "days": 60,
-    "total_strategy_return": 0.57,
-    "total_benchmark_return": -11.49,
-    "total_excess_return": 12.06,
+    "total_strategy_return": 0.46,
+    "total_benchmark_return": -12.28,
+    "total_excess_return": 12.74,
     "max_drawdown": -0.92,
-    "benchmark_max_drawdown": -14.29,
-    "sharpe": -0.03,
+    "benchmark_max_drawdown": -14.22,
+    "sharpe": -0.26,
     "win_rate": 50.0,
     "curve": [
       {
-        "date": "2026-09-10",
-        "strategy_return": -0.03,
-        "benchmark_return": -0.53,
-        "excess_return": 0.5,
-        "batch_return": -0.03
-      },
-      {
         "date": "2026-09-11",
-        "strategy_return": -0.1,
-        "benchmark_return": -1.37,
-        "excess_return": 1.27,
+        "strategy_return": -0.07,
+        "benchmark_return": -0.84,
+        "excess_return": 0.77,
         "batch_return": -0.07
       },
       {
         "date": "2026-09-14",
-        "strategy_return": -0.15,
-        "benchmark_return": -2.02,
-        "excess_return": 1.87,
+        "strategy_return": -0.12,
+        "benchmark_return": -1.5,
+        "excess_return": 1.38,
         "batch_return": -0.05
       },
       {
         "date": "2026-09-15",
-        "strategy_return": -0.2,
-        "benchmark_return": -2.68,
-        "excess_return": 2.48,
+        "strategy_return": -0.17,
+        "benchmark_return": -2.16,
+        "excess_return": 1.99,
         "batch_return": -0.05
       },
       {
         "date": "2026-09-16",
-        "strategy_return": -0.08,
-        "benchmark_return": -2.02,
-        "excess_return": 1.94,
+        "strategy_return": -0.05,
+        "benchmark_return": -1.5,
+        "excess_return": 1.45,
         "batch_return": 0.12
       },
       {
         "date": "2026-09-17",
-        "strategy_return": -0.1,
-        "benchmark_return": -2.46,
-        "excess_return": 2.36,
+        "strategy_return": -0.07,
+        "benchmark_return": -1.94,
+        "excess_return": 1.87,
         "batch_return": -0.02
       },
       {
         "date": "2026-09-18",
-        "strategy_return": 0.06,
-        "benchmark_return": -1.43,
-        "excess_return": 1.49,
+        "strategy_return": 0.09,
+        "benchmark_return": -0.9,
+        "excess_return": 0.99,
         "batch_return": 0.17
       },
       {
         "date": "2026-09-21",
-        "strategy_return": 0.19,
-        "benchmark_return": -0.72,
-        "excess_return": 0.91,
+        "strategy_return": 0.22,
+        "benchmark_return": -0.19,
+        "excess_return": 0.41,
         "batch_return": 0.12
       },
       {
         "date": "2026-09-22",
-        "strategy_return": 0.23,
-        "benchmark_return": -0.61,
-        "excess_return": 0.84,
+        "strategy_return": 0.27,
+        "benchmark_return": -0.08,
+        "excess_return": 0.35,
         "batch_return": 0.05
       },
       {
         "date": "2026-09-23",
-        "strategy_return": 0.19,
-        "benchmark_return": -1.21,
-        "excess_return": 1.4,
+        "strategy_return": 0.23,
+        "benchmark_return": -0.68,
+        "excess_return": 0.91,
         "batch_return": -0.04
       },
       {
         "date": "2026-09-24",
-        "strategy_return": 0.01,
-        "benchmark_return": -2.92,
-        "excess_return": 2.93,
+        "strategy_return": 0.04,
+        "benchmark_return": -2.4,
+        "excess_return": 2.44,
         "batch_return": -0.18
       },
       {
         "date": "2026-09-28",
-        "strategy_return": -0.23,
-        "benchmark_return": -5.07,
-        "excess_return": 4.84,
+        "strategy_return": -0.2,
+        "benchmark_return": -4.57,
+        "excess_return": 4.37,
         "batch_return": -0.24
       },
       {
         "date": "2026-09-29",
-        "strategy_return": -0.18,
-        "benchmark_return": -4.97,
-        "excess_return": 4.79,
+        "strategy_return": -0.15,
+        "benchmark_return": -4.47,
+        "excess_return": 4.32,
         "batch_return": 0.05
       },
       {
         "date": "2026-09-30",
-        "strategy_return": -0.11,
-        "benchmark_return": -4.7,
-        "excess_return": 4.59,
+        "strategy_return": -0.08,
+        "benchmark_return": -4.19,
+        "excess_return": 4.11,
         "batch_return": 0.07
       },
       {
         "date": "2026-10-08",
-        "strategy_return": -0.22,
-        "benchmark_return": -5.74,
-        "excess_return": 5.52,
+        "strategy_return": -0.18,
+        "benchmark_return": -5.24,
+        "excess_return": 5.06,
         "batch_return": -0.1
       },
       {
         "date": "2026-10-09",
-        "strategy_return": -0.16,
-        "benchmark_return": -5.58,
-        "excess_return": 5.42,
+        "strategy_return": -0.13,
+        "benchmark_return": -5.08,
+        "excess_return": 4.95,
         "batch_return": 0.05
       },
       {
         "date": "2026-10-12",
-        "strategy_return": -0.21,
-        "benchmark_return": -6.22,
-        "excess_return": 6.01,
+        "strategy_return": -0.18,
+        "benchmark_return": -5.73,
+        "excess_return": 5.55,
         "batch_return": -0.05
       },
       {
         "date": "2026-10-13",
-        "strategy_return": -0.21,
-        "benchmark_return": -6.49,
-        "excess_return": 6.28,
+        "strategy_return": -0.18,
+        "benchmark_return": -6.0,
+        "excess_return": 5.82,
         "batch_return": -0.0
       },
       {
         "date": "2026-10-14",
-        "strategy_return": -0.35,
-        "benchmark_return": -7.76,
-        "excess_return": 7.41,
+        "strategy_return": -0.32,
+        "benchmark_return": -7.27,
+        "excess_return": 6.95,
         "batch_return": -0.14
       },
       {
         "date": "2026-10-15",
-        "strategy_return": -0.47,
-        "benchmark_return": -8.89,
-        "excess_return": 8.42,
+        "strategy_return": -0.43,
+        "benchmark_return": -8.41,
+        "excess_return": 7.98,
         "batch_return": -0.12
       },
       {
         "date": "2026-10-16",
-        "strategy_return": -0.42,
-        "benchmark_return": -8.79,
-        "excess_return": 8.37,
+        "strategy_return": -0.39,
+        "benchmark_return": -8.31,
+        "excess_return": 7.92,
         "batch_return": 0.05
       },
       {
         "date": "2026-10-19",
-        "strategy_return": -0.37,
-        "benchmark_return": -8.71,
-        "excess_return": 8.34,
+        "strategy_return": -0.34,
+        "benchmark_return": -8.22,
+        "excess_return": 7.88,
         "batch_return": 0.05
       },
       {
         "date": "2026-10-20",
-        "strategy_return": -0.41,
-        "benchmark_return": -9.2,
-        "excess_return": 8.79,
+        "strategy_return": -0.37,
+        "benchmark_return": -8.71,
+        "excess_return": 8.34,
         "batch_return": -0.03
       },
       {
         "date": "2026-10-21",
-        "strategy_return": -0.49,
-        "benchmark_return": -10.07,
-        "excess_return": 9.58,
+        "strategy_return": -0.46,
+        "benchmark_return": -9.6,
+        "excess_return": 9.14,
         "batch_return": -0.09
       },
       {
         "date": "2026-10-22",
-        "strategy_return": -0.69,
-        "benchmark_return": -11.73,
-        "excess_return": 11.04,
+        "strategy_return": -0.65,
+        "benchmark_return": -11.26,
+        "excess_return": 10.61,
         "batch_return": -0.2
       },
       {
         "date": "2026-10-23",
-        "strategy_return": -0.44,
-        "benchmark_return": -10.22,
-        "excess_return": 9.78,
+        "strategy_return": -0.41,
+        "benchmark_return": -9.74,
+        "excess_return": 9.33,
         "batch_return": 0.25
       },
       {
         "date": "2026-10-26",
-        "strategy_return": -0.41,
-        "benchmark_return": -10.26,
-        "excess_return": 9.85,
+        "strategy_return": -0.38,
+        "benchmark_return": -9.78,
+        "excess_return": 9.4,
         "batch_return": 0.03
       },
       {
         "date": "2026-10-27",
-        "strategy_return": -0.54,
-        "benchmark_return": -11.44,
-        "excess_return": 10.9,
+        "strategy_return": -0.51,
+        "benchmark_return": -10.97,
+        "excess_return": 10.46,
         "batch_return": -0.13
       },
       {
         "date": "2026-10-28",
-        "strategy_return": -0.4,
-        "benchmark_return": -10.69,
-        "excess_return": 10.29,
+        "strategy_return": -0.37,
+        "benchmark_return": -10.21,
+        "excess_return": 9.84,
         "batch_return": 0.14
       },
       {
         "date": "2026-10-29",
-        "strategy_return": -0.5,
-        "benchmark_return": -11.61,
-        "excess_return": 11.11,
+        "strategy_return": -0.46,
+        "benchmark_return": -11.14,
+        "excess_return": 10.68,
         "batch_return": -0.09
       },
       {
         "date": "2026-10-30",
-        "strategy_return": -0.63,
-        "benchmark_return": -12.84,
-        "excess_return": 12.21,
+        "strategy_return": -0.6,
+        "benchmark_return": -12.38,
+        "excess_return": 11.78,
         "batch_return": -0.14
       },
       {
         "date": "2026-11-02",
-        "strategy_return": -0.5,
-        "benchmark_return": -12.15,
-        "excess_return": 11.65,
+        "strategy_return": -0.47,
+        "benchmark_return": -11.68,
+        "excess_return": 11.21,
         "batch_return": 0.13
       },
       {
         "date": "2026-11-03",
-        "strategy_return": -0.49,
-        "benchmark_return": -12.33,
-        "excess_return": 11.84,
+        "strategy_return": -0.46,
+        "benchmark_return": -11.86,
+        "excess_return": 11.4,
         "batch_return": 0.01
       },
       {
         "date": "2026-11-04",
-        "strategy_return": -0.17,
-        "benchmark_return": -10.31,
-        "excess_return": 10.14,
+        "strategy_return": -0.14,
+        "benchmark_return": -9.83,
+        "excess_return": 9.69,
         "batch_return": 0.32
       },
       {
         "date": "2026-11-05",
-        "strategy_return": -0.1,
-        "benchmark_return": -10.04,
-        "excess_return": 9.94,
+        "strategy_return": -0.07,
+        "benchmark_return": -9.56,
+        "excess_return": 9.49,
         "batch_return": 0.07
       },
       {
         "date": "2026-11-06",
-        "strategy_return": -0.25,
-        "benchmark_return": -11.34,
-        "excess_return": 11.09,
+        "strategy_return": -0.21,
+        "benchmark_return": -10.86,
+        "excess_return": 10.65,
         "batch_return": -0.15
       },
       {
         "date": "2026-11-09",
-        "strategy_return": -0.21,
-        "benchmark_return": -11.3,
-        "excess_return": 11.09,
+        "strategy_return": -0.17,
+        "benchmark_return": -10.82,
+        "excess_return": 10.65,
         "batch_return": 0.04
       },
       {
         "date": "2026-11-10",
-        "strategy_return": -0.16,
-        "benchmark_return": -11.23,
-        "excess_return": 11.07,
+        "strategy_return": -0.13,
+        "benchmark_return": -10.76,
+        "excess_return": 10.63,
         "batch_return": 0.04
       },
       {
         "date": "2026-11-11",
-        "strategy_return": -0.08,
-        "benchmark_return": -10.87,
-        "excess_return": 10.79,
+        "strategy_return": -0.05,
+        "benchmark_return": -10.39,
+        "excess_return": 10.34,
         "batch_return": 0.09
       },
       {
         "date": "2026-11-12",
-        "strategy_return": -0.14,
-        "benchmark_return": -11.56,
-        "excess_return": 11.42,
+        "strategy_return": -0.11,
+        "benchmark_return": -11.09,
+        "excess_return": 10.98,
         "batch_return": -0.06
       },
       {
         "date": "2026-11-13",
-        "strategy_return": -0.19,
-        "benchmark_return": -12.17,
-        "excess_return": 11.98,
+        "strategy_return": -0.16,
+        "benchmark_return": -11.7,
+        "excess_return": 11.54,
         "batch_return": -0.05
       },
       {
         "date": "2026-11-16",
-        "strategy_return": -0.27,
-        "benchmark_return": -12.96,
-        "excess_return": 12.69,
+        "strategy_return": -0.24,
+        "benchmark_return": -12.5,
+        "excess_return": 12.26,
         "batch_return": -0.08
       },
       {
         "date": "2026-11-17",
-        "strategy_return": -0.25,
-        "benchmark_return": -13.04,
-        "excess_return": 12.79,
+        "strategy_return": -0.22,
+        "benchmark_return": -12.57,
+        "excess_return": 12.35,
         "batch_return": 0.02
       },
       {
         "date": "2026-11-18",
-        "strategy_return": -0.19,
-        "benchmark_return": -12.88,
-        "excess_return": 12.69,
+        "strategy_return": -0.16,
+        "benchmark_return": -12.41,
+        "excess_return": 12.25,
         "batch_return": 0.06
       },
       {
         "date": "2026-11-19",
-        "strategy_return": -0.15,
-        "benchmark_return": -12.85,
-        "excess_return": 12.7,
+        "strategy_return": -0.12,
+        "benchmark_return": -12.39,
+        "excess_return": 12.27,
         "batch_return": 0.04
       },
       {
         "date": "2026-11-20",
-        "strategy_return": -0.21,
-        "benchmark_return": -13.52,
-        "excess_return": 13.31,
+        "strategy_return": -0.18,
+        "benchmark_return": -13.06,
+        "excess_return": 12.88,
         "batch_return": -0.06
       },
       {
         "date": "2026-11-23",
-        "strategy_return": -0.17,
-        "benchmark_return": -13.43,
-        "excess_return": 13.26,
+        "strategy_return": -0.14,
+        "benchmark_return": -12.97,
+        "excess_return": 12.83,
         "batch_return": 0.05
       },
       {
         "date": "2026-11-24",
-        "strategy_return": -0.12,
-        "benchmark_return": -13.31,
-        "excess_return": 13.19,
+        "strategy_return": -0.08,
+        "benchmark_return": -12.85,
+        "excess_return": 12.77,
         "batch_return": 0.05
       },
       {
         "date": "2026-11-25",
-        "strategy_return": -0.29,
-        "benchmark_return": -14.75,
-        "excess_return": 14.46,
+        "strategy_return": -0.26,
+        "benchmark_return": -14.29,
+        "excess_return": 14.03,
         "batch_return": -0.17
       },
       {
         "date": "2026-11-26",
-        "strategy_return": -0.25,
-        "benchmark_return": -14.7,
-        "excess_return": 14.45,
+        "strategy_return": -0.21,
+        "benchmark_return": -14.24,
+        "excess_return": 14.03,
         "batch_return": 0.04
       },
       {
         "date": "2026-11-27",
-        "strategy_return": 0.31,
-        "benchmark_return": -11.14,
-        "excess_return": 11.45,
+        "strategy_return": 0.34,
+        "benchmark_return": -10.67,
+        "excess_return": 11.01,
         "batch_return": 0.56
       },
       {
         "date": "2026-11-30",
-        "strategy_return": 0.5,
-        "benchmark_return": -10.02,
-        "excess_return": 10.52,
+        "strategy_return": 0.53,
+        "benchmark_return": -9.54,
+        "excess_return": 10.07,
         "batch_return": 0.19
       },
       {
         "date": "2026-12-01",
-        "strategy_return": 0.44,
-        "benchmark_return": -10.72,
-        "excess_return": 11.16,
+        "strategy_return": 0.47,
+        "benchmark_return": -10.25,
+        "excess_return": 10.72,
         "batch_return": -0.06
       },
       {
         "date": "2026-12-02",
-        "strategy_return": 0.45,
-        "benchmark_return": -10.86,
-        "excess_return": 11.31,
+        "strategy_return": 0.48,
+        "benchmark_return": -10.38,
+        "excess_return": 10.86,
         "batch_return": 0.02
       },
       {
         "date": "2026-12-03",
-        "strategy_return": 0.44,
-        "benchmark_return": -11.21,
-        "excess_return": 11.65,
+        "strategy_return": 0.47,
+        "benchmark_return": -10.74,
+        "excess_return": 11.21,
         "batch_return": -0.02
       },
       {
         "date": "2026-12-04",
-        "strategy_return": 0.3,
-        "benchmark_return": -12.4,
-        "excess_return": 12.7,
+        "strategy_return": 0.34,
+        "benchmark_return": -11.93,
+        "excess_return": 12.27,
         "batch_return": -0.13
       },
       {
         "date": "2026-12-07",
-        "strategy_return": 0.3,
-        "benchmark_return": -12.65,
-        "excess_return": 12.95,
+        "strategy_return": 0.33,
+        "benchmark_return": -12.19,
+        "excess_return": 12.52,
         "batch_return": -0.0
       },
       {
         "date": "2026-12-08",
-        "strategy_return": 0.4,
-        "benchmark_return": -12.22,
-        "excess_return": 12.62,
+        "strategy_return": 0.43,
+        "benchmark_return": -11.75,
+        "excess_return": 12.18,
         "batch_return": 0.1
       },
       {
         "date": "2026-12-09",
-        "strategy_return": 0.38,
-        "benchmark_return": -12.61,
-        "excess_return": 12.99,
+        "strategy_return": 0.41,
+        "benchmark_return": -12.15,
+        "excess_return": 12.56,
         "batch_return": -0.02
       },
       {
         "date": "2026-12-10",
-        "strategy_return": 0.57,
-        "benchmark_return": -11.49,
-        "excess_return": 12.06,
+        "strategy_return": 0.6,
+        "benchmark_return": -11.02,
+        "excess_return": 11.62,
         "batch_return": 0.2
+      },
+      {
+        "date": "2026-12-11",
+        "strategy_return": 0.46,
+        "benchmark_return": -12.28,
+        "excess_return": 12.74,
+        "batch_return": -0.14
       }
     ]
   },
@@ -778,1717 +778,1717 @@
     "id": "year",
     "name": "📅 年 (近1年年度表现)",
     "short_name": "年",
-    "start": "2025-12-10",
-    "end": "2026-12-10",
+    "start": "2025-12-11",
+    "end": "2026-12-11",
     "days": 243,
-    "total_strategy_return": 9.97,
-    "total_benchmark_return": -11.98,
-    "total_excess_return": 21.95,
+    "total_strategy_return": 9.79,
+    "total_benchmark_return": -13.11,
+    "total_excess_return": 22.9,
     "max_drawdown": -0.92,
     "benchmark_max_drawdown": -22.95,
-    "sharpe": 2.89,
-    "win_rate": 57.2,
+    "sharpe": 2.82,
+    "win_rate": 56.8,
     "curve": [
       {
-        "date": "2025-12-10",
-        "strategy_return": 0.02,
-        "benchmark_return": -0.14,
-        "excess_return": 0.16,
-        "batch_return": 0.02
-      },
-      {
         "date": "2025-12-11",
-        "strategy_return": -0.09,
-        "benchmark_return": -1.0,
-        "excess_return": 0.91,
+        "strategy_return": -0.11,
+        "benchmark_return": -0.86,
+        "excess_return": 0.75,
         "batch_return": -0.11
       },
       {
         "date": "2025-12-12",
-        "strategy_return": 0.03,
-        "benchmark_return": -0.38,
-        "excess_return": 0.41,
+        "strategy_return": 0.0,
+        "benchmark_return": -0.24,
+        "excess_return": 0.24,
         "batch_return": 0.11
       },
       {
         "date": "2025-12-15",
-        "strategy_return": -0.02,
-        "benchmark_return": -1.0,
-        "excess_return": 0.98,
+        "strategy_return": -0.04,
+        "benchmark_return": -0.87,
+        "excess_return": 0.83,
         "batch_return": -0.04
       },
       {
         "date": "2025-12-16",
-        "strategy_return": -0.13,
-        "benchmark_return": -2.19,
-        "excess_return": 2.06,
+        "strategy_return": -0.16,
+        "benchmark_return": -2.05,
+        "excess_return": 1.89,
         "batch_return": -0.12
       },
       {
         "date": "2025-12-17",
-        "strategy_return": 0.13,
-        "benchmark_return": -0.4,
-        "excess_return": 0.53,
+        "strategy_return": 0.11,
+        "benchmark_return": -0.26,
+        "excess_return": 0.37,
         "batch_return": 0.26
       },
       {
         "date": "2025-12-18",
-        "strategy_return": 0.09,
-        "benchmark_return": -0.99,
-        "excess_return": 1.08,
+        "strategy_return": 0.07,
+        "benchmark_return": -0.85,
+        "excess_return": 0.92,
         "batch_return": -0.04
       },
       {
         "date": "2025-12-19",
-        "strategy_return": 0.17,
-        "benchmark_return": -0.65,
-        "excess_return": 0.82,
+        "strategy_return": 0.14,
+        "benchmark_return": -0.52,
+        "excess_return": 0.66,
         "batch_return": 0.08
       },
       {
         "date": "2025-12-22",
-        "strategy_return": 0.4,
-        "benchmark_return": 0.29,
-        "excess_return": 0.11,
+        "strategy_return": 0.38,
+        "benchmark_return": 0.43,
+        "excess_return": -0.05,
         "batch_return": 0.24
       },
       {
         "date": "2025-12-23",
-        "strategy_return": 0.5,
-        "benchmark_return": 0.49,
-        "excess_return": 0.01,
+        "strategy_return": 0.47,
+        "benchmark_return": 0.63,
+        "excess_return": -0.16,
         "batch_return": 0.09
       },
       {
         "date": "2025-12-24",
-        "strategy_return": 0.61,
-        "benchmark_return": 0.78,
-        "excess_return": -0.17,
+        "strategy_return": 0.59,
+        "benchmark_return": 0.92,
+        "excess_return": -0.33,
         "batch_return": 0.11
       },
       {
         "date": "2025-12-25",
-        "strategy_return": 0.7,
-        "benchmark_return": 0.96,
-        "excess_return": -0.26,
+        "strategy_return": 0.68,
+        "benchmark_return": 1.1,
+        "excess_return": -0.42,
         "batch_return": 0.09
       },
       {
         "date": "2025-12-26",
-        "strategy_return": 0.82,
-        "benchmark_return": 1.28,
-        "excess_return": -0.46,
+        "strategy_return": 0.8,
+        "benchmark_return": 1.42,
+        "excess_return": -0.62,
         "batch_return": 0.12
       },
       {
         "date": "2025-12-29",
-        "strategy_return": 0.79,
-        "benchmark_return": 0.89,
-        "excess_return": -0.1,
+        "strategy_return": 0.77,
+        "benchmark_return": 1.04,
+        "excess_return": -0.27,
         "batch_return": -0.03
       },
       {
         "date": "2025-12-30",
-        "strategy_return": 0.9,
-        "benchmark_return": 1.15,
-        "excess_return": -0.25,
+        "strategy_return": 0.87,
+        "benchmark_return": 1.29,
+        "excess_return": -0.42,
         "batch_return": 0.11
       },
       {
         "date": "2025-12-31",
-        "strategy_return": 0.85,
-        "benchmark_return": 0.69,
-        "excess_return": 0.16,
+        "strategy_return": 0.83,
+        "benchmark_return": 0.83,
+        "excess_return": 0.0,
         "batch_return": -0.05
       },
       {
         "date": "2026-01-05",
-        "strategy_return": 1.31,
-        "benchmark_return": 2.6,
-        "excess_return": -1.29,
+        "strategy_return": 1.29,
+        "benchmark_return": 2.74,
+        "excess_return": -1.45,
         "batch_return": 0.45
       },
       {
         "date": "2026-01-06",
-        "strategy_return": 1.69,
-        "benchmark_return": 4.19,
-        "excess_return": -2.5,
+        "strategy_return": 1.67,
+        "benchmark_return": 4.33,
+        "excess_return": -2.66,
         "batch_return": 0.38
       },
       {
         "date": "2026-01-07",
-        "strategy_return": 1.68,
-        "benchmark_return": 3.88,
-        "excess_return": -2.2,
+        "strategy_return": 1.66,
+        "benchmark_return": 4.03,
+        "excess_return": -2.37,
         "batch_return": -0.01
       },
       {
         "date": "2026-01-08",
-        "strategy_return": 1.56,
-        "benchmark_return": 3.03,
-        "excess_return": -1.47,
+        "strategy_return": 1.54,
+        "benchmark_return": 3.18,
+        "excess_return": -1.64,
         "batch_return": -0.12
       },
       {
         "date": "2026-01-09",
-        "strategy_return": 1.71,
-        "benchmark_return": 3.49,
-        "excess_return": -1.78,
+        "strategy_return": 1.68,
+        "benchmark_return": 3.64,
+        "excess_return": -1.96,
         "batch_return": 0.15
       },
       {
         "date": "2026-01-12",
-        "strategy_return": 1.9,
-        "benchmark_return": 4.17,
-        "excess_return": -2.27,
+        "strategy_return": 1.88,
+        "benchmark_return": 4.31,
+        "excess_return": -2.43,
         "batch_return": 0.19
       },
       {
         "date": "2026-01-13",
-        "strategy_return": 1.82,
-        "benchmark_return": 3.54,
-        "excess_return": -1.72,
+        "strategy_return": 1.8,
+        "benchmark_return": 3.68,
+        "excess_return": -1.88,
         "batch_return": -0.08
       },
       {
         "date": "2026-01-14",
-        "strategy_return": 1.79,
-        "benchmark_return": 3.13,
-        "excess_return": -1.34,
+        "strategy_return": 1.76,
+        "benchmark_return": 3.27,
+        "excess_return": -1.51,
         "batch_return": -0.03
       },
       {
         "date": "2026-01-15",
-        "strategy_return": 1.88,
-        "benchmark_return": 3.33,
-        "excess_return": -1.45,
+        "strategy_return": 1.86,
+        "benchmark_return": 3.48,
+        "excess_return": -1.62,
         "batch_return": 0.09
       },
       {
         "date": "2026-01-16",
-        "strategy_return": 1.85,
-        "benchmark_return": 2.91,
-        "excess_return": -1.06,
+        "strategy_return": 1.82,
+        "benchmark_return": 3.05,
+        "excess_return": -1.23,
         "batch_return": -0.04
       },
       {
         "date": "2026-01-19",
-        "strategy_return": 1.91,
-        "benchmark_return": 2.96,
-        "excess_return": -1.05,
+        "strategy_return": 1.89,
+        "benchmark_return": 3.11,
+        "excess_return": -1.22,
         "batch_return": 0.06
       },
       {
         "date": "2026-01-20",
-        "strategy_return": 1.89,
-        "benchmark_return": 2.62,
-        "excess_return": -0.73,
+        "strategy_return": 1.87,
+        "benchmark_return": 2.77,
+        "excess_return": -0.9,
         "batch_return": -0.02
       },
       {
         "date": "2026-01-21",
-        "strategy_return": 1.96,
-        "benchmark_return": 2.72,
-        "excess_return": -0.76,
+        "strategy_return": 1.94,
+        "benchmark_return": 2.86,
+        "excess_return": -0.92,
         "batch_return": 0.07
       },
       {
         "date": "2026-01-22",
-        "strategy_return": 2.02,
-        "benchmark_return": 2.73,
-        "excess_return": -0.71,
+        "strategy_return": 2.0,
+        "benchmark_return": 2.87,
+        "excess_return": -0.87,
         "batch_return": 0.05
       },
       {
         "date": "2026-01-23",
-        "strategy_return": 1.96,
-        "benchmark_return": 2.27,
-        "excess_return": -0.31,
+        "strategy_return": 1.94,
+        "benchmark_return": 2.41,
+        "excess_return": -0.47,
         "batch_return": -0.06
       },
       {
         "date": "2026-01-26",
-        "strategy_return": 2.01,
-        "benchmark_return": 2.36,
-        "excess_return": -0.35,
+        "strategy_return": 1.98,
+        "benchmark_return": 2.51,
+        "excess_return": -0.53,
         "batch_return": 0.05
       },
       {
         "date": "2026-01-27",
-        "strategy_return": 2.04,
-        "benchmark_return": 2.34,
-        "excess_return": -0.3,
+        "strategy_return": 2.02,
+        "benchmark_return": 2.48,
+        "excess_return": -0.46,
         "batch_return": 0.03
       },
       {
         "date": "2026-01-28",
-        "strategy_return": 2.11,
-        "benchmark_return": 2.6,
-        "excess_return": -0.49,
+        "strategy_return": 2.08,
+        "benchmark_return": 2.75,
+        "excess_return": -0.67,
         "batch_return": 0.07
       },
       {
         "date": "2026-01-29",
-        "strategy_return": 2.31,
-        "benchmark_return": 3.38,
-        "excess_return": -1.07,
+        "strategy_return": 2.28,
+        "benchmark_return": 3.53,
+        "excess_return": -1.25,
         "batch_return": 0.2
       },
       {
         "date": "2026-01-30",
-        "strategy_return": 2.18,
-        "benchmark_return": 2.35,
-        "excess_return": -0.17,
+        "strategy_return": 2.15,
+        "benchmark_return": 2.49,
+        "excess_return": -0.34,
         "batch_return": -0.13
       },
       {
         "date": "2026-02-02",
-        "strategy_return": 1.94,
-        "benchmark_return": 0.17,
-        "excess_return": 1.77,
+        "strategy_return": 1.92,
+        "benchmark_return": 0.31,
+        "excess_return": 1.61,
         "batch_return": -0.23
       },
       {
         "date": "2026-02-03",
-        "strategy_return": 2.12,
-        "benchmark_return": 1.35,
-        "excess_return": 0.77,
+        "strategy_return": 2.1,
+        "benchmark_return": 1.49,
+        "excess_return": 0.61,
         "batch_return": 0.18
       },
       {
         "date": "2026-02-04",
-        "strategy_return": 2.27,
-        "benchmark_return": 2.18,
-        "excess_return": 0.09,
+        "strategy_return": 2.24,
+        "benchmark_return": 2.33,
+        "excess_return": -0.09,
         "batch_return": 0.14
       },
       {
         "date": "2026-02-05",
-        "strategy_return": 2.22,
-        "benchmark_return": 1.57,
-        "excess_return": 0.65,
+        "strategy_return": 2.2,
+        "benchmark_return": 1.71,
+        "excess_return": 0.49,
         "batch_return": -0.04
       },
       {
         "date": "2026-02-06",
-        "strategy_return": 2.18,
-        "benchmark_return": 0.99,
-        "excess_return": 1.19,
+        "strategy_return": 2.16,
+        "benchmark_return": 1.13,
+        "excess_return": 1.03,
         "batch_return": -0.04
       },
       {
         "date": "2026-02-09",
-        "strategy_return": 2.57,
-        "benchmark_return": 2.63,
-        "excess_return": -0.06,
+        "strategy_return": 2.55,
+        "benchmark_return": 2.77,
+        "excess_return": -0.22,
         "batch_return": 0.38
       },
       {
         "date": "2026-02-10",
-        "strategy_return": 2.65,
-        "benchmark_return": 2.74,
-        "excess_return": -0.09,
+        "strategy_return": 2.63,
+        "benchmark_return": 2.88,
+        "excess_return": -0.25,
         "batch_return": 0.07
       },
       {
         "date": "2026-02-11",
-        "strategy_return": 2.65,
-        "benchmark_return": 2.51,
-        "excess_return": 0.14,
+        "strategy_return": 2.63,
+        "benchmark_return": 2.66,
+        "excess_return": -0.03,
         "batch_return": 0.0
       },
       {
         "date": "2026-02-12",
-        "strategy_return": 2.73,
-        "benchmark_return": 2.64,
-        "excess_return": 0.09,
+        "strategy_return": 2.71,
+        "benchmark_return": 2.78,
+        "excess_return": -0.07,
         "batch_return": 0.08
       },
       {
         "date": "2026-02-13",
-        "strategy_return": 2.57,
-        "benchmark_return": 1.35,
-        "excess_return": 1.22,
+        "strategy_return": 2.55,
+        "benchmark_return": 1.49,
+        "excess_return": 1.06,
         "batch_return": -0.16
       },
       {
         "date": "2026-02-24",
-        "strategy_return": 2.83,
-        "benchmark_return": 2.38,
-        "excess_return": 0.45,
+        "strategy_return": 2.8,
+        "benchmark_return": 2.52,
+        "excess_return": 0.28,
         "batch_return": 0.25
       },
       {
         "date": "2026-02-25",
-        "strategy_return": 3.01,
-        "benchmark_return": 2.99,
-        "excess_return": 0.02,
+        "strategy_return": 2.99,
+        "benchmark_return": 3.14,
+        "excess_return": -0.15,
         "batch_return": 0.18
       },
       {
         "date": "2026-02-26",
-        "strategy_return": 3.02,
-        "benchmark_return": 2.8,
-        "excess_return": 0.22,
+        "strategy_return": 3.0,
+        "benchmark_return": 2.94,
+        "excess_return": 0.06,
         "batch_return": 0.01
       },
       {
         "date": "2026-02-27",
-        "strategy_return": 3.0,
-        "benchmark_return": 2.44,
-        "excess_return": 0.56,
+        "strategy_return": 2.98,
+        "benchmark_return": 2.59,
+        "excess_return": 0.39,
         "batch_return": -0.02
       },
       {
         "date": "2026-03-02",
-        "strategy_return": 3.14,
-        "benchmark_return": 2.84,
-        "excess_return": 0.3,
+        "strategy_return": 3.11,
+        "benchmark_return": 2.98,
+        "excess_return": 0.13,
         "batch_return": 0.13
       },
       {
         "date": "2026-03-03",
-        "strategy_return": 2.94,
-        "benchmark_return": 1.25,
-        "excess_return": 1.69,
+        "strategy_return": 2.91,
+        "benchmark_return": 1.4,
+        "excess_return": 1.51,
         "batch_return": -0.19
       },
       {
         "date": "2026-03-04",
-        "strategy_return": 2.82,
-        "benchmark_return": 0.1,
-        "excess_return": 2.72,
+        "strategy_return": 2.8,
+        "benchmark_return": 0.24,
+        "excess_return": 2.56,
         "batch_return": -0.11
       },
       {
         "date": "2026-03-05",
-        "strategy_return": 2.99,
-        "benchmark_return": 1.08,
-        "excess_return": 1.91,
+        "strategy_return": 2.96,
+        "benchmark_return": 1.22,
+        "excess_return": 1.74,
         "batch_return": 0.16
       },
       {
         "date": "2026-03-06",
-        "strategy_return": 3.06,
-        "benchmark_return": 1.35,
-        "excess_return": 1.71,
+        "strategy_return": 3.03,
+        "benchmark_return": 1.49,
+        "excess_return": 1.54,
         "batch_return": 0.07
       },
       {
         "date": "2026-03-09",
-        "strategy_return": 2.97,
-        "benchmark_return": 0.37,
-        "excess_return": 2.6,
+        "strategy_return": 2.94,
+        "benchmark_return": 0.51,
+        "excess_return": 2.43,
         "batch_return": -0.09
       },
       {
         "date": "2026-03-10",
-        "strategy_return": 3.17,
-        "benchmark_return": 1.66,
-        "excess_return": 1.51,
+        "strategy_return": 3.15,
+        "benchmark_return": 1.81,
+        "excess_return": 1.34,
         "batch_return": 0.19
       },
       {
         "date": "2026-03-11",
-        "strategy_return": 3.34,
-        "benchmark_return": 2.31,
-        "excess_return": 1.03,
+        "strategy_return": 3.32,
+        "benchmark_return": 2.45,
+        "excess_return": 0.87,
         "batch_return": 0.17
       },
       {
         "date": "2026-03-12",
-        "strategy_return": 3.32,
-        "benchmark_return": 1.94,
-        "excess_return": 1.38,
+        "strategy_return": 3.29,
+        "benchmark_return": 2.08,
+        "excess_return": 1.21,
         "batch_return": -0.03
       },
       {
         "date": "2026-03-13",
-        "strategy_return": 3.26,
-        "benchmark_return": 1.54,
-        "excess_return": 1.72,
+        "strategy_return": 3.24,
+        "benchmark_return": 1.68,
+        "excess_return": 1.56,
         "batch_return": -0.05
       },
       {
         "date": "2026-03-16",
-        "strategy_return": 3.31,
-        "benchmark_return": 1.59,
-        "excess_return": 1.72,
+        "strategy_return": 3.28,
+        "benchmark_return": 1.74,
+        "excess_return": 1.54,
         "batch_return": 0.04
       },
       {
         "date": "2026-03-17",
-        "strategy_return": 3.25,
-        "benchmark_return": 0.85,
-        "excess_return": 2.4,
+        "strategy_return": 3.23,
+        "benchmark_return": 0.99,
+        "excess_return": 2.24,
         "batch_return": -0.06
       },
       {
         "date": "2026-03-18",
-        "strategy_return": 3.34,
-        "benchmark_return": 1.31,
-        "excess_return": 2.03,
+        "strategy_return": 3.32,
+        "benchmark_return": 1.45,
+        "excess_return": 1.87,
         "batch_return": 0.09
       },
       {
         "date": "2026-03-19",
-        "strategy_return": 3.17,
-        "benchmark_return": -0.33,
-        "excess_return": 3.5,
+        "strategy_return": 3.15,
+        "benchmark_return": -0.19,
+        "excess_return": 3.34,
         "batch_return": -0.17
       },
       {
         "date": "2026-03-20",
-        "strategy_return": 3.16,
-        "benchmark_return": -0.68,
-        "excess_return": 3.84,
+        "strategy_return": 3.14,
+        "benchmark_return": -0.54,
+        "excess_return": 3.68,
         "batch_return": -0.01
       },
       {
         "date": "2026-03-23",
-        "strategy_return": 2.77,
-        "benchmark_return": -3.92,
-        "excess_return": 6.69,
+        "strategy_return": 2.75,
+        "benchmark_return": -3.79,
+        "excess_return": 6.54,
         "batch_return": -0.37
       },
       {
         "date": "2026-03-24",
-        "strategy_return": 2.97,
-        "benchmark_return": -2.69,
-        "excess_return": 5.66,
+        "strategy_return": 2.95,
+        "benchmark_return": -2.55,
+        "excess_return": 5.5,
         "batch_return": 0.19
       },
       {
         "date": "2026-03-25",
-        "strategy_return": 3.19,
-        "benchmark_return": -1.32,
-        "excess_return": 4.51,
+        "strategy_return": 3.17,
+        "benchmark_return": -1.18,
+        "excess_return": 4.35,
         "batch_return": 0.21
       },
       {
         "date": "2026-03-26",
-        "strategy_return": 3.05,
-        "benchmark_return": -2.62,
-        "excess_return": 5.67,
+        "strategy_return": 3.03,
+        "benchmark_return": -2.49,
+        "excess_return": 5.52,
         "batch_return": -0.13
       },
       {
         "date": "2026-03-27",
-        "strategy_return": 3.16,
-        "benchmark_return": -2.08,
-        "excess_return": 5.24,
+        "strategy_return": 3.14,
+        "benchmark_return": -1.94,
+        "excess_return": 5.08,
         "batch_return": 0.1
       },
       {
         "date": "2026-03-30",
-        "strategy_return": 3.17,
-        "benchmark_return": -2.31,
-        "excess_return": 5.48,
+        "strategy_return": 3.14,
+        "benchmark_return": -2.18,
+        "excess_return": 5.32,
         "batch_return": 0.0
       },
       {
         "date": "2026-03-31",
-        "strategy_return": 3.08,
-        "benchmark_return": -3.22,
-        "excess_return": 6.3,
+        "strategy_return": 3.06,
+        "benchmark_return": -3.09,
+        "excess_return": 6.15,
         "batch_return": -0.08
       },
       {
         "date": "2026-04-01",
-        "strategy_return": 3.34,
-        "benchmark_return": -1.57,
-        "excess_return": 4.91,
+        "strategy_return": 3.31,
+        "benchmark_return": -1.43,
+        "excess_return": 4.74,
         "batch_return": 0.25
       },
       {
         "date": "2026-04-02",
-        "strategy_return": 3.24,
-        "benchmark_return": -2.59,
-        "excess_return": 5.83,
+        "strategy_return": 3.22,
+        "benchmark_return": -2.46,
+        "excess_return": 5.68,
         "batch_return": -0.1
       },
       {
         "date": "2026-04-03",
-        "strategy_return": 3.16,
-        "benchmark_return": -3.42,
-        "excess_return": 6.58,
+        "strategy_return": 3.14,
+        "benchmark_return": -3.29,
+        "excess_return": 6.43,
         "batch_return": -0.07
       },
       {
         "date": "2026-04-07",
-        "strategy_return": 3.2,
-        "benchmark_return": -3.43,
-        "excess_return": 6.63,
+        "strategy_return": 3.18,
+        "benchmark_return": -3.29,
+        "excess_return": 6.47,
         "batch_return": 0.03
       },
       {
         "date": "2026-04-08",
-        "strategy_return": 3.68,
-        "benchmark_return": -0.06,
-        "excess_return": 3.74,
+        "strategy_return": 3.66,
+        "benchmark_return": 0.08,
+        "excess_return": 3.58,
         "batch_return": 0.47
       },
       {
         "date": "2026-04-09",
-        "strategy_return": 3.64,
-        "benchmark_return": -0.7,
-        "excess_return": 4.34,
+        "strategy_return": 3.61,
+        "benchmark_return": -0.56,
+        "excess_return": 4.17,
         "batch_return": -0.05
       },
       {
         "date": "2026-04-10",
-        "strategy_return": 3.87,
-        "benchmark_return": 0.83,
-        "excess_return": 3.04,
+        "strategy_return": 3.85,
+        "benchmark_return": 0.97,
+        "excess_return": 2.88,
         "batch_return": 0.23
       },
       {
         "date": "2026-04-13",
-        "strategy_return": 3.93,
-        "benchmark_return": 1.04,
-        "excess_return": 2.89,
+        "strategy_return": 3.91,
+        "benchmark_return": 1.18,
+        "excess_return": 2.73,
         "batch_return": 0.06
       },
       {
         "date": "2026-04-14",
-        "strategy_return": 4.23,
-        "benchmark_return": 2.24,
-        "excess_return": 1.99,
+        "strategy_return": 4.21,
+        "benchmark_return": 2.38,
+        "excess_return": 1.83,
         "batch_return": 0.29
       },
       {
         "date": "2026-04-15",
-        "strategy_return": 4.21,
-        "benchmark_return": 1.89,
-        "excess_return": 2.32,
+        "strategy_return": 4.19,
+        "benchmark_return": 2.03,
+        "excess_return": 2.16,
         "batch_return": -0.02
       },
       {
         "date": "2026-04-16",
-        "strategy_return": 4.51,
-        "benchmark_return": 3.01,
-        "excess_return": 1.5,
+        "strategy_return": 4.48,
+        "benchmark_return": 3.15,
+        "excess_return": 1.33,
         "batch_return": 0.28
       },
       {
         "date": "2026-04-17",
-        "strategy_return": 4.52,
-        "benchmark_return": 2.84,
-        "excess_return": 1.68,
+        "strategy_return": 4.5,
+        "benchmark_return": 2.98,
+        "excess_return": 1.52,
         "batch_return": 0.02
       },
       {
         "date": "2026-04-20",
-        "strategy_return": 4.71,
-        "benchmark_return": 3.46,
-        "excess_return": 1.25,
+        "strategy_return": 4.69,
+        "benchmark_return": 3.61,
+        "excess_return": 1.08,
         "batch_return": 0.18
       },
       {
         "date": "2026-04-21",
-        "strategy_return": 4.81,
-        "benchmark_return": 3.69,
-        "excess_return": 1.12,
+        "strategy_return": 4.79,
+        "benchmark_return": 3.84,
+        "excess_return": 0.95,
         "batch_return": 0.1
       },
       {
         "date": "2026-04-22",
-        "strategy_return": 5.02,
-        "benchmark_return": 4.38,
-        "excess_return": 0.64,
+        "strategy_return": 4.99,
+        "benchmark_return": 4.53,
+        "excess_return": 0.46,
         "batch_return": 0.19
       },
       {
         "date": "2026-04-23",
-        "strategy_return": 5.01,
-        "benchmark_return": 4.09,
-        "excess_return": 0.92,
+        "strategy_return": 4.98,
+        "benchmark_return": 4.24,
+        "excess_return": 0.74,
         "batch_return": -0.01
       },
       {
         "date": "2026-04-24",
-        "strategy_return": 4.98,
-        "benchmark_return": 3.72,
-        "excess_return": 1.26,
+        "strategy_return": 4.96,
+        "benchmark_return": 3.87,
+        "excess_return": 1.09,
         "batch_return": -0.02
       },
       {
         "date": "2026-04-27",
-        "strategy_return": 5.04,
-        "benchmark_return": 3.76,
-        "excess_return": 1.28,
+        "strategy_return": 5.02,
+        "benchmark_return": 3.9,
+        "excess_return": 1.12,
         "batch_return": 0.06
       },
       {
         "date": "2026-04-28",
-        "strategy_return": 5.04,
-        "benchmark_return": 3.48,
-        "excess_return": 1.56,
+        "strategy_return": 5.02,
+        "benchmark_return": 3.62,
+        "excess_return": 1.4,
         "batch_return": -0.01
       },
       {
         "date": "2026-04-29",
-        "strategy_return": 5.34,
-        "benchmark_return": 4.61,
-        "excess_return": 0.73,
+        "strategy_return": 5.31,
+        "benchmark_return": 4.76,
+        "excess_return": 0.55,
         "batch_return": 0.28
       },
       {
         "date": "2026-04-30",
-        "strategy_return": 5.38,
-        "benchmark_return": 4.55,
-        "excess_return": 0.83,
+        "strategy_return": 5.35,
+        "benchmark_return": 4.69,
+        "excess_return": 0.66,
         "batch_return": 0.04
       },
       {
         "date": "2026-05-06",
-        "strategy_return": 5.76,
-        "benchmark_return": 6.06,
-        "excess_return": -0.3,
+        "strategy_return": 5.73,
+        "benchmark_return": 6.21,
+        "excess_return": -0.48,
         "batch_return": 0.36
       },
       {
         "date": "2026-05-07",
-        "strategy_return": 5.92,
-        "benchmark_return": 6.57,
-        "excess_return": -0.65,
+        "strategy_return": 5.9,
+        "benchmark_return": 6.72,
+        "excess_return": -0.82,
         "batch_return": 0.15
       },
       {
         "date": "2026-05-08",
-        "strategy_return": 5.84,
-        "benchmark_return": 5.95,
-        "excess_return": -0.11,
+        "strategy_return": 5.82,
+        "benchmark_return": 6.1,
+        "excess_return": -0.28,
         "batch_return": -0.07
       },
       {
         "date": "2026-05-11",
-        "strategy_return": 6.27,
-        "benchmark_return": 7.69,
-        "excess_return": -1.42,
+        "strategy_return": 6.24,
+        "benchmark_return": 7.84,
+        "excess_return": -1.6,
         "batch_return": 0.4
       },
       {
         "date": "2026-05-12",
-        "strategy_return": 6.3,
-        "benchmark_return": 7.61,
-        "excess_return": -1.31,
+        "strategy_return": 6.28,
+        "benchmark_return": 7.76,
+        "excess_return": -1.48,
         "batch_return": 0.04
       },
       {
         "date": "2026-05-13",
-        "strategy_return": 6.59,
-        "benchmark_return": 8.7,
-        "excess_return": -2.11,
+        "strategy_return": 6.56,
+        "benchmark_return": 8.85,
+        "excess_return": -2.29,
         "batch_return": 0.27
       },
       {
         "date": "2026-05-14",
-        "strategy_return": 6.26,
-        "benchmark_return": 6.88,
-        "excess_return": -0.62,
+        "strategy_return": 6.24,
+        "benchmark_return": 7.03,
+        "excess_return": -0.79,
         "batch_return": -0.3
       },
       {
         "date": "2026-05-15",
-        "strategy_return": 6.06,
-        "benchmark_return": 5.68,
-        "excess_return": 0.38,
+        "strategy_return": 6.04,
+        "benchmark_return": 5.83,
+        "excess_return": 0.21,
         "batch_return": -0.19
       },
       {
         "date": "2026-05-18",
-        "strategy_return": 6.0,
-        "benchmark_return": 5.12,
-        "excess_return": 0.88,
+        "strategy_return": 5.97,
+        "benchmark_return": 5.26,
+        "excess_return": 0.71,
         "batch_return": -0.06
       },
       {
         "date": "2026-05-19",
-        "strategy_return": 6.14,
-        "benchmark_return": 5.54,
-        "excess_return": 0.6,
+        "strategy_return": 6.12,
+        "benchmark_return": 5.69,
+        "excess_return": 0.43,
         "batch_return": 0.14
       },
       {
         "date": "2026-05-20",
-        "strategy_return": 6.19,
-        "benchmark_return": 5.49,
-        "excess_return": 0.7,
+        "strategy_return": 6.16,
+        "benchmark_return": 5.64,
+        "excess_return": 0.52,
         "batch_return": 0.04
       },
       {
         "date": "2026-05-21",
-        "strategy_return": 6.0,
-        "benchmark_return": 4.02,
-        "excess_return": 1.98,
+        "strategy_return": 5.98,
+        "benchmark_return": 4.17,
+        "excess_return": 1.81,
         "batch_return": -0.18
       },
       {
         "date": "2026-05-22",
-        "strategy_return": 6.21,
-        "benchmark_return": 5.37,
-        "excess_return": 0.84,
+        "strategy_return": 6.19,
+        "benchmark_return": 5.52,
+        "excess_return": 0.67,
         "batch_return": 0.2
       },
       {
         "date": "2026-05-25",
-        "strategy_return": 6.6,
-        "benchmark_return": 7.03,
-        "excess_return": -0.43,
+        "strategy_return": 6.58,
+        "benchmark_return": 7.18,
+        "excess_return": -0.6,
         "batch_return": 0.37
       },
       {
         "date": "2026-05-26",
-        "strategy_return": 6.78,
-        "benchmark_return": 7.6,
-        "excess_return": -0.82,
+        "strategy_return": 6.75,
+        "benchmark_return": 7.75,
+        "excess_return": -1.0,
         "batch_return": 0.16
       },
       {
         "date": "2026-05-27",
-        "strategy_return": 6.65,
-        "benchmark_return": 6.74,
-        "excess_return": -0.09,
+        "strategy_return": 6.63,
+        "benchmark_return": 6.89,
+        "excess_return": -0.26,
         "batch_return": -0.12
       },
       {
         "date": "2026-05-28",
-        "strategy_return": 6.73,
-        "benchmark_return": 6.87,
-        "excess_return": -0.14,
+        "strategy_return": 6.71,
+        "benchmark_return": 7.02,
+        "excess_return": -0.31,
         "batch_return": 0.08
       },
       {
         "date": "2026-05-29",
-        "strategy_return": 6.68,
-        "benchmark_return": 6.39,
-        "excess_return": 0.29,
+        "strategy_return": 6.66,
+        "benchmark_return": 6.54,
+        "excess_return": 0.12,
         "batch_return": -0.04
       },
       {
         "date": "2026-06-01",
-        "strategy_return": 6.55,
-        "benchmark_return": 5.35,
-        "excess_return": 1.2,
+        "strategy_return": 6.53,
+        "benchmark_return": 5.5,
+        "excess_return": 1.03,
         "batch_return": -0.12
       },
       {
         "date": "2026-06-02",
-        "strategy_return": 6.92,
-        "benchmark_return": 6.88,
-        "excess_return": 0.04,
+        "strategy_return": 6.89,
+        "benchmark_return": 7.03,
+        "excess_return": -0.14,
         "batch_return": 0.34
       },
       {
         "date": "2026-06-03",
-        "strategy_return": 7.08,
-        "benchmark_return": 7.41,
-        "excess_return": -0.33,
+        "strategy_return": 7.06,
+        "benchmark_return": 7.56,
+        "excess_return": -0.5,
         "batch_return": 0.16
       },
       {
         "date": "2026-06-04",
-        "strategy_return": 6.98,
-        "benchmark_return": 6.67,
-        "excess_return": 0.31,
+        "strategy_return": 6.96,
+        "benchmark_return": 6.81,
+        "excess_return": 0.15,
         "batch_return": -0.1
       },
       {
         "date": "2026-06-05",
-        "strategy_return": 6.74,
-        "benchmark_return": 4.76,
-        "excess_return": 1.98,
+        "strategy_return": 6.72,
+        "benchmark_return": 4.9,
+        "excess_return": 1.82,
         "batch_return": -0.22
       },
       {
         "date": "2026-06-08",
-        "strategy_return": 6.49,
-        "benchmark_return": 2.51,
-        "excess_return": 3.98,
+        "strategy_return": 6.47,
+        "benchmark_return": 2.65,
+        "excess_return": 3.82,
         "batch_return": -0.23
       },
       {
         "date": "2026-06-09",
-        "strategy_return": 6.78,
-        "benchmark_return": 4.43,
-        "excess_return": 2.35,
+        "strategy_return": 6.75,
+        "benchmark_return": 4.57,
+        "excess_return": 2.18,
         "batch_return": 0.27
       },
       {
         "date": "2026-06-10",
-        "strategy_return": 6.67,
-        "benchmark_return": 3.27,
-        "excess_return": 3.4,
+        "strategy_return": 6.64,
+        "benchmark_return": 3.41,
+        "excess_return": 3.23,
         "batch_return": -0.1
       },
       {
         "date": "2026-06-11",
-        "strategy_return": 6.63,
-        "benchmark_return": 2.7,
-        "excess_return": 3.93,
+        "strategy_return": 6.61,
+        "benchmark_return": 2.84,
+        "excess_return": 3.77,
         "batch_return": -0.03
       },
       {
         "date": "2026-06-12",
-        "strategy_return": 6.82,
-        "benchmark_return": 3.89,
-        "excess_return": 2.93,
+        "strategy_return": 6.8,
+        "benchmark_return": 4.04,
+        "excess_return": 2.76,
         "batch_return": 0.18
       },
       {
         "date": "2026-06-15",
-        "strategy_return": 7.4,
-        "benchmark_return": 6.38,
-        "excess_return": 1.02,
+        "strategy_return": 7.38,
+        "benchmark_return": 6.53,
+        "excess_return": 0.85,
         "batch_return": 0.54
       },
       {
         "date": "2026-06-16",
-        "strategy_return": 7.42,
-        "benchmark_return": 6.22,
-        "excess_return": 1.2,
+        "strategy_return": 7.4,
+        "benchmark_return": 6.37,
+        "excess_return": 1.03,
         "batch_return": 0.02
       },
       {
         "date": "2026-06-17",
-        "strategy_return": 7.7,
-        "benchmark_return": 7.25,
-        "excess_return": 0.45,
+        "strategy_return": 7.67,
+        "benchmark_return": 7.39,
+        "excess_return": 0.28,
         "batch_return": 0.26
       },
       {
         "date": "2026-06-18",
-        "strategy_return": 7.8,
-        "benchmark_return": 7.47,
-        "excess_return": 0.33,
+        "strategy_return": 7.78,
+        "benchmark_return": 7.62,
+        "excess_return": 0.16,
         "batch_return": 0.1
       },
       {
         "date": "2026-06-22",
-        "strategy_return": 8.4,
-        "benchmark_return": 10.04,
-        "excess_return": -1.64,
+        "strategy_return": 8.38,
+        "benchmark_return": 10.19,
+        "excess_return": -1.81,
         "batch_return": 0.56
       },
       {
         "date": "2026-06-23",
-        "strategy_return": 7.82,
-        "benchmark_return": 6.98,
-        "excess_return": 0.84,
+        "strategy_return": 7.8,
+        "benchmark_return": 7.13,
+        "excess_return": 0.67,
         "batch_return": -0.54
       },
       {
         "date": "2026-06-24",
-        "strategy_return": 7.98,
-        "benchmark_return": 7.5,
-        "excess_return": 0.48,
+        "strategy_return": 7.96,
+        "benchmark_return": 7.65,
+        "excess_return": 0.31,
         "batch_return": 0.15
       },
       {
         "date": "2026-06-25",
-        "strategy_return": 8.4,
-        "benchmark_return": 9.17,
-        "excess_return": -0.77,
+        "strategy_return": 8.37,
+        "benchmark_return": 9.33,
+        "excess_return": -0.96,
         "batch_return": 0.38
       },
       {
         "date": "2026-06-26",
-        "strategy_return": 7.99,
-        "benchmark_return": 5.87,
-        "excess_return": 2.12,
+        "strategy_return": 7.96,
+        "benchmark_return": 6.02,
+        "excess_return": 1.94,
         "batch_return": -0.38
       },
       {
         "date": "2026-06-29",
-        "strategy_return": 8.3,
-        "benchmark_return": 7.15,
-        "excess_return": 1.15,
+        "strategy_return": 8.28,
+        "benchmark_return": 7.3,
+        "excess_return": 0.98,
         "batch_return": 0.29
       },
       {
         "date": "2026-06-30",
-        "strategy_return": 8.6,
-        "benchmark_return": 8.29,
-        "excess_return": 0.31,
+        "strategy_return": 8.58,
+        "benchmark_return": 8.44,
+        "excess_return": 0.14,
         "batch_return": 0.28
       },
       {
         "date": "2026-07-01",
-        "strategy_return": 8.56,
-        "benchmark_return": 7.85,
-        "excess_return": 0.71,
+        "strategy_return": 8.54,
+        "benchmark_return": 8.0,
+        "excess_return": 0.54,
         "batch_return": -0.04
       },
       {
         "date": "2026-07-02",
-        "strategy_return": 8.16,
-        "benchmark_return": 4.66,
-        "excess_return": 3.5,
+        "strategy_return": 8.14,
+        "benchmark_return": 4.8,
+        "excess_return": 3.34,
         "batch_return": -0.37
       },
       {
         "date": "2026-07-03",
-        "strategy_return": 8.28,
-        "benchmark_return": 5.31,
-        "excess_return": 2.97,
+        "strategy_return": 8.26,
+        "benchmark_return": 5.45,
+        "excess_return": 2.81,
         "batch_return": 0.11
       },
       {
         "date": "2026-07-06",
-        "strategy_return": 8.32,
-        "benchmark_return": 5.3,
-        "excess_return": 3.02,
+        "strategy_return": 8.29,
+        "benchmark_return": 5.45,
+        "excess_return": 2.84,
         "batch_return": 0.03
       },
       {
         "date": "2026-07-07",
-        "strategy_return": 8.22,
-        "benchmark_return": 4.22,
-        "excess_return": 4.0,
+        "strategy_return": 8.19,
+        "benchmark_return": 4.37,
+        "excess_return": 3.82,
         "batch_return": -0.09
       },
       {
         "date": "2026-07-08",
-        "strategy_return": 8.15,
-        "benchmark_return": 3.42,
-        "excess_return": 4.73,
+        "strategy_return": 8.13,
+        "benchmark_return": 3.57,
+        "excess_return": 4.56,
         "batch_return": -0.06
       },
       {
         "date": "2026-07-09",
-        "strategy_return": 8.53,
-        "benchmark_return": 6.05,
-        "excess_return": 2.48,
+        "strategy_return": 8.51,
+        "benchmark_return": 6.2,
+        "excess_return": 2.31,
         "batch_return": 0.35
       },
       {
         "date": "2026-07-10",
-        "strategy_return": 8.3,
-        "benchmark_return": 3.97,
-        "excess_return": 4.33,
+        "strategy_return": 8.28,
+        "benchmark_return": 4.12,
+        "excess_return": 4.16,
         "batch_return": -0.21
       },
       {
         "date": "2026-07-13",
-        "strategy_return": 8.1,
-        "benchmark_return": 2.11,
-        "excess_return": 5.99,
+        "strategy_return": 8.07,
+        "benchmark_return": 2.26,
+        "excess_return": 5.81,
         "batch_return": -0.19
       },
       {
         "date": "2026-07-14",
-        "strategy_return": 8.42,
-        "benchmark_return": 4.31,
-        "excess_return": 4.11,
+        "strategy_return": 8.4,
+        "benchmark_return": 4.46,
+        "excess_return": 3.94,
         "batch_return": 0.3
       },
       {
         "date": "2026-07-15",
-        "strategy_return": 8.43,
-        "benchmark_return": 4.1,
-        "excess_return": 4.33,
+        "strategy_return": 8.41,
+        "benchmark_return": 4.25,
+        "excess_return": 4.16,
         "batch_return": 0.01
       },
       {
         "date": "2026-07-16",
-        "strategy_return": 8.22,
-        "benchmark_return": 2.18,
-        "excess_return": 6.04,
+        "strategy_return": 8.2,
+        "benchmark_return": 2.32,
+        "excess_return": 5.88,
         "batch_return": -0.2
       },
       {
         "date": "2026-07-17",
-        "strategy_return": 7.77,
-        "benchmark_return": -1.5,
-        "excess_return": 9.27,
+        "strategy_return": 7.75,
+        "benchmark_return": -1.37,
+        "excess_return": 9.12,
         "batch_return": -0.42
       },
       {
         "date": "2026-07-20",
-        "strategy_return": 8.01,
-        "benchmark_return": 0.0,
-        "excess_return": 8.01,
+        "strategy_return": 7.99,
+        "benchmark_return": 0.14,
+        "excess_return": 7.85,
         "batch_return": 0.23
       },
       {
         "date": "2026-07-21",
-        "strategy_return": 8.46,
-        "benchmark_return": 3.07,
-        "excess_return": 5.39,
+        "strategy_return": 8.44,
+        "benchmark_return": 3.21,
+        "excess_return": 5.23,
         "batch_return": 0.42
       },
       {
         "date": "2026-07-22",
-        "strategy_return": 8.44,
-        "benchmark_return": 2.59,
-        "excess_return": 5.85,
+        "strategy_return": 8.41,
+        "benchmark_return": 2.73,
+        "excess_return": 5.68,
         "batch_return": -0.02
       },
       {
         "date": "2026-07-23",
-        "strategy_return": 8.51,
-        "benchmark_return": 2.82,
-        "excess_return": 5.69,
+        "strategy_return": 8.48,
+        "benchmark_return": 2.97,
+        "excess_return": 5.51,
         "batch_return": 0.06
       },
       {
         "date": "2026-07-24",
-        "strategy_return": 8.32,
-        "benchmark_return": 1.11,
-        "excess_return": 7.21,
+        "strategy_return": 8.29,
+        "benchmark_return": 1.25,
+        "excess_return": 7.04,
         "batch_return": -0.17
       },
       {
         "date": "2026-07-27",
-        "strategy_return": 8.51,
-        "benchmark_return": 2.27,
-        "excess_return": 6.24,
+        "strategy_return": 8.49,
+        "benchmark_return": 2.41,
+        "excess_return": 6.08,
         "batch_return": 0.18
       },
       {
         "date": "2026-07-28",
-        "strategy_return": 8.16,
-        "benchmark_return": -0.62,
-        "excess_return": 8.78,
+        "strategy_return": 8.14,
+        "benchmark_return": -0.49,
+        "excess_return": 8.63,
         "batch_return": -0.32
       },
       {
         "date": "2026-07-29",
-        "strategy_return": 8.29,
-        "benchmark_return": 0.04,
-        "excess_return": 8.25,
+        "strategy_return": 8.27,
+        "benchmark_return": 0.18,
+        "excess_return": 8.09,
         "batch_return": 0.12
       },
       {
         "date": "2026-07-30",
-        "strategy_return": 8.18,
-        "benchmark_return": -1.05,
-        "excess_return": 9.23,
+        "strategy_return": 8.16,
+        "benchmark_return": -0.92,
+        "excess_return": 9.08,
         "batch_return": -0.1
       },
       {
         "date": "2026-07-31",
-        "strategy_return": 8.33,
-        "benchmark_return": -0.22,
-        "excess_return": 8.55,
+        "strategy_return": 8.31,
+        "benchmark_return": -0.08,
+        "excess_return": 8.39,
         "batch_return": 0.14
       },
       {
         "date": "2026-08-03",
-        "strategy_return": 8.24,
-        "benchmark_return": -1.2,
-        "excess_return": 9.44,
+        "strategy_return": 8.21,
+        "benchmark_return": -1.06,
+        "excess_return": 9.27,
         "batch_return": -0.09
       },
       {
         "date": "2026-08-04",
-        "strategy_return": 8.45,
-        "benchmark_return": 0.06,
-        "excess_return": 8.39,
+        "strategy_return": 8.42,
+        "benchmark_return": 0.2,
+        "excess_return": 8.22,
         "batch_return": 0.19
       },
       {
         "date": "2026-08-05",
-        "strategy_return": 8.65,
-        "benchmark_return": 1.3,
-        "excess_return": 7.35,
+        "strategy_return": 8.63,
+        "benchmark_return": 1.44,
+        "excess_return": 7.19,
         "batch_return": 0.19
       },
       {
         "date": "2026-08-06",
-        "strategy_return": 8.67,
-        "benchmark_return": 1.15,
-        "excess_return": 7.52,
+        "strategy_return": 8.64,
+        "benchmark_return": 1.3,
+        "excess_return": 7.34,
         "batch_return": 0.02
       },
       {
         "date": "2026-08-07",
-        "strategy_return": 8.83,
-        "benchmark_return": 2.09,
-        "excess_return": 6.74,
+        "strategy_return": 8.81,
+        "benchmark_return": 2.23,
+        "excess_return": 6.58,
         "batch_return": 0.15
       },
       {
         "date": "2026-08-10",
-        "strategy_return": 8.89,
-        "benchmark_return": 2.26,
-        "excess_return": 6.63,
+        "strategy_return": 8.87,
+        "benchmark_return": 2.4,
+        "excess_return": 6.47,
         "batch_return": 0.05
       },
       {
         "date": "2026-08-11",
-        "strategy_return": 8.82,
-        "benchmark_return": 1.43,
-        "excess_return": 7.39,
+        "strategy_return": 8.79,
+        "benchmark_return": 1.57,
+        "excess_return": 7.22,
         "batch_return": -0.07
       },
       {
         "date": "2026-08-12",
-        "strategy_return": 8.93,
-        "benchmark_return": 2.02,
-        "excess_return": 6.91,
+        "strategy_return": 8.91,
+        "benchmark_return": 2.16,
+        "excess_return": 6.75,
         "batch_return": 0.11
       },
       {
         "date": "2026-08-13",
-        "strategy_return": 8.89,
-        "benchmark_return": 1.43,
-        "excess_return": 7.46,
+        "strategy_return": 8.87,
+        "benchmark_return": 1.57,
+        "excess_return": 7.3,
         "batch_return": -0.04
       },
       {
         "date": "2026-08-14",
-        "strategy_return": 8.94,
-        "benchmark_return": 1.47,
-        "excess_return": 7.47,
+        "strategy_return": 8.91,
+        "benchmark_return": 1.61,
+        "excess_return": 7.3,
         "batch_return": 0.04
       },
       {
         "date": "2026-08-17",
-        "strategy_return": 9.19,
-        "benchmark_return": 3.11,
-        "excess_return": 6.08,
+        "strategy_return": 9.17,
+        "benchmark_return": 3.25,
+        "excess_return": 5.92,
         "batch_return": 0.24
       },
       {
         "date": "2026-08-18",
-        "strategy_return": 9.19,
-        "benchmark_return": 2.77,
-        "excess_return": 6.42,
+        "strategy_return": 9.16,
+        "benchmark_return": 2.92,
+        "excess_return": 6.24,
         "batch_return": -0.01
       },
       {
         "date": "2026-08-19",
-        "strategy_return": 8.83,
-        "benchmark_return": -0.21,
-        "excess_return": 9.04,
+        "strategy_return": 8.8,
+        "benchmark_return": -0.07,
+        "excess_return": 8.87,
         "batch_return": -0.33
       },
       {
         "date": "2026-08-20",
-        "strategy_return": 8.88,
-        "benchmark_return": -0.12,
-        "excess_return": 9.0,
+        "strategy_return": 8.85,
+        "benchmark_return": 0.02,
+        "excess_return": 8.83,
         "batch_return": 0.05
       },
       {
         "date": "2026-08-21",
-        "strategy_return": 8.99,
-        "benchmark_return": 0.45,
-        "excess_return": 8.54,
+        "strategy_return": 8.97,
+        "benchmark_return": 0.59,
+        "excess_return": 8.38,
         "batch_return": 0.11
       },
       {
         "date": "2026-08-24",
-        "strategy_return": 8.87,
-        "benchmark_return": -0.76,
-        "excess_return": 9.63,
+        "strategy_return": 8.84,
+        "benchmark_return": -0.63,
+        "excess_return": 9.47,
         "batch_return": -0.12
       },
       {
         "date": "2026-08-25",
-        "strategy_return": 8.87,
-        "benchmark_return": -1.0,
-        "excess_return": 9.87,
+        "strategy_return": 8.85,
+        "benchmark_return": -0.87,
+        "excess_return": 9.72,
         "batch_return": 0.0
       },
       {
         "date": "2026-08-26",
-        "strategy_return": 9.02,
-        "benchmark_return": -0.16,
-        "excess_return": 9.18,
+        "strategy_return": 9.0,
+        "benchmark_return": -0.02,
+        "excess_return": 9.02,
         "batch_return": 0.14
       },
       {
         "date": "2026-08-27",
-        "strategy_return": 9.18,
-        "benchmark_return": 0.7,
-        "excess_return": 8.48,
+        "strategy_return": 9.15,
+        "benchmark_return": 0.84,
+        "excess_return": 8.31,
         "batch_return": 0.14
       },
       {
         "date": "2026-08-28",
-        "strategy_return": 9.15,
-        "benchmark_return": 0.24,
-        "excess_return": 8.91,
+        "strategy_return": 9.13,
+        "benchmark_return": 0.38,
+        "excess_return": 8.75,
         "batch_return": -0.02
       },
       {
         "date": "2026-08-31",
-        "strategy_return": 9.24,
-        "benchmark_return": 0.58,
-        "excess_return": 8.66,
+        "strategy_return": 9.21,
+        "benchmark_return": 0.72,
+        "excess_return": 8.49,
         "batch_return": 0.08
       },
       {
         "date": "2026-09-01",
-        "strategy_return": 9.23,
-        "benchmark_return": 0.29,
-        "excess_return": 8.94,
+        "strategy_return": 9.21,
+        "benchmark_return": 0.43,
+        "excess_return": 8.78,
         "batch_return": -0.0
       },
       {
         "date": "2026-09-02",
-        "strategy_return": 9.08,
-        "benchmark_return": -1.09,
-        "excess_return": 10.17,
+        "strategy_return": 9.06,
+        "benchmark_return": -0.96,
+        "excess_return": 10.02,
         "batch_return": -0.14
       },
       {
         "date": "2026-09-03",
-        "strategy_return": 9.14,
-        "benchmark_return": -0.99,
-        "excess_return": 10.13,
+        "strategy_return": 9.11,
+        "benchmark_return": -0.85,
+        "excess_return": 9.96,
         "batch_return": 0.05
       },
       {
         "date": "2026-09-04",
-        "strategy_return": 9.16,
-        "benchmark_return": -1.09,
-        "excess_return": 10.25,
+        "strategy_return": 9.14,
+        "benchmark_return": -0.95,
+        "excess_return": 10.09,
         "batch_return": 0.02
       },
       {
         "date": "2026-09-07",
-        "strategy_return": 9.28,
-        "benchmark_return": -0.5,
-        "excess_return": 9.78,
+        "strategy_return": 9.25,
+        "benchmark_return": -0.37,
+        "excess_return": 9.62,
         "batch_return": 0.11
       },
       {
         "date": "2026-09-08",
-        "strategy_return": 9.27,
-        "benchmark_return": -0.86,
-        "excess_return": 10.13,
+        "strategy_return": 9.24,
+        "benchmark_return": -0.72,
+        "excess_return": 9.96,
         "batch_return": -0.01
       },
       {
         "date": "2026-09-09",
-        "strategy_return": 9.35,
-        "benchmark_return": -0.56,
-        "excess_return": 9.91,
+        "strategy_return": 9.32,
+        "benchmark_return": -0.42,
+        "excess_return": 9.74,
         "batch_return": 0.07
       },
       {
         "date": "2026-09-10",
-        "strategy_return": 9.31,
-        "benchmark_return": -1.08,
-        "excess_return": 10.39,
+        "strategy_return": 9.29,
+        "benchmark_return": -0.95,
+        "excess_return": 10.24,
         "batch_return": -0.03
       },
       {
         "date": "2026-09-11",
-        "strategy_return": 9.23,
-        "benchmark_return": -1.92,
-        "excess_return": 11.15,
+        "strategy_return": 9.21,
+        "benchmark_return": -1.78,
+        "excess_return": 10.99,
         "batch_return": -0.07
       },
       {
         "date": "2026-09-14",
-        "strategy_return": 9.18,
-        "benchmark_return": -2.57,
-        "excess_return": 11.75,
+        "strategy_return": 9.16,
+        "benchmark_return": -2.43,
+        "excess_return": 11.59,
         "batch_return": -0.05
       },
       {
         "date": "2026-09-15",
-        "strategy_return": 9.13,
-        "benchmark_return": -3.22,
-        "excess_return": 12.35,
+        "strategy_return": 9.1,
+        "benchmark_return": -3.09,
+        "excess_return": 12.19,
         "batch_return": -0.05
       },
       {
         "date": "2026-09-16",
-        "strategy_return": 9.26,
-        "benchmark_return": -2.57,
-        "excess_return": 11.83,
+        "strategy_return": 9.23,
+        "benchmark_return": -2.43,
+        "excess_return": 11.66,
         "batch_return": 0.12
       },
       {
         "date": "2026-09-17",
-        "strategy_return": 9.23,
-        "benchmark_return": -3.0,
-        "excess_return": 12.23,
+        "strategy_return": 9.21,
+        "benchmark_return": -2.87,
+        "excess_return": 12.08,
         "batch_return": -0.02
       },
       {
         "date": "2026-09-18",
-        "strategy_return": 9.41,
-        "benchmark_return": -1.98,
-        "excess_return": 11.39,
+        "strategy_return": 9.39,
+        "benchmark_return": -1.84,
+        "excess_return": 11.23,
         "batch_return": 0.17
       },
       {
         "date": "2026-09-21",
-        "strategy_return": 9.55,
-        "benchmark_return": -1.28,
-        "excess_return": 10.83,
+        "strategy_return": 9.53,
+        "benchmark_return": -1.14,
+        "excess_return": 10.67,
         "batch_return": 0.12
       },
       {
         "date": "2026-09-22",
-        "strategy_return": 9.6,
-        "benchmark_return": -1.17,
-        "excess_return": 10.77,
+        "strategy_return": 9.58,
+        "benchmark_return": -1.03,
+        "excess_return": 10.61,
         "batch_return": 0.05
       },
       {
         "date": "2026-09-23",
-        "strategy_return": 9.56,
-        "benchmark_return": -1.76,
-        "excess_return": 11.32,
+        "strategy_return": 9.53,
+        "benchmark_return": -1.62,
+        "excess_return": 11.15,
         "batch_return": -0.04
       },
       {
         "date": "2026-09-24",
-        "strategy_return": 9.36,
-        "benchmark_return": -3.46,
-        "excess_return": 12.82,
+        "strategy_return": 9.33,
+        "benchmark_return": -3.33,
+        "excess_return": 12.66,
         "batch_return": -0.18
       },
       {
         "date": "2026-09-28",
-        "strategy_return": 9.09,
-        "benchmark_return": -5.6,
-        "excess_return": 14.69,
+        "strategy_return": 9.07,
+        "benchmark_return": -5.47,
+        "excess_return": 14.54,
         "batch_return": -0.24
       },
       {
         "date": "2026-09-29",
-        "strategy_return": 9.14,
-        "benchmark_return": -5.5,
-        "excess_return": 14.64,
+        "strategy_return": 9.12,
+        "benchmark_return": -5.37,
+        "excess_return": 14.49,
         "batch_return": 0.05
       },
       {
         "date": "2026-09-30",
-        "strategy_return": 9.22,
-        "benchmark_return": -5.23,
-        "excess_return": 14.45,
+        "strategy_return": 9.2,
+        "benchmark_return": -5.1,
+        "excess_return": 14.3,
         "batch_return": 0.07
       },
       {
         "date": "2026-10-08",
-        "strategy_return": 9.11,
-        "benchmark_return": -6.26,
-        "excess_return": 15.37,
+        "strategy_return": 9.09,
+        "benchmark_return": -6.13,
+        "excess_return": 15.22,
         "batch_return": -0.1
       },
       {
         "date": "2026-10-09",
-        "strategy_return": 9.17,
-        "benchmark_return": -6.11,
-        "excess_return": 15.28,
+        "strategy_return": 9.15,
+        "benchmark_return": -5.98,
+        "excess_return": 15.13,
         "batch_return": 0.05
       },
       {
         "date": "2026-10-12",
-        "strategy_return": 9.11,
-        "benchmark_return": -6.75,
-        "excess_return": 15.86,
+        "strategy_return": 9.09,
+        "benchmark_return": -6.62,
+        "excess_return": 15.71,
         "batch_return": -0.05
       },
       {
         "date": "2026-10-13",
-        "strategy_return": 9.11,
-        "benchmark_return": -7.01,
-        "excess_return": 16.12,
+        "strategy_return": 9.09,
+        "benchmark_return": -6.88,
+        "excess_return": 15.97,
         "batch_return": -0.0
       },
       {
         "date": "2026-10-14",
-        "strategy_return": 8.97,
-        "benchmark_return": -8.28,
-        "excess_return": 17.25,
+        "strategy_return": 8.94,
+        "benchmark_return": -8.15,
+        "excess_return": 17.09,
         "batch_return": -0.14
       },
       {
         "date": "2026-10-15",
-        "strategy_return": 8.84,
-        "benchmark_return": -9.4,
-        "excess_return": 18.24,
+        "strategy_return": 8.81,
+        "benchmark_return": -9.27,
+        "excess_return": 18.08,
         "batch_return": -0.12
       },
       {
         "date": "2026-10-16",
-        "strategy_return": 8.89,
-        "benchmark_return": -9.3,
-        "excess_return": 18.19,
+        "strategy_return": 8.86,
+        "benchmark_return": -9.17,
+        "excess_return": 18.03,
         "batch_return": 0.05
       },
       {
         "date": "2026-10-19",
-        "strategy_return": 8.94,
-        "benchmark_return": -9.21,
-        "excess_return": 18.15,
+        "strategy_return": 8.91,
+        "benchmark_return": -9.09,
+        "excess_return": 18.0,
         "batch_return": 0.05
       },
       {
         "date": "2026-10-20",
-        "strategy_return": 8.9,
-        "benchmark_return": -9.7,
-        "excess_return": 18.6,
+        "strategy_return": 8.88,
+        "benchmark_return": -9.58,
+        "excess_return": 18.46,
         "batch_return": -0.03
       },
       {
         "date": "2026-10-21",
-        "strategy_return": 8.81,
-        "benchmark_return": -10.58,
-        "excess_return": 19.39,
+        "strategy_return": 8.78,
+        "benchmark_return": -10.45,
+        "excess_return": 19.23,
         "batch_return": -0.09
       },
       {
         "date": "2026-10-22",
-        "strategy_return": 8.6,
-        "benchmark_return": -12.22,
-        "excess_return": 20.82,
+        "strategy_return": 8.57,
+        "benchmark_return": -12.1,
+        "excess_return": 20.67,
         "batch_return": -0.2
       },
       {
         "date": "2026-10-23",
-        "strategy_return": 8.86,
-        "benchmark_return": -10.72,
-        "excess_return": 19.58,
+        "strategy_return": 8.84,
+        "benchmark_return": -10.59,
+        "excess_return": 19.43,
         "batch_return": 0.25
       },
       {
         "date": "2026-10-26",
-        "strategy_return": 8.9,
-        "benchmark_return": -10.76,
-        "excess_return": 19.66,
+        "strategy_return": 8.87,
+        "benchmark_return": -10.63,
+        "excess_return": 19.5,
         "batch_return": 0.03
       },
       {
         "date": "2026-10-27",
-        "strategy_return": 8.75,
-        "benchmark_return": -11.93,
-        "excess_return": 20.68,
+        "strategy_return": 8.73,
+        "benchmark_return": -11.81,
+        "excess_return": 20.54,
         "batch_return": -0.13
       },
       {
         "date": "2026-10-28",
-        "strategy_return": 8.91,
-        "benchmark_return": -11.19,
-        "excess_return": 20.1,
+        "strategy_return": 8.88,
+        "benchmark_return": -11.06,
+        "excess_return": 19.94,
         "batch_return": 0.14
       },
       {
         "date": "2026-10-29",
-        "strategy_return": 8.8,
-        "benchmark_return": -12.1,
-        "excess_return": 20.9,
+        "strategy_return": 8.78,
+        "benchmark_return": -11.98,
+        "excess_return": 20.76,
         "batch_return": -0.09
       },
       {
         "date": "2026-10-30",
-        "strategy_return": 8.65,
-        "benchmark_return": -13.33,
-        "excess_return": 21.98,
+        "strategy_return": 8.63,
+        "benchmark_return": -13.2,
+        "excess_return": 21.83,
         "batch_return": -0.14
       },
       {
         "date": "2026-11-02",
-        "strategy_return": 8.8,
-        "benchmark_return": -12.64,
-        "excess_return": 21.44,
+        "strategy_return": 8.77,
+        "benchmark_return": -12.52,
+        "excess_return": 21.29,
         "batch_return": 0.13
       },
       {
         "date": "2026-11-03",
-        "strategy_return": 8.81,
-        "benchmark_return": -12.82,
-        "excess_return": 21.63,
+        "strategy_return": 8.78,
+        "benchmark_return": -12.7,
+        "excess_return": 21.48,
         "batch_return": 0.01
       },
       {
         "date": "2026-11-04",
-        "strategy_return": 9.16,
-        "benchmark_return": -10.81,
-        "excess_return": 19.97,
+        "strategy_return": 9.13,
+        "benchmark_return": -10.68,
+        "excess_return": 19.81,
         "batch_return": 0.32
       },
       {
         "date": "2026-11-05",
-        "strategy_return": 9.23,
-        "benchmark_return": -10.54,
-        "excess_return": 19.77,
+        "strategy_return": 9.21,
+        "benchmark_return": -10.42,
+        "excess_return": 19.63,
         "batch_return": 0.07
       },
       {
         "date": "2026-11-06",
-        "strategy_return": 9.08,
-        "benchmark_return": -11.83,
-        "excess_return": 20.91,
+        "strategy_return": 9.05,
+        "benchmark_return": -11.71,
+        "excess_return": 20.76,
         "batch_return": -0.15
       },
       {
         "date": "2026-11-09",
-        "strategy_return": 9.12,
-        "benchmark_return": -11.79,
-        "excess_return": 20.91,
+        "strategy_return": 9.1,
+        "benchmark_return": -11.67,
+        "excess_return": 20.77,
         "batch_return": 0.04
       },
       {
         "date": "2026-11-10",
-        "strategy_return": 9.17,
-        "benchmark_return": -11.72,
-        "excess_return": 20.89,
+        "strategy_return": 9.14,
+        "benchmark_return": -11.6,
+        "excess_return": 20.74,
         "batch_return": 0.04
       },
       {
         "date": "2026-11-11",
-        "strategy_return": 9.26,
-        "benchmark_return": -11.36,
-        "excess_return": 20.62,
+        "strategy_return": 9.24,
+        "benchmark_return": -11.24,
+        "excess_return": 20.48,
         "batch_return": 0.09
       },
       {
         "date": "2026-11-12",
-        "strategy_return": 9.19,
-        "benchmark_return": -12.05,
-        "excess_return": 21.24,
+        "strategy_return": 9.17,
+        "benchmark_return": -11.93,
+        "excess_return": 21.1,
         "batch_return": -0.06
       },
       {
         "date": "2026-11-13",
-        "strategy_return": 9.14,
-        "benchmark_return": -12.66,
-        "excess_return": 21.8,
+        "strategy_return": 9.11,
+        "benchmark_return": -12.53,
+        "excess_return": 21.64,
         "batch_return": -0.05
       },
       {
         "date": "2026-11-16",
-        "strategy_return": 9.05,
-        "benchmark_return": -13.45,
-        "excess_return": 22.5,
+        "strategy_return": 9.03,
+        "benchmark_return": -13.33,
+        "excess_return": 22.36,
         "batch_return": -0.08
       },
       {
         "date": "2026-11-17",
-        "strategy_return": 9.08,
-        "benchmark_return": -13.52,
-        "excess_return": 22.6,
+        "strategy_return": 9.05,
+        "benchmark_return": -13.4,
+        "excess_return": 22.45,
         "batch_return": 0.02
       },
       {
         "date": "2026-11-18",
-        "strategy_return": 9.14,
-        "benchmark_return": -13.36,
-        "excess_return": 22.5,
+        "strategy_return": 9.11,
+        "benchmark_return": -13.24,
+        "excess_return": 22.35,
         "batch_return": 0.06
       },
       {
         "date": "2026-11-19",
-        "strategy_return": 9.18,
-        "benchmark_return": -13.34,
-        "excess_return": 22.52,
+        "strategy_return": 9.16,
+        "benchmark_return": -13.22,
+        "excess_return": 22.38,
         "batch_return": 0.04
       },
       {
         "date": "2026-11-20",
-        "strategy_return": 9.11,
-        "benchmark_return": -14.0,
-        "excess_return": 23.11,
+        "strategy_return": 9.09,
+        "benchmark_return": -13.88,
+        "excess_return": 22.97,
         "batch_return": -0.06
       },
       {
         "date": "2026-11-23",
-        "strategy_return": 9.16,
-        "benchmark_return": -13.92,
-        "excess_return": 23.08,
+        "strategy_return": 9.14,
+        "benchmark_return": -13.8,
+        "excess_return": 22.94,
         "batch_return": 0.05
       },
       {
         "date": "2026-11-24",
-        "strategy_return": 9.22,
-        "benchmark_return": -13.8,
-        "excess_return": 23.02,
+        "strategy_return": 9.2,
+        "benchmark_return": -13.68,
+        "excess_return": 22.88,
         "batch_return": 0.05
       },
       {
         "date": "2026-11-25",
-        "strategy_return": 9.03,
-        "benchmark_return": -15.22,
-        "excess_return": 24.25,
+        "strategy_return": 9.01,
+        "benchmark_return": -15.1,
+        "excess_return": 24.11,
         "batch_return": -0.17
       },
       {
         "date": "2026-11-26",
-        "strategy_return": 9.08,
-        "benchmark_return": -15.17,
-        "excess_return": 24.25,
+        "strategy_return": 9.05,
+        "benchmark_return": -15.05,
+        "excess_return": 24.1,
         "batch_return": 0.04
       },
       {
         "date": "2026-11-27",
-        "strategy_return": 9.68,
-        "benchmark_return": -11.64,
-        "excess_return": 21.32,
+        "strategy_return": 9.66,
+        "benchmark_return": -11.52,
+        "excess_return": 21.18,
         "batch_return": 0.56
       },
       {
         "date": "2026-11-30",
-        "strategy_return": 9.89,
-        "benchmark_return": -10.52,
-        "excess_return": 20.41,
+        "strategy_return": 9.87,
+        "benchmark_return": -10.4,
+        "excess_return": 20.27,
         "batch_return": 0.19
       },
       {
         "date": "2026-12-01",
-        "strategy_return": 9.82,
-        "benchmark_return": -11.22,
-        "excess_return": 21.04,
+        "strategy_return": 9.8,
+        "benchmark_return": -11.1,
+        "excess_return": 20.9,
         "batch_return": -0.06
       },
       {
         "date": "2026-12-02",
-        "strategy_return": 9.84,
-        "benchmark_return": -11.36,
-        "excess_return": 21.2,
+        "strategy_return": 9.82,
+        "benchmark_return": -11.23,
+        "excess_return": 21.05,
         "batch_return": 0.02
       },
       {
         "date": "2026-12-03",
-        "strategy_return": 9.82,
-        "benchmark_return": -11.71,
-        "excess_return": 21.53,
+        "strategy_return": 9.8,
+        "benchmark_return": -11.58,
+        "excess_return": 21.38,
         "batch_return": -0.02
       },
       {
         "date": "2026-12-04",
-        "strategy_return": 9.68,
-        "benchmark_return": -12.88,
-        "excess_return": 22.56,
+        "strategy_return": 9.65,
+        "benchmark_return": -12.76,
+        "excess_return": 22.41,
         "batch_return": -0.13
       },
       {
         "date": "2026-12-07",
-        "strategy_return": 9.68,
-        "benchmark_return": -13.14,
-        "excess_return": 22.82,
+        "strategy_return": 9.65,
+        "benchmark_return": -13.02,
+        "excess_return": 22.67,
         "batch_return": -0.0
       },
       {
         "date": "2026-12-08",
-        "strategy_return": 9.78,
-        "benchmark_return": -12.71,
-        "excess_return": 22.49,
+        "strategy_return": 9.76,
+        "benchmark_return": -12.59,
+        "excess_return": 22.35,
         "batch_return": 0.1
       },
       {
         "date": "2026-12-09",
-        "strategy_return": 9.76,
-        "benchmark_return": -13.1,
-        "excess_return": 22.86,
+        "strategy_return": 9.73,
+        "benchmark_return": -12.98,
+        "excess_return": 22.71,
         "batch_return": -0.02
       },
       {
         "date": "2026-12-10",
-        "strategy_return": 9.97,
-        "benchmark_return": -11.98,
-        "excess_return": 21.95,
+        "strategy_return": 9.95,
+        "benchmark_return": -11.86,
+        "excess_return": 21.81,
         "batch_return": 0.2
+      },
+      {
+        "date": "2026-12-11",
+        "strategy_return": 9.79,
+        "benchmark_return": -13.11,
+        "excess_return": 22.9,
+        "batch_return": -0.14
       }
     ]
   },
@@ -2497,11 +2497,11 @@
     "name": "🏆 全部 (成立以来全景 2015-2026)",
     "short_name": "全部",
     "start": "2015-01-05",
-    "end": "2026-12-10",
-    "days": 2901,
-    "total_strategy_return": 311.03,
-    "total_benchmark_return": 14.54,
-    "total_excess_return": 296.49,
+    "end": "2026-12-11",
+    "days": 2902,
+    "total_strategy_return": 310.44,
+    "total_benchmark_return": 12.91,
+    "total_excess_return": 297.53,
     "max_drawdown": -5.13,
     "benchmark_max_drawdown": -46.7,
     "sharpe": 3.06,
@@ -9277,11 +9277,11 @@
         "batch_return": 0.1
       },
       {
-        "date": "2026-12-10",
-        "strategy_return": 311.03,
-        "benchmark_return": 14.54,
-        "excess_return": 296.49,
-        "batch_return": 0.2
+        "date": "2026-12-11",
+        "strategy_return": 310.44,
+        "benchmark_return": 12.91,
+        "excess_return": 297.53,
+        "batch_return": -0.14
       }
     ]
   }

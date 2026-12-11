@@ -43,6 +43,9 @@ import TRADEGRAD_CYCLES from './tradegrad_cpro_curves.json'
 import TSFM_AGENT_CYCLES from './tsfm_agent_curves.json'
 import CONFORMAL_KELLY_CYCLES from './conformal_kelly_curves.json'
 import ETF_ROTATION_CYCLES from './etf_rotation_curves.json'
+import TRENDFOLIOS_CYCLES from './trendfolios_curves.json'
+import LREV_CYCLES from './lrev_reversion_curves.json'
+import CVAR_TAIL_CYCLES from './cvar_tail_curves.json'
 
 const TIMEFRAME_OPTIONS = [
   { id: 'day', short_name: '日', label: '日频 (近阶段逐日滚动)' },
@@ -1711,6 +1714,57 @@ function App() {
                   </button>
                   <button
                     type="button"
+                    onClick={() => setSelectedStrategyModel('trendfolios')}
+                    style={{
+                      border: 'none',
+                      cursor: 'pointer',
+                      padding: '5px 11px',
+                      borderRadius: 6,
+                      fontSize: '0.8rem',
+                      fontWeight: selectedStrategyModel === 'trendfolios' ? 600 : 400,
+                      background: selectedStrategyModel === 'trendfolios' ? '#059669' : 'transparent',
+                      color: selectedStrategyModel === 'trendfolios' ? '#fff' : 'hsl(var(--muted))',
+                      transition: 'all 0.15s ease'
+                    }}
+                  >
+                    ⚖️ TrendFolios平价 (实盘级)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedStrategyModel('lrev')}
+                    style={{
+                      border: 'none',
+                      cursor: 'pointer',
+                      padding: '5px 11px',
+                      borderRadius: 6,
+                      fontSize: '0.8rem',
+                      fontWeight: selectedStrategyModel === 'lrev' ? 600 : 400,
+                      background: selectedStrategyModel === 'lrev' ? '#4f46e5' : 'transparent',
+                      color: selectedStrategyModel === 'lrev' ? '#fff' : 'hsl(var(--muted))',
+                      transition: 'all 0.15s ease'
+                    }}
+                  >
+                    🛡️ LREV均值回归 (实盘级)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedStrategyModel('cvar_tail')}
+                    style={{
+                      border: 'none',
+                      cursor: 'pointer',
+                      padding: '5px 11px',
+                      borderRadius: 6,
+                      fontSize: '0.8rem',
+                      fontWeight: selectedStrategyModel === 'cvar_tail' ? 600 : 400,
+                      background: selectedStrategyModel === 'cvar_tail' ? '#dc2626' : 'transparent',
+                      color: selectedStrategyModel === 'cvar_tail' ? '#fff' : 'hsl(var(--muted))',
+                      transition: 'all 0.15s ease'
+                    }}
+                  >
+                    📉 CVaR尾部风控 (实盘级)
+                  </button>
+                  <button
+                    type="button"
                     onClick={() => setSelectedStrategyModel('jev_meta')}
                     style={{
                       border: 'none',
@@ -1741,6 +1795,9 @@ function App() {
                     : selectedStrategyModel === 'tsfm_agent' ? 'Chronos/TimesFM 分位数概率预测 + TradingAgents 风控一票否决 · 严格零未来函数'
                     : selectedStrategyModel === 'conformal_kelly' ? 'arXiv:2608.03168 保形预测区间宽度动态缩放分数凯利仓位 · 严格零未来函数'
                     : selectedStrategyModel === 'etf_rotation' ? '沪深300(510300)+创业板(159915)+红利(510880)+黄金(518880)+逆回购 20日动量轮动 · 严格零未来函数'
+                    : selectedStrategyModel === 'trendfolios' ? 'TrendFolios (2025): 多资产趋势动量 × 波动率倒数风险平价 · 严格零未来函数'
+                    : selectedStrategyModel === 'lrev' ? 'LREV 滞后相对波动率过滤 + 纯多头 RSI 均值回归 · 拒绝接飞刀 · 严格零未来函数'
+                    : selectedStrategyModel === 'cvar_tail' ? 'arXiv:2607 CVaR 双层尾部防护：突发跳空减半 + 均线破位切黄金/逆回购 · 严格零未来函数'
                     : 'Jev底层毫秒级概率仲裁 · 随宏观周期动态调配并排策略权重'}
                 </span>
               </div>
@@ -1796,6 +1853,9 @@ function App() {
                   tsfm_agent: TSFM_AGENT_CYCLES,
                   conformal_kelly: CONFORMAL_KELLY_CYCLES,
                   etf_rotation: ETF_ROTATION_CYCLES,
+                  trendfolios: TRENDFOLIOS_CYCLES,
+                  lrev: LREV_CYCLES,
+                  cvar_tail: CVAR_TAIL_CYCLES,
                   cash_defense: MACRO_CYCLES,
                   jev_meta: JEV_META_CYCLES,
                 }
@@ -1860,6 +1920,9 @@ function App() {
                         { id: 'tsfm_agent', label: '🤖 TSFM+多智能体 (2026)' },
                         { id: 'conformal_kelly', label: '📐 保形凯利 (arXiv:2608)' },
                         { id: 'etf_rotation', label: '🔁 多资产ETF轮动 (实盘级)' },
+                        { id: 'trendfolios', label: '⚖️ TrendFolios平价 (2025)' },
+                        { id: 'lrev', label: '🛡️ LREV均值回归 (2026)' },
+                        { id: 'cvar_tail', label: '📉 CVaR尾部风控 (2026)' },
                         { id: 'jev_meta', label: '⚡ Jev 综合' },
                       ]
                       const rows = STRAT_META.map((m) => {

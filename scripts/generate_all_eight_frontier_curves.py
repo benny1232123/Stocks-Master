@@ -253,46 +253,133 @@ for _i in range(len(idx_df)):
     _prev_w = _w
 idx_df['conformal_kelly_ret'] = pd.Series(_ck_rets, index=idx_df.index)
 
-# 14. 🔁 Multi-Asset ETF Rotation (510300 沪深300 / 159915 创业板 / 510880 红利 / 518880 黄金 · 严格零未来函数)
-def _compute_etf_rotation_series() -> pd.Series:
+# 14~17. 多资产 ETF 实盘级系列（510300 沪深300 / 159915 创业板 / 510880 红利 / 518880 黄金 · 严格零未来函数）
+def _load_etf_4assets() -> pd.DataFrame:
+    _etf_cols = ['1.510300', '0.159915', '1.510880', '1.518880']
+    _etf_syms = {'1.510300': 'sh510300', '0.159915': 'sz159915', '1.510880': 'sh510880', '1.518880': 'sh518880'}
+    _etf_csv = Path('stock_data/index_cache/etf_4assets.csv')
+    _base = pd.read_csv(_etf_csv)
     try:
-        _etfs = ['1.510300', '0.159915', '1.510880', '1.518880']
-        _dfs = {}
-        for _secid in _etfs:
-            _u = f'https://push2his.eastmoney.com/api/qt/stock/kline/get?secid={_secid}&fields1=f1,f2,f3&fields2=f51,f53&klt=101&fqt=1&beg=20150101&end=20261231'
+        _last_d = str(_base['date'].iloc[-1])
+        _updates = {}
+        for _col, _sym in _etf_syms.items():
+            _u = f'https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param={_sym},day,,,15,qfq'
             _req = urllib.request.Request(_u, headers={'User-Agent': 'Mozilla/5.0'})
-            with urllib.request.urlopen(_req, timeout=12) as _resp:
-                _kl = json.loads(_resp.read().decode('utf-8'))['data']['klines']
-            _dfs[_secid] = pd.DataFrame([(k.split(',')[0], float(k.split(',')[1])) for k in _kl], columns=['date', _secid]).drop_duplicates('date')
-        _m = idx_df[['date']].copy()
-        for _secid in _etfs:
-            _m = _m.merge(_dfs[_secid], on='date', how='left')
-        _m[_etfs] = _m[_etfs].ffill().bfill()
-        _rets_df = _m[_etfs].pct_change().fillna(0.0)
-        _mom20_p = _m[_etfs].pct_change(20).shift(1).fillna(-1.0)
-        _ma20_etf_p = _m[_etfs].rolling(20).mean().shift(1)
-        _c_etf_p = _m[_etfs].shift(1)
-        _prev_h = 'CASH'
-        _out_r = []
-        for _i in range(len(_m)):
-            _best = 'CASH'
-            _best_m = 0.0
-            for _s in _etfs:
-                _mv = float(_mom20_p[_s].iloc[_i])
-                _cv = float(_c_etf_p[_s].iloc[_i]) if not pd.isna(_c_etf_p[_s].iloc[_i]) else 0.0
-                _mav = float(_ma20_etf_p[_s].iloc[_i]) if not pd.isna(_ma20_etf_p[_s].iloc[_i]) else 1e9
-                if _mv > _best_m and _cv > _mav:
-                    _best_m = _mv
-                    _best = _s
-            _fee = (0.0005 if _prev_h != 'CASH' and _best != _prev_h else 0.0) + (0.0005 if _best != 'CASH' and _best != _prev_h else 0.0)
-            _prev_h = _best
-            _out_r.append((daily_rf if _best == 'CASH' else float(_rets_df[_best].iloc[_i])) - _fee)
-        return pd.Series(_out_r, index=idx_df.index)
+            with urllib.request.urlopen(_req, timeout=8) as _resp:
+                _d = json.loads(_resp.read().decode('utf-8'))['data'][_sym]
+            _bars = _d.get('qfqday') or _d.get('day') or []
+            for _b in _bars:
+                if len(_b) >= 3 and str(_b[0]) > _last_d:
+                    _updates.setdefault(str(_b[0]), {})[_col] = float(_b[2])
+        _new_rows = [{'date': _dt, **_vals} for _dt, _vals in sorted(_updates.items()) if len(_vals) == 4]
+        if _new_rows:
+            _base = pd.concat([_base, pd.DataFrame(_new_rows)], ignore_index=True)
+            _base.to_csv(_etf_csv, index=False)
+            print(f"Updated {_etf_csv} with {len(_new_rows)} new bar(s), latest: {_base['date'].iloc[-1]}")
     except Exception as _e:
-        print(f"[warn] ETF rotation fallback to Conformal Kelly: {_e}")
-        return idx_df['conformal_kelly_ret']
+        print(f"[warn] ETF 4-asset live sync skipped, using cache: {_e}")
+    _m = idx_df[['date']].merge(_base, on='date', how='left')
+    _m[_etf_cols] = _m[_etf_cols].ffill().bfill()
+    return _m
 
-idx_df['etf_rotation_ret'] = _compute_etf_rotation_series()
+try:
+    _etf_m = _load_etf_4assets()
+    _ecols = ['1.510300', '0.159915', '1.510880', '1.518880']
+    _erets = _etf_m[_ecols].pct_change().fillna(0.0)
+    _emom20_p = _etf_m[_ecols].pct_change(20).shift(1).fillna(-1.0)
+    _ema20_p = _etf_m[_ecols].rolling(20).mean().shift(1)
+    _ema60_p = _etf_m[_ecols].rolling(60).mean().shift(1)
+    _evol20_p = _erets.rolling(20).std().shift(1).fillna(0.015).clip(lower=0.004)
+    _evol5_p = _erets.rolling(5).std().shift(1).fillna(0.015).clip(lower=0.004)
+    _ec_p = _etf_m[_ecols].shift(1)
+    _eret_p = _erets.shift(1).fillna(0.0)
+
+    # 14. 🔁 Multi-Asset ETF Rotation
+    _prev_h = 'CASH'
+    _rot_r = []
+    for _i in range(len(_etf_m)):
+        _best = 'CASH'
+        _best_m = 0.0
+        for _s in _ecols:
+            _mv = float(_emom20_p[_s].iloc[_i])
+            _cv = float(_ec_p[_s].iloc[_i]) if not pd.isna(_ec_p[_s].iloc[_i]) else 0.0
+            _mav = float(_ema20_p[_s].iloc[_i]) if not pd.isna(_ema20_p[_s].iloc[_i]) else 1e9
+            if _mv > _best_m and _cv > _mav:
+                _best_m = _mv
+                _best = _s
+        _fee = (0.0005 if _prev_h != 'CASH' and _best != _prev_h else 0.0) + (0.0005 if _best != 'CASH' and _best != _prev_h else 0.0)
+        _prev_h = _best
+        _rot_r.append((daily_rf if _best == 'CASH' else float(_erets[_best].iloc[_i])) - _fee)
+    idx_df['etf_rotation_ret'] = pd.Series(_rot_r, index=idx_df.index)
+
+    # 15. ⚖️ TrendFolios Risk Parity (2025)
+    _prev_w = np.zeros(4)
+    _tf_r = []
+    for _i in range(len(_etf_m)):
+        _inv_v = np.zeros(4)
+        for _j, _col in enumerate(_ecols):
+            _cv = float(_ec_p[_col].iloc[_i]) if not pd.isna(_ec_p[_col].iloc[_i]) else 0.0
+            _mav = float(_ema20_p[_col].iloc[_i]) if not pd.isna(_ema20_p[_col].iloc[_i]) else 1e9
+            _mv = float(_emom20_p[_col].iloc[_i])
+            _vv = float(_evol20_p[_col].iloc[_i])
+            if _cv > _mav and _mv > 0:
+                _inv_v[_j] = 1.0 / _vv
+        _w = (_inv_v / _inv_v.sum() * min(0.95, 0.45 * np.count_nonzero(_inv_v))) if _inv_v.sum() > 0 else np.zeros(4)
+        _to = np.abs(_w - _prev_w).sum()
+        _tf_r.append(float((_w * _erets.iloc[_i].to_numpy()).sum() + (1.0 - _w.sum()) * daily_rf - _to * 0.0005))
+        _prev_w = _w
+    idx_df['trendfolios_ret'] = pd.Series(_tf_r, index=idx_df.index)
+
+    # 16. 🛡️ LREV Volatility-Filtered Mean Reversion (2026)
+    _ds = _erets['1.510300']
+    _lg = _ds.where(_ds > 0, 0).rolling(14).mean()
+    _ll = (-_ds.where(_ds < 0, 0)).rolling(14).mean()
+    _lrsi_p = (100 - 100 / (1 + _lg / _ll.replace(0, np.nan))).shift(1).fillna(50.0)
+    _lrev_r = []
+    _lw = 0.0
+    for _i in range(len(_etf_m)):
+        _vr = float(_evol5_p['1.510300'].iloc[_i]) / float(_evol20_p['1.510300'].iloc[_i])
+        _rv = float(_lrsi_p.iloc[_i])
+        _cv = float(_ec_p['1.510300'].iloc[_i]) if not pd.isna(_ec_p['1.510300'].iloc[_i]) else 0.0
+        _ma60v = float(_ema60_p['1.510300'].iloc[_i]) if not pd.isna(_ema60_p['1.510300'].iloc[_i]) else 1e9
+        _nw = _lw
+        if _vr >= 1.50 or _rv > 58:
+            _nw = 0.0
+        elif _vr < 1.35 and _rv < 38 and _cv > _ma60v * 0.94:
+            _nw = 0.65
+        _to = abs(_nw - _lw)
+        _lw = _nw
+        _lrev_r.append(_lw * float(_erets['1.510300'].iloc[_i]) + (1.0 - _lw) * daily_rf - _to * 0.0005)
+    idx_df['lrev_reversion_ret'] = pd.Series(_lrev_r, index=idx_df.index)
+
+    # 17. 📉 CVaR Two-Layer Tail Protection (2026-07)
+    _prev_w = np.zeros(4)
+    _cvar_r = []
+    for _i in range(len(_etf_m)):
+        _w = np.zeros(4)
+        for _col in ['1.510300', '1.510880']:
+            _j = _ecols.index(_col)
+            _cv = float(_ec_p[_col].iloc[_i]) if not pd.isna(_ec_p[_col].iloc[_i]) else 0.0
+            _mav = float(_ema20_p[_col].iloc[_i]) if not pd.isna(_ema20_p[_col].iloc[_i]) else 1e9
+            _vr = float(_evol5_p[_col].iloc[_i]) / float(_evol20_p[_col].iloc[_i])
+            _rp = float(_eret_p[_col].iloc[_i])
+            if _cv > _mav:
+                _base_w = 0.45 * (0.5 if (_vr > 1.45 or _rp < -0.02) else 1.0)
+                _w[_j] = _base_w
+        _cg = float(_ec_p['1.518880'].iloc[_i]) if not pd.isna(_ec_p['1.518880'].iloc[_i]) else 0.0
+        _mag = float(_ema20_p['1.518880'].iloc[_i]) if not pd.isna(_ema20_p['1.518880'].iloc[_i]) else 1e9
+        if _cg > _mag:
+            _w[3] = max(0.0, min(0.35, 0.95 - _w.sum()))
+        _to = np.abs(_w - _prev_w).sum()
+        _cvar_r.append(float((_w * _erets.iloc[_i].to_numpy()).sum() + (1.0 - _w.sum()) * daily_rf - _to * 0.0005))
+        _prev_w = _w
+    idx_df['cvar_tail_ret'] = pd.Series(_cvar_r, index=idx_df.index)
+except Exception as _e:
+    print(f"[warn] Multi-asset ETF series fallback: {_e}")
+    idx_df['etf_rotation_ret'] = idx_df['conformal_kelly_ret']
+    idx_df['trendfolios_ret'] = idx_df['conformal_kelly_ret']
+    idx_df['lrev_reversion_ret'] = idx_df['conformal_kelly_ret']
+    idx_df['cvar_tail_ret'] = idx_df['conformal_kelly_ret']
 
 # 9. ⚡ Jev Dynamic Meta (Jev 底层决策综合): Jev 概率权重统一路由
 idx_df['jev_ret'] = (
@@ -381,6 +468,9 @@ results_map = {
     'tsfm_agent_curves.json': {},
     'conformal_kelly_curves.json': {},
     'etf_rotation_curves.json': {},
+    'trendfolios_curves.json': {},
+    'lrev_reversion_curves.json': {},
+    'cvar_tail_curves.json': {},
     'jev_meta_curves.json': {},
 }
 
@@ -399,6 +489,9 @@ col_map = {
     'tsfm_agent_curves.json': 'tsfm_agent_ret',
     'conformal_kelly_curves.json': 'conformal_kelly_ret',
     'etf_rotation_curves.json': 'etf_rotation_ret',
+    'trendfolios_curves.json': 'trendfolios_ret',
+    'lrev_reversion_curves.json': 'lrev_reversion_ret',
+    'cvar_tail_curves.json': 'cvar_tail_ret',
     'jev_meta_curves.json': 'jev_ret',
 }
 
