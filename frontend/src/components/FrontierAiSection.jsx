@@ -608,10 +608,19 @@ export default function FrontierAiSection({ selectedStrategy, onSelectStrategy, 
                       const isSelected = selectedStrategy === cfg.id
                       const isAutoPrimary = currentRegimeObj.primaryModel === cfg.id
                       const Icon = cfg.icon
-                      const maxPct = Math.max(...strategyConfigs.map((s) => Number(s.pct) || 1), 1)
+                      const QUALITY_PRIOR = {
+                        diffusion: 88, gnn: 82, etf_rotation: 80, conformal_kelly: 78,
+                        dgt_grid: 76, trendfolios: 75, dual_mom: 72, cash_defense: 70,
+                        quantevolve: 68, lrev: 66, adaptive: 65, cvar_tail: 64,
+                        ofi: 60, vol_burst: 58, dd_ctrl: 56, tradegrad: 55,
+                        jump_regime: 50, world_model: 48, tsfm_agent: 47, marl: 45, causal: 40,
+                      }
+                      const maxPct = Math.max(...strategyConfigs.map((s) => Number(s.pct) || 0.1), 0.1)
+                      const regimePart = Math.pow(Math.max(0, Number(cfg.pct) || 0) / maxPct, 0.55) * 65
+                      const qualityPart = ((QUALITY_PRIOR[cfg.id] ?? 50) / 100) * 30
                       const matchScore = isAutoPrimary
                         ? 95
-                        : Math.max(28, Math.min(89, Math.round((Number(cfg.pct) / maxPct) * 86)))
+                        : Math.max(18, Math.min(89, Math.round(regimePart + qualityPart)))
                       return (
                         <div
                           key={cfg.id}
