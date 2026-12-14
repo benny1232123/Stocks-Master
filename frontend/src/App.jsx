@@ -60,6 +60,31 @@ const TIMEFRAME_OPTIONS = [
   { id: 'all', short_name: '全部', label: '全部 (成立以来全景)' },
 ]
 
+const STRATEGY_DATA_MAP = {
+  world_model: WORLD_MODEL_CYCLES,
+  adaptive: MACRO_CYCLES,
+  diffusion: DIFFUSION_CYCLES,
+  gnn: GNN_CYCLES,
+  ofi: OFI_CYCLES,
+  causal: CAUSAL_CYCLES,
+  marl: MARL_CYCLES,
+  dd_ctrl: DD_CONTROL_CYCLES,
+  dgt_grid: DGT_GRID_CYCLES,
+  tradegrad: TRADEGRAD_CYCLES,
+  tsfm_agent: TSFM_AGENT_CYCLES,
+  conformal_kelly: CONFORMAL_KELLY_CYCLES,
+  etf_rotation: ETF_ROTATION_CYCLES,
+  trendfolios: TRENDFOLIOS_CYCLES,
+  lrev: LREV_CYCLES,
+  cvar_tail: CVAR_TAIL_CYCLES,
+  quantevolve: QUANTEVOLVE_CYCLES,
+  jump_regime: JUMP_REGIME_CYCLES,
+  dual_mom: DUAL_MOM_CYCLES,
+  vol_burst: VOL_BURST_CYCLES,
+  cash_defense: MACRO_CYCLES,
+  jev_meta: JEV_META_CYCLES,
+}
+
 // 构建版本（vite define 注入；本地 dev 下未定义时回退 dev）
 const BUILD_SHA = typeof __BUILD_SHA__ === 'string' ? __BUILD_SHA__ : 'dev'
 const BUILD_TIME = typeof __BUILD_TIME__ === 'string' ? __BUILD_TIME__ : ''
@@ -1489,6 +1514,7 @@ function App() {
               onSelectStrategy={(id) => setSelectedStrategyModel(id)}
               jevLive={jevLive}
               activeRegime={activeRegime}
+              strategyDataMap={STRATEGY_DATA_MAP}
             />
 
             <SectionCard title="历史周期策略净值曲线" subtitle="已按 A 股真实规费实扣（佣金 + 过户费 + 卖出印花税 + 换手成本），可切换各策略与时间周期">
@@ -1915,30 +1941,6 @@ function App() {
 
               {/* 周期核心指标条 */}
               {(() => {
-                const STRATEGY_DATA_MAP = {
-                  world_model: WORLD_MODEL_CYCLES,
-                  adaptive: MACRO_CYCLES,
-                  diffusion: DIFFUSION_CYCLES,
-                  gnn: GNN_CYCLES,
-                  ofi: OFI_CYCLES,
-                  causal: CAUSAL_CYCLES,
-                  marl: MARL_CYCLES,
-                  dd_ctrl: DD_CONTROL_CYCLES,
-                  dgt_grid: DGT_GRID_CYCLES,
-                  tradegrad: TRADEGRAD_CYCLES,
-                  tsfm_agent: TSFM_AGENT_CYCLES,
-                  conformal_kelly: CONFORMAL_KELLY_CYCLES,
-                  etf_rotation: ETF_ROTATION_CYCLES,
-                  trendfolios: TRENDFOLIOS_CYCLES,
-                  lrev: LREV_CYCLES,
-                  cvar_tail: CVAR_TAIL_CYCLES,
-                  quantevolve: QUANTEVOLVE_CYCLES,
-                  jump_regime: JUMP_REGIME_CYCLES,
-                  dual_mom: DUAL_MOM_CYCLES,
-                  vol_burst: VOL_BURST_CYCLES,
-                  cash_defense: MACRO_CYCLES,
-                  jev_meta: JEV_META_CYCLES,
-                }
                 const currentDataStore = STRATEGY_DATA_MAP[selectedStrategyModel] || WORLD_MODEL_CYCLES
                 const info = currentDataStore[activeCycleKey] || currentDataStore['all']
                 const activeCurve = info?.curve || []

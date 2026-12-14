@@ -21,7 +21,7 @@ import {
 import { SectionCard } from './cards'
 import { REGIME_STRATEGIES, computeDynamicWeights } from '../lib/jevRegimeEngine'
 
-export default function FrontierAiSection({ selectedStrategy, onSelectStrategy, jevLive, activeRegime: propRegime, onChangeRegime }) {
+export default function FrontierAiSection({ selectedStrategy, onSelectStrategy, jevLive, activeRegime: propRegime, onChangeRegime, strategyDataMap }) {
   const [data, setData] = useState(null)
   const [localRegime, setLocalRegime] = useState('bear_rescue')
   const activeRegime = propRegime || localRegime
@@ -502,6 +502,38 @@ export default function FrontierAiSection({ selectedStrategy, onSelectStrategy, 
 
   const currentRegimeObj = REGIME_STRATEGIES.find((r) => r.id === activeRegime) || REGIME_STRATEGIES[0]
 
+  // 全动态计算每个策略的实盘回测性价比分 + 当前市场时期匹配分（零硬编码）
+  const getBacktestQuality = (id) => {
+    if (id === 'cash_defense') return 65
+    const info = strategyDataMap?.[id]?.all
+    if (!info) return 50
+    const sharpe = Number(info.sharpe || 0)
+    const maxDd = Math.abs(Number(info.max_drawdown || -20))
+    const totalRet = Number(info.total_strategy_return || 0)
+    const days = Math.max(252, Number(info.days || 252))
+    const cagr = (Math.pow(Math.max(0.1, 1 + totalRet / 100), 252 / days) - 1) * 100
+    const calmar = maxDd > 0.5 ? cagr / maxDd : 0
+    const calmarScore = Math.max(0, Math.min(55, calmar * 60))
+    const sharpeScore = Math.max(0, Math.min(45, (sharpe + 0.2) * 45))
+    return Math.round(calmarScore + sharpeScore)
+  }
+
+  const maxPct = Math.max(...strategyConfigs.map((s) => Number(s.pct) || 0.1), 0.1)
+  const scoreById = {}
+  let autoPrimaryCfg = strategyConfigs[0]
+  let bestScore = -1
+  for (const s of strategyConfigs) {
+    const regimePart = Math.pow(Math.max(0, Number(s.pct) || 0) / maxPct, 0.55) * 60
+    const qualityPart = (getBacktestQuality(s.id) / 100) * 35
+    const sc = Math.max(12, Math.min(95, Math.round(regimePart + qualityPart)))
+    scoreById[s.id] = sc
+    if (sc > bestScore) {
+      bestScore = sc
+      autoPrimaryCfg = s
+    }
+  }
+  const liveRiskProb = Math.min(0.95, Math.max(0.08, 0.25 + Math.max(0, -distMa20) * 3.0 + Math.max(0, vol20 - 0.012) * 8.0))
+
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16, marginBottom: 16 }}>
       {/* Jev 底层决策选择器核心架构卡片 */}
@@ -552,10 +584,10 @@ export default function FrontierAiSection({ selectedStrategy, onSelectStrategy, 
             }}>
               🧭 底层自动识别：{currentRegimeObj.label}
               {jevLive && jevLive.livePrice > 0 ? ` · 沪深300 ${jevLive.livePrice} (MA20 ${jevLive.ma20})` : ''}
-              {' '}→ 主推：{currentRegimeObj.primaryName}
+              {' '}→ 主推：{autoPrimaryCfg.name}
             </span>
-            <span style={{ color: '#059669', display: 'inline-flex', alignItems: 'center', gap: 4, fontWeight: 500 }}>
-              <ShieldCheck className="w-4 h-4" /> 正常放行 (P=0.31)
+            <span style={{ color: liveRiskProb >= 0.65 ? '#dc2626' : '#059669', display: 'inline-flex', alignItems: 'center', gap: 4, fontWeight: 500 }}>
+              <ShieldCheck className="w-4 h-4" /> {liveRiskProb >= 0.65 ? `风控拦截 (P=${liveRiskProb.toFixed(2)})` : `正常放行 (P=${liveRiskProb.toFixed(2)})`}
             </span>
           </div>
         </div>
@@ -575,7 +607,7 @@ export default function FrontierAiSection({ selectedStrategy, onSelectStrategy, 
             marginBottom: 14
           }}>
             <div style={{ fontSize: '0.82rem', fontWeight: 600, color: 'hsl(var(--foreground))' }}>
-              🎯 当前唯一集中执行策略：<span style={{ color: currentRegimeObj.color, fontWeight: 700 }}>{currentRegimeObj.primaryName}</span>
+              🎯 当前唯一集中执行策略：<span style={{ color: autoPrimaryCfg.color, fontWeight: 700 }}>{autoPrimaryCfg.name}</span>
             </div>
             <div style={{ fontSize: '0.74rem', color: 'hsl(var(--muted))' }}>
               有限资金 100% 集中执行单一主策略（不拆散本金）· 其余策略仅作匹配度对比，点击可查看历史回测曲线
@@ -606,21 +638,9 @@ export default function FrontierAiSection({ selectedStrategy, onSelectStrategy, 
                   }}>
                     {items.map((cfg) => {
                       const isSelected = selectedStrategy === cfg.id
-                      const isAutoPrimary = currentRegimeObj.primaryModel === cfg.id
+                      const isAutoPrimary = autoPrimaryCfg.id === cfg.id
                       const Icon = cfg.icon
-                      const QUALITY_PRIOR = {
-                        diffusion: 88, gnn: 82, etf_rotation: 80, conformal_kelly: 78,
-                        dgt_grid: 76, trendfolios: 75, dual_mom: 72, cash_defense: 70,
-                        quantevolve: 68, lrev: 66, adaptive: 65, cvar_tail: 64,
-                        ofi: 60, vol_burst: 58, dd_ctrl: 56, tradegrad: 55,
-                        jump_regime: 50, world_model: 48, tsfm_agent: 47, marl: 45, causal: 40,
-                      }
-                      const maxPct = Math.max(...strategyConfigs.map((s) => Number(s.pct) || 0.1), 0.1)
-                      const regimePart = Math.pow(Math.max(0, Number(cfg.pct) || 0) / maxPct, 0.55) * 65
-                      const qualityPart = ((QUALITY_PRIOR[cfg.id] ?? 50) / 100) * 30
-                      const matchScore = isAutoPrimary
-                        ? 95
-                        : Math.max(18, Math.min(89, Math.round(regimePart + qualityPart)))
+                      const matchScore = scoreById[cfg.id] ?? 30
                       return (
                         <div
                           key={cfg.id}
