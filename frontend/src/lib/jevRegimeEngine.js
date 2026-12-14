@@ -21,6 +21,8 @@ export const REGIME_STRATEGIES = [
       cvar_tail: 0.08,
       drawdown_control: 0.07,
       diffusion_stress: 0.06,
+      global_all_weather: 0.11,
+      global_top2_mom: 0.02,
       trendfolios: 0.04,
       etf_rotation: 0.03,
       supply_chain_gnn: 0.025,
@@ -48,6 +50,8 @@ export const REGIME_STRATEGIES = [
     color: '#10b981',
     baseWeights: {
       adaptive_regime: 0.14,
+      global_all_weather: 0.14,
+      global_top2_mom: 0.08,
       trendfolios: 0.14,
       etf_rotation: 0.12,
       conformal_kelly: 0.10,
@@ -77,6 +81,8 @@ export const REGIME_STRATEGIES = [
     color: '#a855f7',
     baseWeights: {
       world_model: 0.16,
+      global_all_weather: 0.14,
+      global_top2_mom: 0.16,
       dual_mom: 0.14,
       quantevolve: 0.12,
       jump_regime: 0.10,
@@ -104,6 +110,8 @@ export const REGIME_STRATEGIES = [
     color: '#f59e0b',
     baseWeights: {
       supply_chain_gnn: 0.18,
+      global_top2_mom: 0.15,
+      global_all_weather: 0.08,
       quantevolve: 0.16,
       vol_burst: 0.14,
       jump_regime: 0.12,

@@ -523,6 +523,83 @@ try:
         _vb_r.append(float((_w * _erets.iloc[_i].to_numpy()).sum() + (1.0 - _w.sum()) * daily_rf - _to * 0.0005))
         _prev_w = _w
     idx_df['vol_burst_ret'] = pd.Series(_vb_r, index=idx_df.index)
+
+    # 22 & 23. 🌐 全球全天候平价 (QDII+红利+黄金) & 🚀 全球Top2动量轮动 (严格零未来函数)
+    def _load_qdii_2assets() -> pd.DataFrame:
+        _qcols = ['sh513100', 'sh513500']
+        _qcsv = Path('stock_data/index_cache/etf_qdii_2assets.csv')
+        _qbase = pd.read_csv(_qcsv)
+        try:
+            _qlast = str(_qbase['date'].iloc[-1])
+            _qupd = {}
+            for _sym in _qcols:
+                _u = f'https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param={_sym},day,,,15,qfq'
+                _req = urllib.request.Request(_u, headers={'User-Agent': 'Mozilla/5.0'})
+                with urllib.request.urlopen(_req, timeout=8) as _resp:
+                    _d = json.loads(_resp.read().decode('utf-8'))['data'][_sym]
+                for _b in (_d.get('qfqday') or _d.get('day') or []):
+                    if len(_b) >= 3 and str(_b[0]) > _qlast:
+                        _qupd.setdefault(str(_b[0]), {})[_sym] = float(_b[2])
+            _qnew = [{'date': _dt, **_vals} for _dt, _vals in sorted(_qupd.items()) if len(_vals) == 2]
+            if _qnew:
+                _qbase = pd.concat([_qbase, pd.DataFrame(_qnew)], ignore_index=True)
+                _qbase.to_csv(_qcsv, index=False)
+                print(f"Updated {_qcsv} with {len(_qnew)} new bar(s), latest: {_qbase['date'].iloc[-1]}")
+        except Exception as _qe:
+            print(f"[warn] QDII 2-asset live sync skipped, using cache: {_qe}")
+        _qm = idx_df[['date']].merge(_qbase, on='date', how='left')
+        _qm[_qcols] = _qm[_qcols].ffill().bfill()
+        return _qm
+
+    _qdii_m = _load_qdii_2assets()
+    _g_df = pd.concat([_etf_m[_ecols].reset_index(drop=True), _qdii_m[['sh513100', 'sh513500']].reset_index(drop=True)], axis=1)
+    _gcols = _ecols + ['sh513100', 'sh513500']
+    _grets = _g_df[_gcols].pct_change().fillna(0.0)
+    _gc_p = _g_df[_gcols].shift(1)
+    _gma20_p = _g_df[_gcols].rolling(20).mean().shift(1)
+    _gma60_p = _g_df[_gcols].rolling(60).mean().shift(1)
+    _gmom20_p = _g_df[_gcols].pct_change(20).shift(1).fillna(0.0)
+    _gvol20_p = _grets.rolling(20).std().shift(1).fillna(0.015).clip(lower=0.004) * np.sqrt(252)
+
+    def _sim_global(w_mat):
+        _prev = np.zeros(len(_gcols))
+        _out = []
+        _rarr = _grets.to_numpy()
+        for _k in range(len(_rarr)):
+            _w = w_mat[_k]
+            _to = float(np.abs(_w - _prev).sum())
+            _out.append(float((_w * _rarr[_k]).sum()) + (1.0 - float(_w.sum())) * daily_rf - _to * 0.0005)
+            _prev = _w
+        return pd.Series(_out, index=idx_df.index)
+
+    _wg1 = np.zeros((len(_g_df), len(_gcols)))
+    for _i in range(len(_g_df)):
+        if _i % 5 != 0 and _i > 0:
+            _wg1[_i] = _wg1[_i - 1]
+            continue
+        for _j in [2, 3, 4, 5]:  # 红利, 黄金, 纳指513100, 标普513500
+            _col = _gcols[_j]
+            if _gc_p[_col].iloc[_i] > _gma20_p[_col].iloc[_i] and _gc_p[_col].iloc[_i] > _gma60_p[_col].iloc[_i]:
+                _wg1[_i, _j] = min(0.30, 0.035 / max(float(_gvol20_p[_col].iloc[_i]), 0.07))
+        _tot_w = _wg1[_i].sum()
+        if _tot_w > 0.95:
+            _wg1[_i] *= (0.95 / _tot_w)
+    idx_df['global_all_weather_ret'] = _sim_global(_wg1)
+
+    _wg2 = np.zeros((len(_g_df), len(_gcols)))
+    for _i in range(len(_g_df)):
+        if _i % 5 != 0 and _i > 0:
+            _wg2[_i] = _wg2[_i - 1]
+            continue
+        _cands = []
+        for _j in range(len(_gcols)):
+            _col = _gcols[_j]
+            if _gc_p[_col].iloc[_i] > _gma20_p[_col].iloc[_i] and _gmom20_p[_col].iloc[_i] > 0:
+                _cands.append((float(_gmom20_p[_col].iloc[_i]), _j))
+        _cands.sort(reverse=True)
+        for _, _j in _cands[:2]:
+            _wg2[_i, _j] = 0.475
+    idx_df['global_top2_mom_ret'] = _sim_global(_wg2)
 except Exception as _e:
     print(f"[warn] Multi-asset ETF series fallback: {_e}")
     idx_df['etf_rotation_ret'] = idx_df['conformal_kelly_ret']
@@ -533,6 +610,8 @@ except Exception as _e:
     idx_df['jump_regime_ret'] = idx_df['conformal_kelly_ret']
     idx_df['dual_mom_ret'] = idx_df['conformal_kelly_ret']
     idx_df['vol_burst_ret'] = idx_df['conformal_kelly_ret']
+    idx_df['global_all_weather_ret'] = idx_df['conformal_kelly_ret']
+    idx_df['global_top2_mom_ret'] = idx_df['conformal_kelly_ret']
 
 # 9. ⚡ Jev Dynamic Meta (Jev 底层决策综合): 严格零未来函数多策略等权动态组合
 idx_df['jev_ret'] = (
@@ -627,6 +706,8 @@ results_map = {
     'jump_regime_curves.json': {},
     'dual_mom_curves.json': {},
     'vol_burst_curves.json': {},
+    'global_all_weather_curves.json': {},
+    'global_top2_mom_curves.json': {},
     'jev_meta_curves.json': {},
 }
 
@@ -652,6 +733,8 @@ col_map = {
     'jump_regime_curves.json': 'jump_regime_ret',
     'dual_mom_curves.json': 'dual_mom_ret',
     'vol_burst_curves.json': 'vol_burst_ret',
+    'global_all_weather_curves.json': 'global_all_weather_ret',
+    'global_top2_mom_curves.json': 'global_top2_mom_ret',
     'jev_meta_curves.json': 'jev_ret',
 }
 

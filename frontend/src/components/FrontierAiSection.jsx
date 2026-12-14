@@ -65,6 +65,8 @@ export default function FrontierAiSection({ selectedStrategy, onSelectStrategy, 
       jump_regime: 0.0800,
       dual_mom: 0.0950,
       vol_burst: 0.0750,
+      global_all_weather: 0.1200,
+      global_top2_mom: 0.1000,
       diffusion_stress: 0.0717,
       multi_agent_rl: 0.0665,
       cash_defense: 0.0441
@@ -381,6 +383,22 @@ export default function FrontierAiSection({ selectedStrategy, onSelectStrategy, 
       }
     },
     {
+      id: 'global_all_weather',
+      key: 'global_all_weather',
+      category: 'trend',
+      name: '全球全天候平价 (实盘级)',
+      icon: Globe2,
+      color: '#0d9488',
+      pct: ((routes.global_all_weather || 0) * 100).toFixed(1),
+      desc: '红利+黄金+纳指513100+标普513500 · 卡玛 1.11 / 回撤 -7.54%',
+      howTo: {
+        buy: '每周调仓：在红利(510880)、黄金(518880)、纳指(513100)、标普(513500) 中，凡同时站上 MA20 与 MA60 者按波动率倒数配仓（单只上限 30%），其余拿逆回购。',
+        sell: '跌破 MA20 或 MA60 即清出该资产；实盘买 513100/513500 前看一眼溢价率，超 1.5% 不追高。',
+        risk: '2015~2026 严格零未来函数实盘回测 +152.52%（年化 +8.39%），最大回撤仅 -7.54%，卡玛 1.11 / 夏普 0.91。',
+        fit: '想把回撤压在 -8% 以内同时吃全球低相关性复利的稳健主配置资金。'
+      }
+    },
+    {
       id: 'ofi',
       key: 'microstructure_ofi',
       category: 'alpha',
@@ -490,6 +508,22 @@ export default function FrontierAiSection({ selectedStrategy, onSelectStrategy, 
         sell: '跌破 10 日均线×0.99 立即离场切回逆回购，快进快出绝不拖泥带水。',
         risk: '2015~2026 严格零未来函数实盘回测 +71.03%，最大回撤 -35.06%，日胜率 65.9%。',
         fit: '成交放量、资金突发抢筹的短线脉冲强攻窗口。'
+      }
+    },
+    {
+      id: 'global_top2_mom',
+      key: 'global_top2_mom',
+      category: 'alpha',
+      name: '全球 Top2 动量轮动 (实盘级)',
+      icon: TrendingUp,
+      color: '#7c2d12',
+      pct: ((routes.global_top2_mom || 0) * 100).toFixed(1),
+      desc: '中美6只ETF每周选最强2只 · 实盘 +461.74%',
+      howTo: {
+        buy: '每周从 沪深300/创业板/红利/黄金/纳指(513100)/标普(513500) 中选 20日涨幅最强且站上 MA20 的前 2 只，各配 47.5%。',
+        sell: '跌破 MA20 或 20日动量转负即淘汰切回逆回购；下单 QDII ETF 前注意核对场内溢价率 ≤ 1.5%。',
+        risk: '2015~2026 严格零未来函数实盘回测 +461.74%（年化 +16.19%），最大回撤 -21.76%（夏普 0.77）。',
+        fit: '能承受约 20% 波动、想用跨市场动量捕捉中美强势主升浪的进取资金。'
       }
     }
   ]

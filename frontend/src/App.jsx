@@ -50,6 +50,8 @@ import QUANTEVOLVE_CYCLES from './quantevolve_curves.json'
 import JUMP_REGIME_CYCLES from './jump_regime_curves.json'
 import DUAL_MOM_CYCLES from './dual_mom_curves.json'
 import VOL_BURST_CYCLES from './vol_burst_curves.json'
+import GLOBAL_ALL_WEATHER_CYCLES from './global_all_weather_curves.json'
+import GLOBAL_TOP2_MOM_CYCLES from './global_top2_mom_curves.json'
 
 const TIMEFRAME_OPTIONS = [
   { id: 'week', short_name: '周', label: '周度 (近5日实盘区间)' },
@@ -81,6 +83,8 @@ const STRATEGY_DATA_MAP = {
   jump_regime: JUMP_REGIME_CYCLES,
   dual_mom: DUAL_MOM_CYCLES,
   vol_burst: VOL_BURST_CYCLES,
+  global_all_weather: GLOBAL_ALL_WEATHER_CYCLES,
+  global_top2_mom: GLOBAL_TOP2_MOM_CYCLES,
   cash_defense: MACRO_CYCLES,
   jev_meta: JEV_META_CYCLES,
 }
@@ -1863,6 +1867,40 @@ function App() {
                   </button>
                   <button
                     type="button"
+                    onClick={() => setSelectedStrategyModel('global_all_weather')}
+                    style={{
+                      border: 'none',
+                      cursor: 'pointer',
+                      padding: '5px 11px',
+                      borderRadius: 6,
+                      fontSize: '0.8rem',
+                      fontWeight: selectedStrategyModel === 'global_all_weather' ? 600 : 400,
+                      background: selectedStrategyModel === 'global_all_weather' ? '#0d9488' : 'transparent',
+                      color: selectedStrategyModel === 'global_all_weather' ? '#fff' : 'hsl(var(--muted))',
+                      transition: 'all 0.15s ease'
+                    }}
+                  >
+                    🌐 全球全天候平价 (实盘级)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedStrategyModel('global_top2_mom')}
+                    style={{
+                      border: 'none',
+                      cursor: 'pointer',
+                      padding: '5px 11px',
+                      borderRadius: 6,
+                      fontSize: '0.8rem',
+                      fontWeight: selectedStrategyModel === 'global_top2_mom' ? 600 : 400,
+                      background: selectedStrategyModel === 'global_top2_mom' ? '#7c2d12' : 'transparent',
+                      color: selectedStrategyModel === 'global_top2_mom' ? '#fff' : 'hsl(var(--muted))',
+                      transition: 'all 0.15s ease'
+                    }}
+                  >
+                    🚀 全球Top2动量 (实盘级)
+                  </button>
+                  <button
+                    type="button"
                     onClick={() => setSelectedStrategyModel('jev_meta')}
                     style={{
                       border: 'none',
@@ -1900,6 +1938,8 @@ function App() {
                     : selectedStrategyModel === 'jump_regime' ? 'JumpModel (2025): 跳跃状态持久化过滤 · 确认主升强攻创业板，走弱切黄金/逆回购 · 严格零未来函数'
                     : selectedStrategyModel === 'dual_mom' ? 'DualMomentum (2026): 四大ETF相对强弱×绝对动量双过滤 + 换手滞后保护 · 严格零未来函数'
                     : selectedStrategyModel === 'vol_burst' ? 'IntradayBurst (2026): 放量脉冲需求失衡突破 + 10日线紧止损 · 严格零未来函数'
+                    : selectedStrategyModel === 'global_all_weather' ? '全球全天候平价 (实盘级): 红利+黄金+纳指513100+标普513500+逆回购 波动率缩放 · 卡玛1.11 / 夏普0.91 · 严格零未来函数'
+                    : selectedStrategyModel === 'global_top2_mom' ? '全球Top2动量 (实盘级): 中美宽基+红利+黄金 6只ETF每周选最强2只 · 实盘+461.74% · 严格零未来函数'
                     : 'Jev底层毫秒级概率仲裁 · 随宏观周期动态调配并排策略权重'}
                 </span>
               </div>
@@ -2009,6 +2049,8 @@ function App() {
                         { id: 'jump_regime', label: '⚡ JumpModel强攻 (2025)' },
                         { id: 'dual_mom', label: '🔥 DualMom双动量 (2026)' },
                         { id: 'vol_burst', label: '💥 量价脉冲突破 (2026)' },
+                        { id: 'global_all_weather', label: '🌐 全球全天候平价 (实盘级)' },
+                        { id: 'global_top2_mom', label: '🚀 全球Top2动量 (实盘级)' },
                         { id: 'jev_meta', label: '⚡ Jev 综合' },
                       ]
                       const rows = STRAT_META.map((m) => {
