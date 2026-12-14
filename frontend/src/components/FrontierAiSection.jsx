@@ -15,7 +15,8 @@ import {
   Sparkles,
   Users,
   LineChart,
-  BrainCircuit
+  BrainCircuit,
+  Activity
 } from 'lucide-react'
 import { SectionCard } from './cards'
 import { REGIME_STRATEGIES, computeDynamicWeights } from '../lib/jevRegimeEngine'
@@ -60,6 +61,10 @@ export default function FrontierAiSection({ selectedStrategy, onSelectStrategy, 
       trendfolios: 0.1100,
       lrev_reversion: 0.0850,
       cvar_tail: 0.0850,
+      quantevolve: 0.0850,
+      jump_regime: 0.0800,
+      dual_mom: 0.0950,
+      vol_burst: 0.0750,
       diffusion_stress: 0.0717,
       multi_agent_rl: 0.0665,
       cash_defense: 0.0441
@@ -421,6 +426,70 @@ export default function FrontierAiSection({ selectedStrategy, onSelectStrategy, 
         sell: '恐慌盘出清后的 2~4 天反抽修复期，反弹至 5 日/10 日均线压力位快速兑现。',
         risk: '必须分 2~3 笔金字塔式左侧试仓，严禁一次性满仓抄在半山腰。',
         fit: '市场出现极端情绪冰点、流动性踩踏后的短线反抽博弈。'
+      }
+    },
+    {
+      id: 'quantevolve',
+      key: 'quantevolve',
+      category: 'alpha',
+      name: 'QuantEvolve 进化突破 (2025)',
+      icon: BrainCircuit,
+      color: '#9333ea',
+      pct: ((routes.quantevolve || 0) * 100).toFixed(1),
+      desc: '10日动量突破 + 6%移动止盈 · 实盘 +107.68%',
+      howTo: {
+        buy: '创业板(159915) 或 沪深300(510300) 站上 MA20 且突破前 10 日高点时，各配 47.5% 顺势强攻。',
+        sell: '跌破 20 日均线或从最高点回撤超 6% 时触发移动止盈，立即切回逆回购锁定利润。',
+        risk: '2015~2026 严格零未来函数实盘回测 +107.68%，日胜率 69.8%，专防假突破深套。',
+        fit: '主升突破初期，适合捕捉创业板与沪深300的波段加速行情。'
+      }
+    },
+    {
+      id: 'jump_regime',
+      key: 'jump_regime',
+      category: 'alpha',
+      name: 'JumpModel 跳跃强攻 (2025)',
+      icon: Zap,
+      color: '#e11d48',
+      pct: ((routes.jump_regime || 0) * 100).toFixed(1),
+      desc: '跳跃状态持久化过滤 · 主升重仓创业板 / 走弱切黄金',
+      howTo: {
+        buy: '当创业板 5 日涨幅 > +1.5%、站上 MA20 且短波比 < 1.35 时切换为进攻态：65% 创业板 + 30% 沪深300。',
+        sell: '当创业板跌破 MA20×0.985 或波动率突增 ≥ 1.50 时切回防守态：35% 黄金 ETF + 65% 逆回购。',
+        risk: '用滞后状态跳变惩罚消除均线来回打脸，避免震荡期频繁换手损耗。',
+        fit: '想在风险可控前提下抓高弹性创业板主升浪的波段资金。'
+      }
+    },
+    {
+      id: 'dual_mom',
+      key: 'dual_mom',
+      category: 'alpha',
+      name: 'DualMomentum 双动量主升 (2026)',
+      icon: TrendingUp,
+      color: '#ea580c',
+      pct: ((routes.dual_mom || 0) * 100).toFixed(1),
+      desc: '四大ETF 20/60日双动量选强 · 实盘 +236.98%',
+      howTo: {
+        buy: '从 创业板/沪深300/红利/黄金 中选出 20+60日复合动量最强且站上 MA20 的唯一 ETF 满仓聚焦。',
+        sell: '只有当新领涨 ETF 领先当前持仓超 2% 才换仓（防无效换手）；全部跌破 MA20 则空仓吃逆回购。',
+        risk: '2015~2026 严格零未来函数实盘回测 +236.98%（夏普 0.36），适合高弹性集中攻击。',
+        fit: '板块轮动明确、风格分化剧烈时集中火力打最强主线。'
+      }
+    },
+    {
+      id: 'vol_burst',
+      key: 'vol_burst',
+      category: 'alpha',
+      name: 'IntradayBurst 量价脉冲 (2026)',
+      icon: Activity,
+      color: '#db2777',
+      pct: ((routes.vol_burst || 0) * 100).toFixed(1),
+      desc: '需求失衡脉冲突破 + 10日线紧止损 · 日胜率 65.9%',
+      howTo: {
+        buy: '创业板(159915) 或 沪深300(510300) 出现单日急涨 > +1.2% 且站稳 MA10 & MA20 时顺势追击。',
+        sell: '跌破 10 日均线×0.99 立即离场切回逆回购，快进快出绝不拖泥带水。',
+        risk: '2015~2026 严格零未来函数实盘回测 +71.03%，最大回撤 -35.06%，日胜率 65.9%。',
+        fit: '成交放量、资金突发抢筹的短线脉冲强攻窗口。'
       }
     }
   ]

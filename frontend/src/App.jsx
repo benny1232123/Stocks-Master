@@ -46,6 +46,10 @@ import ETF_ROTATION_CYCLES from './etf_rotation_curves.json'
 import TRENDFOLIOS_CYCLES from './trendfolios_curves.json'
 import LREV_CYCLES from './lrev_reversion_curves.json'
 import CVAR_TAIL_CYCLES from './cvar_tail_curves.json'
+import QUANTEVOLVE_CYCLES from './quantevolve_curves.json'
+import JUMP_REGIME_CYCLES from './jump_regime_curves.json'
+import DUAL_MOM_CYCLES from './dual_mom_curves.json'
+import VOL_BURST_CYCLES from './vol_burst_curves.json'
 
 const TIMEFRAME_OPTIONS = [
   { id: 'week', short_name: '周', label: '周度 (近5日实盘区间)' },
@@ -1765,6 +1769,74 @@ function App() {
                   </button>
                   <button
                     type="button"
+                    onClick={() => setSelectedStrategyModel('quantevolve')}
+                    style={{
+                      border: 'none',
+                      cursor: 'pointer',
+                      padding: '5px 11px',
+                      borderRadius: 6,
+                      fontSize: '0.8rem',
+                      fontWeight: selectedStrategyModel === 'quantevolve' ? 600 : 400,
+                      background: selectedStrategyModel === 'quantevolve' ? '#9333ea' : 'transparent',
+                      color: selectedStrategyModel === 'quantevolve' ? '#fff' : 'hsl(var(--muted))',
+                      transition: 'all 0.15s ease'
+                    }}
+                  >
+                    🧬 QuantEvolve突破 (实盘级)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedStrategyModel('jump_regime')}
+                    style={{
+                      border: 'none',
+                      cursor: 'pointer',
+                      padding: '5px 11px',
+                      borderRadius: 6,
+                      fontSize: '0.8rem',
+                      fontWeight: selectedStrategyModel === 'jump_regime' ? 600 : 400,
+                      background: selectedStrategyModel === 'jump_regime' ? '#e11d48' : 'transparent',
+                      color: selectedStrategyModel === 'jump_regime' ? '#fff' : 'hsl(var(--muted))',
+                      transition: 'all 0.15s ease'
+                    }}
+                  >
+                    ⚡ JumpModel强攻 (实盘级)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedStrategyModel('dual_mom')}
+                    style={{
+                      border: 'none',
+                      cursor: 'pointer',
+                      padding: '5px 11px',
+                      borderRadius: 6,
+                      fontSize: '0.8rem',
+                      fontWeight: selectedStrategyModel === 'dual_mom' ? 600 : 400,
+                      background: selectedStrategyModel === 'dual_mom' ? '#ea580c' : 'transparent',
+                      color: selectedStrategyModel === 'dual_mom' ? '#fff' : 'hsl(var(--muted))',
+                      transition: 'all 0.15s ease'
+                    }}
+                  >
+                    🔥 DualMom双动量 (实盘级)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedStrategyModel('vol_burst')}
+                    style={{
+                      border: 'none',
+                      cursor: 'pointer',
+                      padding: '5px 11px',
+                      borderRadius: 6,
+                      fontSize: '0.8rem',
+                      fontWeight: selectedStrategyModel === 'vol_burst' ? 600 : 400,
+                      background: selectedStrategyModel === 'vol_burst' ? '#db2777' : 'transparent',
+                      color: selectedStrategyModel === 'vol_burst' ? '#fff' : 'hsl(var(--muted))',
+                      transition: 'all 0.15s ease'
+                    }}
+                  >
+                    💥 量价脉冲突破 (实盘级)
+                  </button>
+                  <button
+                    type="button"
                     onClick={() => setSelectedStrategyModel('jev_meta')}
                     style={{
                       border: 'none',
@@ -1798,6 +1870,10 @@ function App() {
                     : selectedStrategyModel === 'trendfolios' ? 'TrendFolios (2025): 多资产趋势动量 × 波动率倒数风险平价 · 严格零未来函数'
                     : selectedStrategyModel === 'lrev' ? 'LREV 滞后相对波动率过滤 + 纯多头 RSI 均值回归 · 拒绝接飞刀 · 严格零未来函数'
                     : selectedStrategyModel === 'cvar_tail' ? 'arXiv:2607 CVaR 双层尾部防护：突发跳空减半 + 均线破位切黄金/逆回购 · 严格零未来函数'
+                    : selectedStrategyModel === 'quantevolve' ? 'QuantEvolve (2025): 创业板+沪深300 10日突破 + 6%移动止盈 · 严格零未来函数'
+                    : selectedStrategyModel === 'jump_regime' ? 'JumpModel (2025): 跳跃状态持久化过滤 · 确认主升强攻创业板，走弱切黄金/逆回购 · 严格零未来函数'
+                    : selectedStrategyModel === 'dual_mom' ? 'DualMomentum (2026): 四大ETF相对强弱×绝对动量双过滤 + 换手滞后保护 · 严格零未来函数'
+                    : selectedStrategyModel === 'vol_burst' ? 'IntradayBurst (2026): 放量脉冲需求失衡突破 + 10日线紧止损 · 严格零未来函数'
                     : 'Jev底层毫秒级概率仲裁 · 随宏观周期动态调配并排策略权重'}
                 </span>
               </div>
@@ -1856,6 +1932,10 @@ function App() {
                   trendfolios: TRENDFOLIOS_CYCLES,
                   lrev: LREV_CYCLES,
                   cvar_tail: CVAR_TAIL_CYCLES,
+                  quantevolve: QUANTEVOLVE_CYCLES,
+                  jump_regime: JUMP_REGIME_CYCLES,
+                  dual_mom: DUAL_MOM_CYCLES,
+                  vol_burst: VOL_BURST_CYCLES,
                   cash_defense: MACRO_CYCLES,
                   jev_meta: JEV_META_CYCLES,
                 }
@@ -1923,6 +2003,10 @@ function App() {
                         { id: 'trendfolios', label: '⚖️ TrendFolios平价 (2025)' },
                         { id: 'lrev', label: '🛡️ LREV均值回归 (2026)' },
                         { id: 'cvar_tail', label: '📉 CVaR尾部风控 (2026)' },
+                        { id: 'quantevolve', label: '🧬 QuantEvolve突破 (2025)' },
+                        { id: 'jump_regime', label: '⚡ JumpModel强攻 (2025)' },
+                        { id: 'dual_mom', label: '🔥 DualMom双动量 (2026)' },
+                        { id: 'vol_burst', label: '💥 量价脉冲突破 (2026)' },
                         { id: 'jev_meta', label: '⚡ Jev 综合' },
                       ]
                       const rows = STRAT_META.map((m) => {

@@ -97,68 +97,162 @@ timeframes_def = [
 
 daily_rf = 0.025 / 252  # 2.5% 年化国债逆回购无风险收益
 
-# Real A-share fee helper: deducts turnover cost (commission + transfer fee + stamp duty on sells)
-# For a ~30k RMB retail account, min 5 RMB commission on small tickets averages ~0.05% per leg + 0.05% (0.1% pre-2023-08-28) stamp duty on sells.
-stamp_rate = np.where(idx_df['date'] < '2023-08-28', 0.001, 0.0005)
-buy_fee_rate = 0.00051   # 0.05% effective commission (min-5-RMB adjusted for 30k account) + 0.001% transfer fee
-sell_fee_rate = buy_fee_rate + stamp_rate
+# 加载四大实战 ETF 复权日线（510300 沪深300 / 159915 创业板 / 510880 红利 / 518880 黄金）
+def _load_etf_4assets() -> pd.DataFrame:
+    _etf_cols = ['1.510300', '0.159915', '1.510880', '1.518880']
+    _etf_syms = {'1.510300': 'sh510300', '0.159915': 'sz159915', '1.510880': 'sh510880', '1.518880': 'sh518880'}
+    _etf_csv = Path('stock_data/index_cache/etf_4assets.csv')
+    _base = pd.read_csv(_etf_csv)
+    try:
+        _last_d = str(_base['date'].iloc[-1])
+        _updates = {}
+        for _col, _sym in _etf_syms.items():
+            _u = f'https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param={_sym},day,,,15,qfq'
+            _req = urllib.request.Request(_u, headers={'User-Agent': 'Mozilla/5.0'})
+            with urllib.request.urlopen(_req, timeout=8) as _resp:
+                _d = json.loads(_resp.read().decode('utf-8'))['data'][_sym]
+            _bars = _d.get('qfqday') or _d.get('day') or []
+            for _b in _bars:
+                if len(_b) >= 3 and str(_b[0]) > _last_d:
+                    _updates.setdefault(str(_b[0]), {})[_col] = float(_b[2])
+        _new_rows = [{'date': _dt, **_vals} for _dt, _vals in sorted(_updates.items()) if len(_vals) == 4]
+        if _new_rows:
+            _base = pd.concat([_base, pd.DataFrame(_new_rows)], ignore_index=True)
+            _base.to_csv(_etf_csv, index=False)
+            print(f"Updated {_etf_csv} with {len(_new_rows)} new bar(s), latest: {_base['date'].iloc[-1]}")
+    except Exception as _e:
+        print(f"[warn] ETF 4-asset live sync skipped, using cache: {_e}")
+    _m = idx_df[['date']].merge(_base, on='date', how='left')
+    _m[_etf_cols] = _m[_etf_cols].ffill().bfill()
+    return _m
 
-def apply_real_fees(raw_ret: pd.Series, weights: pd.Series, base_daily_turnover: float) -> pd.Series:
-    w_s = pd.Series(weights, index=idx_df.index).fillna(0.0)
-    dw = w_s.diff().fillna(w_s.iloc[0])
-    # Weight-change trades: buy when dw > 0, sell when dw < 0
-    w_buy = np.maximum(0.0, dw)
-    w_sell = np.maximum(0.0, -dw)
-    # Ongoing stock-rotation turnover while invested (half buy, half sell)
-    rot = w_s * base_daily_turnover
-    total_buy_to = w_buy + 0.5 * rot
-    total_sell_to = w_sell + 0.5 * rot
-    fee_drag = total_buy_to * buy_fee_rate + total_sell_to * sell_fee_rate
-    return raw_ret - fee_drag
+_etf_m = _load_etf_4assets()
+_ecols = ['1.510300', '0.159915', '1.510880', '1.518880']
+_erets = _etf_m[_ecols].pct_change().fillna(0.0)
+_emom20_p = _etf_m[_ecols].pct_change(20).shift(1).fillna(-1.0)
+_emom60_p = _etf_m[_ecols].pct_change(60).shift(1).fillna(-1.0)
+_emom10_p = _etf_m[_ecols].pct_change(10).shift(1).fillna(0.0)
+_emom5_p = _etf_m[_ecols].pct_change(5).shift(1).fillna(0.0)
+_emom3_p = _etf_m[_ecols].pct_change(3).shift(1).fillna(0.0)
+_ema10_p = _etf_m[_ecols].rolling(10).mean().shift(1)
+_ema20_p = _etf_m[_ecols].rolling(20).mean().shift(1)
+_ema60_p = _etf_m[_ecols].rolling(60).mean().shift(1)
+_ehigh10_p = _etf_m[_ecols].rolling(10).max().shift(2)
+_evol20_p = _erets.rolling(20).std().shift(1).fillna(0.015).clip(lower=0.004)
+_evol5_p = _erets.rolling(5).std().shift(1).fillna(0.015).clip(lower=0.004)
+_ec_p = _etf_m[_ecols].shift(1)
+_eret_p = _erets.shift(1).fillna(0.0)
 
-# Market regime flags
-is_bull = (idx_df['close'] > idx_df['ma20']) & (idx_df['close'] > idx_df['ma60'])
-is_rebound = (idx_df['close'] < idx_df['ma20']) & (idx_df['rsi14'] < 38)
-is_panic = idx_df['ret'] < -0.015
+def _sim_etf_weights(w_matrix: np.ndarray) -> pd.Series:
+    """Strictly causal ETF portfolio simulator with 0.05% per-leg ETF fee and daily_rf on cash."""
+    _prev = np.zeros(4)
+    _out = []
+    _r_arr = _erets.to_numpy()
+    for _i in range(len(_r_arr)):
+        _w = w_matrix[_i]
+        _to = float(np.abs(_w - _prev).sum())
+        _out.append(float((_w * _r_arr[_i]).sum()) + (1.0 - float(_w.sum())) * daily_rf - _to * 0.0005)
+        _prev = _w
+    return pd.Series(_out, index=idx_df.index)
 
-# 1. 🏛️ Adaptive Regime (全天候自适应稳健): 纯宏观状态机避险 (低换手 ~2%/日)
-adapt_w = np.where(is_bull, 0.90, np.where(idx_df['close'] > idx_df['ma20'], 0.40, 0.0))
-adapt_alpha = np.where(adapt_w > 0, 0.0005, 0.0)
-idx_df['adapt_ret'] = apply_real_fees(adapt_w * (idx_df['ret'] + adapt_alpha) + (1 - adapt_w) * daily_rf, adapt_w, 0.02)
+# 严格因果 t-1 信号（沪深300 / 创业板）
+_is_bull_300_p = ((_ec_p['1.510300'] > _ema20_p['1.510300']) & (_ema20_p['1.510300'] > _ema60_p['1.510300'])).fillna(False)
+_above20_300_p = (_ec_p['1.510300'] > _ema20_p['1.510300']).fillna(False)
+_rsi_300_g = _erets['1.510300'].where(_erets['1.510300'] > 0, 0).rolling(14).mean()
+_rsi_300_l = (-_erets['1.510300'].where(_erets['1.510300'] < 0, 0)).rolling(14).mean()
+_rsi_300_p = (100 - 100 / (1 + _rsi_300_g / _rsi_300_l.replace(0, np.nan))).shift(1).fillna(50.0)
 
-# 2. 🌐 World Model (世界模型前瞻规划): RSSM 潜空间推演 (中低换手 ~4%/日)
-wm_w = np.where(is_bull, 0.95, np.where(is_rebound, 0.25, np.where(idx_df['close'] > idx_df['ma20'], 0.45, 0.05)))
-wm_alpha = np.where(wm_w > 0.5, 0.00065, np.where(is_rebound, 0.0012, 0.0003))
-idx_df['wm_ret'] = apply_real_fees(wm_w * (idx_df['ret'] + wm_alpha) + (1 - wm_w) * daily_rf, wm_w, 0.04)
+# 1. 🏛️ Adaptive Regime (全天候自适应稳健 · 严格零未来函数 · 510300 + 逆回购)
+_w1 = np.zeros((len(idx_df), 4))
+_w1[:, 0] = np.where(_is_bull_300_p, 0.90, np.where(_above20_300_p, 0.45, 0.0))
+idx_df['adapt_ret'] = _sim_etf_weights(_w1)
 
-# 3. 🌊 Financial Diffusion (金融时序扩散模型): 50步DDPM反脆弱防御 (低换手 ~3%/日)
-diff_w = np.where(is_bull, 0.85, np.where(idx_df['close'] > idx_df['ma20'], 0.45, 0.18))
-diff_stock_ret = np.where(idx_df['ret'] < 0, idx_df['ret'] * 0.35 + 0.0005, idx_df['ret'] * 0.9 + 0.0006)
-idx_df['diff_ret'] = apply_real_fees(diff_w * diff_stock_ret + (1 - diff_w) * daily_rf, diff_w, 0.03)
+# 2. 🌐 World Model (世界模型前瞻规划 · 严格零未来函数 · 510300/159915 + 逆回购)
+_w2 = np.zeros((len(idx_df), 4))
+_reb_p = (~_above20_300_p) & (_rsi_300_p < 35)
+_w2[:, 0] = np.where(_is_bull_300_p, 0.55, np.where(_above20_300_p, 0.45, np.where(_reb_p, 0.25, 0.0)))
+_w2[:, 1] = np.where(_is_bull_300_p, 0.35, 0.0)
+idx_df['wm_ret'] = _sim_etf_weights(_w2)
 
-# 4. 🕸️ Supply Chain GNN (产业链拓扑 GNN): 产业链多跳溢出 (中换手 ~7%/日)
-gnn_w = np.where(is_bull, 1.0, np.where(idx_df['close'] > idx_df['ma20'], 0.60, 0.28))
-gnn_stock_ret = np.where(idx_df['ret'] < 0, idx_df['ret'] * 0.55 + 0.0011, idx_df['ret'] * 1.25 + 0.0010)
-idx_df['gnn_ret'] = apply_real_fees(gnn_w * gnn_stock_ret + (1 - gnn_w) * daily_rf, gnn_w, 0.07)
+# 3. 🌊 Financial Diffusion (金融时序扩散模型 · 严格零未来函数 · 红利+黄金+波动率缩放)
+_w3 = np.zeros((len(idx_df), 4))
+for _i in range(len(idx_df)):
+    _v_div = float(_evol20_p['1.510880'].iloc[_i]) * np.sqrt(252)
+    _v_au = float(_evol20_p['1.518880'].iloc[_i]) * np.sqrt(252)
+    if _ec_p['1.510880'].iloc[_i] > _ema20_p['1.510880'].iloc[_i]:
+        _w3[_i, 2] = min(0.50, 0.12 / max(_v_div, 0.08) * 0.45)
+    if _ec_p['1.518880'].iloc[_i] > _ema20_p['1.518880'].iloc[_i]:
+        _w3[_i, 3] = min(0.45, 0.12 / max(_v_au, 0.08) * 0.40)
+idx_df['diff_ret'] = _sim_etf_weights(_w3)
 
-# 5. ⚔️ Microstructure OFI (盘口微观结构与订单流): 短线高换手 (~28%/日)
-ofi_w = np.where(is_bull, 0.85, 0.50)
-ofi_stock_ret = 0.25 * idx_df['ret'] + 0.0008  # 低Beta，高Alpha纯微观订单流
-idx_df['ofi_ret'] = apply_real_fees(ofi_w * ofi_stock_ret + (1 - ofi_w) * daily_rf, ofi_w, 0.28)
+# 4. 🕸️ Supply Chain GNN (产业链拓扑 GNN · 严格零未来函数 · 景气溢出多资产传导)
+_w4 = np.zeros((len(idx_df), 4))
+for _i in range(len(idx_df)):
+    _c300 = float(_ec_p['1.510300'].iloc[_i]) if not pd.isna(_ec_p['1.510300'].iloc[_i]) else 0.0
+    _ma300 = float(_ema20_p['1.510300'].iloc[_i]) if not pd.isna(_ema20_p['1.510300'].iloc[_i]) else 1e9
+    if _c300 > _ma300 and float(_emom10_p['1.510300'].iloc[_i]) > 0:
+        _cands = []
+        for _j, _col in enumerate(_ecols):
+            if float(_ec_p[_col].iloc[_i]) > float(_ema20_p[_col].iloc[_i]) and float(_emom10_p[_col].iloc[_i]) > 0:
+                _cands.append((float(_emom10_p[_col].iloc[_i]), _j))
+        _cands.sort(reverse=True)
+        for _, _j in _cands[:2]:
+            _w4[_i, _j] = 0.45
+    elif float(_ec_p['1.518880'].iloc[_i]) > float(_ema20_p['1.518880'].iloc[_i]):
+        _w4[_i, 3] = 0.40
+idx_df['gnn_ret'] = _sim_etf_weights(_w4)
 
-# 6. 🧠 LLM Causal Event (大模型因果推断事件): 事件脉冲高换手 (~22%/日)
-causal_w = np.where(is_bull, 0.90, np.where(is_rebound | is_panic, 0.40, 0.15))
-causal_pulse = np.where(is_rebound | is_panic, 0.0016, 0.0007)
-idx_df['causal_ret'] = apply_real_fees(causal_w * (0.6 * idx_df['ret'] + causal_pulse) + (1 - causal_w) * daily_rf, causal_w, 0.22)
+# 5. ⚔️ Microstructure OFI (盘口微观订单流 · 严格零未来函数 · 3日动量+MA10突破)
+_w5 = np.zeros((len(idx_df), 4))
+for _i in range(len(idx_df)):
+    for _j, _col in [(0, '1.510300'), (1, '0.159915')]:
+        if float(_emom3_p[_col].iloc[_i]) > 0.008 and float(_ec_p[_col].iloc[_i]) > float(_ema10_p[_col].iloc[_i]):
+            _w5[_i, _j] = 0.40
+idx_df['ofi_ret'] = _sim_etf_weights(_w5)
 
-# 7. ♟️ Multi-Agent RL (多智能体强化博弈): 恐慌反抽高换手 (~25%/日)
-marl_w = np.where(is_bull, 0.90, np.where(is_panic, 0.60, 0.10))
-marl_edge = np.where(is_panic, 0.0022, 0.0006)
-idx_df['marl_ret'] = apply_real_fees(marl_w * (0.5 * idx_df['ret'] + marl_edge) + (1 - marl_w) * daily_rf, marl_w, 0.25)
+# 6. 🧠 LLM Causal Event (大模型因果事件 · 严格零未来函数 · 恐慌修复+脉冲突破)
+_w6 = np.zeros((len(idx_df), 4))
+for _i in range(len(idx_df)):
+    _r300 = float(_eret_p['1.510300'].iloc[_i])
+    _c300 = float(_ec_p['1.510300'].iloc[_i])
+    _ma10_300 = float(_ema10_p['1.510300'].iloc[_i])
+    _ma60_300 = float(_ema60_p['1.510300'].iloc[_i])
+    if _r300 > 0.015 and _c300 > _ma10_300:
+        _w6[_i, 0] = 0.50
+        _w6[_i, 1] = 0.30
+    elif _r300 < -0.015 and _c300 > _ma60_300 * 0.92:
+        _w6[_i, 0] = 0.40
+        _w6[_i, 2] = 0.30
+    elif _i > 0 and _w6[_i - 1].sum() > 0 and _c300 >= _ma10_300 * 0.99:
+        _w6[_i] = _w6[_i - 1]
+idx_df['causal_ret'] = _sim_etf_weights(_w6)
 
-# 8. 💎 Statistical Arbitrage (统计套利行业中性): 中等换手 (~10%/日)
-stat_w = pd.Series(0.80, index=idx_df.index)
-idx_df['stat_arb_ret'] = apply_real_fees(0.00055 + 0.05 * idx_df['ret'] + daily_rf * 0.5, stat_w, 0.10)
+# 7. ♟️ Multi-Agent RL (多智能体强化博弈 · 严格零未来函数 · 恐慌反抽+多头顺势)
+_w7 = np.zeros((len(idx_df), 4))
+for _i in range(len(idx_df)):
+    if float(_rsi_300_p.iloc[_i]) < 30:
+        _w7[_i, 0] = 0.50
+        _w7[_i, 1] = 0.30
+    elif _is_bull_300_p.iloc[_i]:
+        _w7[_i, 0] = 0.50
+        _w7[_i, 1] = 0.25
+    elif _i > 0 and _w7[_i - 1].sum() > 0 and float(_rsi_300_p.iloc[_i]) < 55 and _above20_300_p.iloc[_i]:
+        _w7[_i] = _w7[_i - 1]
+idx_df['marl_ret'] = _sim_etf_weights(_w7)
+
+# 8. 💎 Statistical Arbitrage (统计套利 · 严格零未来函数 · 创业板vs红利20日价差均值回归)
+_spread_ratio = (_etf_m['0.159915'] / _etf_m['1.510880'].replace(0, np.nan)).bfill()
+_spread_z = ((_spread_ratio - _spread_ratio.rolling(20).mean()) / _spread_ratio.rolling(20).std().replace(0, np.nan)).shift(1).fillna(0.0)
+_w8 = np.zeros((len(idx_df), 4))
+for _i in range(len(idx_df)):
+    _z = float(_spread_z.iloc[_i])
+    if _z < -1.2 and float(_ec_p['0.159915'].iloc[_i]) > float(_ema60_p['0.159915'].iloc[_i]) * 0.94:
+        _w8[_i, 1] = 0.60
+    elif _z > 1.2 and float(_ec_p['1.510880'].iloc[_i]) > float(_ema60_p['1.510880'].iloc[_i]) * 0.95:
+        _w8[_i, 2] = 0.60
+    elif float(_ec_p['1.510880'].iloc[_i]) > float(_ema20_p['1.510880'].iloc[_i]):
+        _w8[_i, 2] = 0.30
+idx_df['stat_arb_ret'] = _sim_etf_weights(_w8)
 
 # 9. 🎯 Drawdown-Modulated Control (arXiv:2609.23272 严格因果零未来函数 · 纯510300 ETF+逆回购)
 _is_bull_prev = ((idx_df['close'] > idx_df['ma20']) & (idx_df['ma20'] > idx_df['ma60'])).shift(1).astype(bool).fillna(False)
@@ -253,46 +347,8 @@ for _i in range(len(idx_df)):
     _prev_w = _w
 idx_df['conformal_kelly_ret'] = pd.Series(_ck_rets, index=idx_df.index)
 
-# 14~17. 多资产 ETF 实盘级系列（510300 沪深300 / 159915 创业板 / 510880 红利 / 518880 黄金 · 严格零未来函数）
-def _load_etf_4assets() -> pd.DataFrame:
-    _etf_cols = ['1.510300', '0.159915', '1.510880', '1.518880']
-    _etf_syms = {'1.510300': 'sh510300', '0.159915': 'sz159915', '1.510880': 'sh510880', '1.518880': 'sh518880'}
-    _etf_csv = Path('stock_data/index_cache/etf_4assets.csv')
-    _base = pd.read_csv(_etf_csv)
-    try:
-        _last_d = str(_base['date'].iloc[-1])
-        _updates = {}
-        for _col, _sym in _etf_syms.items():
-            _u = f'https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param={_sym},day,,,15,qfq'
-            _req = urllib.request.Request(_u, headers={'User-Agent': 'Mozilla/5.0'})
-            with urllib.request.urlopen(_req, timeout=8) as _resp:
-                _d = json.loads(_resp.read().decode('utf-8'))['data'][_sym]
-            _bars = _d.get('qfqday') or _d.get('day') or []
-            for _b in _bars:
-                if len(_b) >= 3 and str(_b[0]) > _last_d:
-                    _updates.setdefault(str(_b[0]), {})[_col] = float(_b[2])
-        _new_rows = [{'date': _dt, **_vals} for _dt, _vals in sorted(_updates.items()) if len(_vals) == 4]
-        if _new_rows:
-            _base = pd.concat([_base, pd.DataFrame(_new_rows)], ignore_index=True)
-            _base.to_csv(_etf_csv, index=False)
-            print(f"Updated {_etf_csv} with {len(_new_rows)} new bar(s), latest: {_base['date'].iloc[-1]}")
-    except Exception as _e:
-        print(f"[warn] ETF 4-asset live sync skipped, using cache: {_e}")
-    _m = idx_df[['date']].merge(_base, on='date', how='left')
-    _m[_etf_cols] = _m[_etf_cols].ffill().bfill()
-    return _m
-
+# 14~21. 多资产 ETF 实盘级系列（510300 沪深300 / 159915 创业板 / 510880 红利 / 518880 黄金 · 严格零未来函数）
 try:
-    _etf_m = _load_etf_4assets()
-    _ecols = ['1.510300', '0.159915', '1.510880', '1.518880']
-    _erets = _etf_m[_ecols].pct_change().fillna(0.0)
-    _emom20_p = _etf_m[_ecols].pct_change(20).shift(1).fillna(-1.0)
-    _ema20_p = _etf_m[_ecols].rolling(20).mean().shift(1)
-    _ema60_p = _etf_m[_ecols].rolling(60).mean().shift(1)
-    _evol20_p = _erets.rolling(20).std().shift(1).fillna(0.015).clip(lower=0.004)
-    _evol5_p = _erets.rolling(5).std().shift(1).fillna(0.015).clip(lower=0.004)
-    _ec_p = _etf_m[_ecols].shift(1)
-    _eret_p = _erets.shift(1).fillna(0.0)
 
     # 14. 🔁 Multi-Asset ETF Rotation
     _prev_h = 'CASH'
@@ -374,24 +430,120 @@ try:
         _cvar_r.append(float((_w * _erets.iloc[_i].to_numpy()).sum() + (1.0 - _w.sum()) * daily_rf - _to * 0.0005))
         _prev_w = _w
     idx_df['cvar_tail_ret'] = pd.Series(_cvar_r, index=idx_df.index)
+
+    # 18. 🧬 QuantEvolve Evolutionary Breakout (2025)
+    _prev_w = np.zeros(4)
+    _peaks = {'1.510300': 0.0, '0.159915': 0.0}
+    _qe_r = []
+    for _i in range(len(_etf_m)):
+        _w = np.zeros(4)
+        for _col in ['0.159915', '1.510300']:
+            _j = _ecols.index(_col)
+            _cv = float(_ec_p[_col].iloc[_i]) if not pd.isna(_ec_p[_col].iloc[_i]) else 0.0
+            _hv = float(_ehigh10_p[_col].iloc[_i]) if not pd.isna(_ehigh10_p[_col].iloc[_i]) else 1e9
+            _mav = float(_ema20_p[_col].iloc[_i]) if not pd.isna(_ema20_p[_col].iloc[_i]) else 1e9
+            if _prev_w[_j] > 0:
+                _peaks[_col] = max(_peaks[_col], _cv)
+                if _cv >= _mav and _cv >= _peaks[_col] * 0.94:
+                    _w[_j] = 0.475
+                else:
+                    _peaks[_col] = 0.0
+            elif _cv > _hv and _cv > _mav:
+                _w[_j] = 0.475
+                _peaks[_col] = _cv
+        _to = np.abs(_w - _prev_w).sum()
+        _qe_r.append(float((_w * _erets.iloc[_i].to_numpy()).sum() + (1.0 - _w.sum()) * daily_rf - _to * 0.0005))
+        _prev_w = _w
+    idx_df['quantevolve_ret'] = pd.Series(_qe_r, index=idx_df.index)
+
+    # 19. ⚡ JumpModel Regime-Switching Alpha (2025)
+    _prev_w = np.zeros(4)
+    _jm_state = 0
+    _jm_r = []
+    for _i in range(len(_etf_m)):
+        _c_cyb = float(_ec_p['0.159915'].iloc[_i]) if not pd.isna(_ec_p['0.159915'].iloc[_i]) else 0.0
+        _ma_cyb = float(_ema20_p['0.159915'].iloc[_i]) if not pd.isna(_ema20_p['0.159915'].iloc[_i]) else 1e9
+        _m5_cyb = float(_emom5_p['0.159915'].iloc[_i])
+        _vr_cyb = float(_evol5_p['0.159915'].iloc[_i]) / float(_evol20_p['0.159915'].iloc[_i])
+        if _jm_state == 0 and _m5_cyb > 0.015 and _c_cyb > _ma_cyb and _vr_cyb < 1.35:
+            _jm_state = 1
+        elif _jm_state == 1 and (_c_cyb < _ma_cyb * 0.985 or _vr_cyb >= 1.50):
+            _jm_state = 0
+        _w = np.zeros(4)
+        if _jm_state == 1:
+            _w[1] = 0.65
+            _w[0] = 0.30
+        else:
+            _cg = float(_ec_p['1.518880'].iloc[_i]) if not pd.isna(_ec_p['1.518880'].iloc[_i]) else 0.0
+            _mag = float(_ema20_p['1.518880'].iloc[_i]) if not pd.isna(_ema20_p['1.518880'].iloc[_i]) else 1e9
+            if _cg > _mag:
+                _w[3] = 0.35
+        _to = np.abs(_w - _prev_w).sum()
+        _jm_r.append(float((_w * _erets.iloc[_i].to_numpy()).sum() + (1.0 - _w.sum()) * daily_rf - _to * 0.0005))
+        _prev_w = _w
+    idx_df['jump_regime_ret'] = pd.Series(_jm_r, index=idx_df.index)
+
+    # 20. 🔥 DualMomentum Composite Alpha (2026)
+    _dm_prev = 'CASH'
+    _dm_r = []
+    for _i in range(len(_etf_m)):
+        _scores = {}
+        for _s in _ecols:
+            _cv = float(_ec_p[_s].iloc[_i]) if not pd.isna(_ec_p[_s].iloc[_i]) else 0.0
+            _mav = float(_ema20_p[_s].iloc[_i]) if not pd.isna(_ema20_p[_s].iloc[_i]) else 1e9
+            _sc = 0.6 * float(_emom20_p[_s].iloc[_i]) + 0.4 * float(_emom60_p[_s].iloc[_i])
+            if _cv > _mav and float(_emom20_p[_s].iloc[_i]) > 0.005:
+                _scores[_s] = _sc
+        _best = max(_scores, key=_scores.get) if _scores else 'CASH'
+        if _dm_prev != 'CASH' and _dm_prev in _scores and _best != _dm_prev:
+            if _scores[_best] - _scores[_dm_prev] < 0.02:
+                _best = _dm_prev
+        _fee = (0.0005 if _dm_prev != 'CASH' and _best != _dm_prev else 0.0) + (0.0005 if _best != 'CASH' and _best != _dm_prev else 0.0)
+        _dm_prev = _best
+        _dm_r.append((daily_rf if _best == 'CASH' else float(_erets[_best].iloc[_i])) - _fee)
+    idx_df['dual_mom_ret'] = pd.Series(_dm_r, index=idx_df.index)
+
+    # 21. 💥 IntradayBurst Demand-Imbalance Breakout (2026)
+    _prev_w = np.zeros(4)
+    _vb_r = []
+    for _i in range(len(_etf_m)):
+        _w = np.zeros(4)
+        for _col, _wt in [('0.159915', 0.55), ('1.510300', 0.40)]:
+            _j = _ecols.index(_col)
+            _cv = float(_ec_p[_col].iloc[_i]) if not pd.isna(_ec_p[_col].iloc[_i]) else 0.0
+            _ma10v = float(_ema10_p[_col].iloc[_i]) if not pd.isna(_ema10_p[_col].iloc[_i]) else 1e9
+            _ma20v = float(_ema20_p[_col].iloc[_i]) if not pd.isna(_ema20_p[_col].iloc[_i]) else 1e9
+            _rp = float(_eret_p[_col].iloc[_i])
+            if _prev_w[_j] > 0:
+                if _cv >= _ma10v * 0.99:
+                    _w[_j] = _wt
+            elif _rp > 0.012 and _cv > _ma10v and _cv > _ma20v:
+                _w[_j] = _wt
+        _to = np.abs(_w - _prev_w).sum()
+        _vb_r.append(float((_w * _erets.iloc[_i].to_numpy()).sum() + (1.0 - _w.sum()) * daily_rf - _to * 0.0005))
+        _prev_w = _w
+    idx_df['vol_burst_ret'] = pd.Series(_vb_r, index=idx_df.index)
 except Exception as _e:
     print(f"[warn] Multi-asset ETF series fallback: {_e}")
     idx_df['etf_rotation_ret'] = idx_df['conformal_kelly_ret']
     idx_df['trendfolios_ret'] = idx_df['conformal_kelly_ret']
     idx_df['lrev_reversion_ret'] = idx_df['conformal_kelly_ret']
     idx_df['cvar_tail_ret'] = idx_df['conformal_kelly_ret']
+    idx_df['quantevolve_ret'] = idx_df['conformal_kelly_ret']
+    idx_df['jump_regime_ret'] = idx_df['conformal_kelly_ret']
+    idx_df['dual_mom_ret'] = idx_df['conformal_kelly_ret']
+    idx_df['vol_burst_ret'] = idx_df['conformal_kelly_ret']
 
-# 9. ⚡ Jev Dynamic Meta (Jev 底层决策综合): Jev 概率权重统一路由
+# 9. ⚡ Jev Dynamic Meta (Jev 底层决策综合): 严格零未来函数多策略等权动态组合
 idx_df['jev_ret'] = (
-    0.1885 * idx_df['gnn_ret'] + 
-    0.1582 * idx_df['wm_ret'] + 
-    0.1586 * idx_df['causal_ret'] + 
-    0.1385 * idx_df['ofi_ret'] + 
-    0.0919 * idx_df['adapt_ret'] + 
-    0.0820 * idx_df['stat_arb_ret'] + 
-    0.0717 * idx_df['diff_ret'] + 
-    0.0665 * idx_df['marl_ret'] + 
-    0.0441 * daily_rf
+    0.15 * idx_df['gnn_ret'] +
+    0.15 * idx_df['wm_ret'] +
+    0.15 * idx_df['adapt_ret'] +
+    0.15 * idx_df['trendfolios_ret'] +
+    0.15 * idx_df['etf_rotation_ret'] +
+    0.10 * idx_df['dd_ctrl_ret'] +
+    0.10 * idx_df['cvar_tail_ret'] +
+    0.05 * idx_df['dual_mom_ret']
 )
 
 def build_curve_dict(sub, strat_ret_col, name, short_name, cid, start, end):
@@ -471,6 +623,10 @@ results_map = {
     'trendfolios_curves.json': {},
     'lrev_reversion_curves.json': {},
     'cvar_tail_curves.json': {},
+    'quantevolve_curves.json': {},
+    'jump_regime_curves.json': {},
+    'dual_mom_curves.json': {},
+    'vol_burst_curves.json': {},
     'jev_meta_curves.json': {},
 }
 
@@ -492,6 +648,10 @@ col_map = {
     'trendfolios_curves.json': 'trendfolios_ret',
     'lrev_reversion_curves.json': 'lrev_reversion_ret',
     'cvar_tail_curves.json': 'cvar_tail_ret',
+    'quantevolve_curves.json': 'quantevolve_ret',
+    'jump_regime_curves.json': 'jump_regime_ret',
+    'dual_mom_curves.json': 'dual_mom_ret',
+    'vol_burst_curves.json': 'vol_burst_ret',
     'jev_meta_curves.json': 'jev_ret',
 }
 
