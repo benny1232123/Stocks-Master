@@ -141,7 +141,7 @@ export default function TradeManager({ onTradeChange }) {
       if (!byCode[code]) {
         byCode[code] = { code, name: t.name || code, qty: 0, buyAmt: 0, sellAmt: 0, fee: 0, initQty: 0, initAmt: 0, tradeCount: 0 }
       }
-      if (t.name) byCode[code].name = t.name
+      if (t.name && String(t.name).trim() !== code) byCode[code].name = t.name
       const q = Number(t.quantity || 0)
       const p = Number(t.price || 0)
       const f = Number(t.fee || 0)
@@ -160,6 +160,8 @@ export default function TradeManager({ onTradeChange }) {
       }
     }
     const rows = Object.values(byCode).map((r) => {
+      const liveName = liveQuotes[r.code]?.name
+      const displayName = (r.name && r.name !== r.code) ? r.name : (liveName || r.code)
       const livePx = Number(liveQuotes[r.code]?.price || 0)
       const mktVal = livePx > 0 ? r.qty * livePx : 0
       const netCostTotal = r.buyAmt - r.sellAmt + r.fee
@@ -170,7 +172,7 @@ export default function TradeManager({ onTradeChange }) {
       const stratAlphaRmb = (totalPnl !== null && holdPnl !== null && r.tradeCount > 1)
         ? +(totalPnl - holdPnl).toFixed(0)
         : null
-      return { ...r, livePx, mktVal, netCostTotal, dilutedCost, totalPnl, pnlPct, stratAlphaRmb }
+      return { ...r, name: displayName, livePx, mktVal, netCostTotal, dilutedCost, totalPnl, pnlPct, stratAlphaRmb }
     })
     const totalMktVal = rows.reduce((s, r) => s + r.mktVal, 0)
     const totalFee = rows.reduce((s, r) => s + r.fee, 0)
