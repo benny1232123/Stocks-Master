@@ -1,8 +1,22 @@
-import React, { useState, useEffect, useMemo } from 'react'
+import React, { useState, useEffect, useMemo, useRef } from 'react'
 import { fetchTradesFromCloud, insertTradeToCloud, deleteTradeFromCloud } from '../lib/supabaseTrades'
 import { fetchLiveStockQuotes } from '../lib/realtimeQuotes'
 import { Button } from './ui/button'
 import { SectionCard, StatCard } from './cards'
+
+const localDateStr = (d = new Date()) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+
+const estimateAsharesFee = (price, qty, side) => {
+  const p = Number(price)
+  const q = Number(qty)
+  if (!p || !q || p <= 0 || q <= 0) return '0'
+  const amt = p * q
+  const comm = Math.max(5, amt * 0.00025)
+  const transfer = amt * 0.00001
+  const stamp = String(side).toLowerCase() === 'sell' ? amt * 0.0005 : 0
+  return (comm + transfer + stamp).toFixed(2)
+}
 
 export default function TradeManager({ onTradeChange }) {
   const [trades, setTrades] = useState([])
@@ -11,17 +25,30 @@ export default function TradeManager({ onTradeChange }) {
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
   const [success, setSuccess] = useState('')
+  const [pasteText, setPasteText] = useState('')
+  const [feeAuto, setFeeAuto] = useState(true)
+  const formRef = useRef(null)
 
   const [form, setForm] = useState({
-    date: new Date().toISOString().slice(0, 10),
+    date: localDateStr(),
     code: '',
     name: '',
     side: 'buy',
     price: '',
-    qty: '',
+    qty: '100',
     fee: '0',
     notes: '',
   })
+
+  const updateFormFields = (patch, shouldAutoFee = feeAuto) => {
+    setForm((prev) => {
+      const next = { ...prev, ...patch }
+      if (shouldAutoFee) {
+        next.fee = estimateAsharesFee(next.price, next.qty, next.side)
+      }
+      return next
+    })
+  }
 
   const loadTrades = async () => {
     setLoading(true)
@@ -69,9 +96,12 @@ export default function TradeManager({ onTradeChange }) {
         code: '',
         name: '',
         price: '',
-        qty: '',
+        qty: '100',
+        fee: '0',
         notes: '',
       }))
+      setFeeAuto(true)
+      setPasteText('')
       await loadTrades()
       if (onTradeChange) onTradeChange()
       setTimeout(() => setSuccess(''), 4000)
@@ -211,6 +241,7 @@ export default function TradeManager({ onTradeChange }) {
                   <th style={{ padding: '8px' }}>实扣手续费</th>
                   <th style={{ padding: '8px' }}>策略增厚 (vs 死扛)</th>
                   <th style={{ padding: '8px' }}>净盈亏 (元/%)</th>
+                  <th style={{ padding: '8px' }}>快捷录入</th>
                 </tr>
               </thead>
               <tbody>
@@ -227,6 +258,46 @@ export default function TradeManager({ onTradeChange }) {
                     </td>
                     <td style={{ padding: '8px', fontWeight: 700, color: r.totalPnl !== null && r.totalPnl >= 0 ? '#16a34a' : '#ef4444' }}>
                       {r.totalPnl !== null ? `${r.totalPnl >= 0 ? '+' : '-'}¥${Math.abs(r.totalPnl).toFixed(0)} (${r.pnlPct !== null ? `${r.pnlPct >= 0 ? '+' : ''}${r.pnlPct.toFixed(1)}%` : '--'})` : '--'}
+                    </td>
+                    <td style={{ padding: '8px', whiteSpace: 'nowrap' }}>
+                      <div style={{ display: 'inline-flex', gap: 4 }}>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setFeeAuto(true)
+                            updateFormFields({
+                              date: localDateStr(),
+                              code: r.code,
+                              name: r.name,
+                              side: 'buy',
+                              price: r.livePx > 0 ? r.livePx.toFixed(2) : '',
+                              qty: form.qty || '100',
+                            }, true)
+                            formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+                          }}
+                          style={{ padding: '2px 7px', fontSize: 11, fontWeight: 600, borderRadius: 5, border: '1px solid rgba(22,163,74,0.35)', background: 'rgba(22,163,74,0.1)', color: '#16a34a', cursor: 'pointer' }}
+                        >
+                          ＋买
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setFeeAuto(true)
+                            updateFormFields({
+                              date: localDateStr(),
+                              code: r.code,
+                              name: r.name,
+                              side: 'sell',
+                              price: r.livePx > 0 ? r.livePx.toFixed(2) : '',
+                              qty: form.qty || '100',
+                            }, true)
+                            formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+                          }}
+                          style={{ padding: '2px 7px', fontSize: 11, fontWeight: 600, borderRadius: 5, border: '1px solid rgba(220,38,38,0.35)', background: 'rgba(220,38,38,0.1)', color: '#dc2626', cursor: 'pointer' }}
+                        >
+                          －卖
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))}
@@ -255,7 +326,104 @@ export default function TradeManager({ onTradeChange }) {
       )}
 
       {/* 录入新交易表单 */}
-      <SectionCard title="录入新交易" subtitle="保存后将直接同步至 Supabase 云端数据库">
+      <div ref={formRef}>
+      <SectionCard title="录入新交易" subtitle="支持一键带入持仓现价、快捷股数、自动算规费或粘贴成交文本">
+        {/* 快捷持仓选择 + 文本粘贴解析 */}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 14 }}>
+          {pnlStats.rows.length > 0 && (
+            <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+              <span style={{ fontSize: 12, color: 'hsl(var(--muted))', fontWeight: 500 }}>快捷选股:</span>
+              {pnlStats.rows.map((r) => {
+                const active = form.code === r.code
+                return (
+                  <button
+                    key={r.code}
+                    type="button"
+                    onClick={() => {
+                      setFeeAuto(true)
+                      updateFormFields({
+                        code: r.code,
+                        name: r.name,
+                        price: r.livePx > 0 ? r.livePx.toFixed(2) : form.price,
+                        qty: form.qty || '100',
+                      }, true)
+                    }}
+                    style={{
+                      padding: '4px 10px',
+                      borderRadius: 6,
+                      fontSize: 12,
+                      fontWeight: active ? 600 : 500,
+                      border: active ? '1.5px solid hsl(var(--primary))' : '1px solid hsl(var(--border))',
+                      background: active ? 'hsla(var(--primary)/0.12)' : 'hsl(var(--card))',
+                      color: active ? 'hsl(var(--primary))' : 'hsl(var(--foreground))',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    {r.name} <span style={{ opacity: 0.7 }}>{r.code}</span>
+                    {r.livePx > 0 ? ` · ¥${r.livePx.toFixed(2)}` : ''}
+                  </button>
+                )
+              })}
+            </div>
+          )}
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+            <input
+              placeholder="粘贴成交短信/文本自动识别，如：卖出 亚太股份 9.19 200股"
+              value={pasteText}
+              className="h-8 rounded-lg bg-card border border-border px-3 text-foreground text-xs"
+              style={{ flex: '1 1 260px' }}
+              onChange={(e) => {
+                const txt = e.target.value
+                setPasteText(txt)
+                if (!txt.trim()) return
+                const sideMatch = /卖|SELL/i.test(txt) ? 'sell' : (/买|BUY/i.test(txt) ? 'buy' : form.side)
+                const codeMatch = txt.match(/\b(\d{6})\b/)
+                const matchedRow = codeMatch
+                  ? pnlStats.rows.find((r) => r.code === codeMatch[1])
+                  : pnlStats.rows.find((r) => txt.includes(r.name))
+                const qtyMatch = txt.match(/(\d+)\s*股/) || txt.match(/\b([1-9]\d{2,4})\b/)
+                const cleaned = txt.replace(/\b\d{6}\b/g, '').replace(/\d+\s*股/g, '')
+                const priceMatch = cleaned.match(/(\d+\.\d{1,3})/)
+                const nextCode = matchedRow ? matchedRow.code : (codeMatch ? codeMatch[1] : form.code)
+                const nextName = matchedRow ? matchedRow.name : form.name
+                const nextPrice = priceMatch ? priceMatch[1] : form.price
+                const nextQty = qtyMatch ? qtyMatch[1] : form.qty
+                setFeeAuto(true)
+                updateFormFields({
+                  side: sideMatch,
+                  code: nextCode,
+                  name: nextName,
+                  price: nextPrice,
+                  qty: nextQty,
+                }, true)
+              }}
+            />
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+              <span style={{ fontSize: 12, color: 'hsl(var(--muted))' }}>股数:</span>
+              {['100', '200', '400', '500'].map((q) => (
+                <button
+                  key={q}
+                  type="button"
+                  onClick={() => updateFormFields({ qty: q }, feeAuto)}
+                  style={{
+                    padding: '3px 8px',
+                    borderRadius: 5,
+                    fontSize: 11,
+                    fontWeight: form.qty === q ? 600 : 400,
+                    border: form.qty === q ? '1px solid hsl(var(--primary))' : '1px solid hsl(var(--border))',
+                    background: form.qty === q ? 'hsla(var(--primary)/0.12)' : 'transparent',
+                    color: form.qty === q ? 'hsl(var(--primary))' : 'hsl(var(--foreground))',
+                    cursor: 'pointer',
+                  }}
+                >
+                  {q}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
         <form onSubmit={handleSubmit} style={{
           display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))',
           gap: 12, alignItems: 'end'
@@ -266,37 +434,73 @@ export default function TradeManager({ onTradeChange }) {
               type="date"
               value={form.date}
               className="h-9 w-full rounded-lg bg-card border border-border px-3 text-foreground text-sm"
-              onChange={(e) => setForm((p) => ({ ...p, date: e.target.value }))}
+              onChange={(e) => updateFormFields({ date: e.target.value }, false)}
             />
           </div>
           <div>
             <label className="field-label" style={{ fontSize: 12, color: 'hsl(var(--muted))', display: 'block', marginBottom: 4 }}>股票代码</label>
             <input
-              placeholder="如 600519"
+              placeholder="如 600269"
               value={form.code}
               className="h-9 w-full rounded-lg bg-card border border-border px-3 text-foreground text-sm font-mono"
-              onChange={(e) => setForm((p) => ({ ...p, code: e.target.value }))}
+              onChange={(e) => {
+                const v = e.target.value.trim()
+                const matched = pnlStats.rows.find((r) => r.code === v.padStart(6, '0'))
+                if (matched) {
+                  updateFormFields({
+                    code: matched.code,
+                    name: matched.name,
+                    price: !form.price && matched.livePx > 0 ? matched.livePx.toFixed(2) : form.price,
+                  }, feeAuto)
+                } else {
+                  updateFormFields({ code: v }, false)
+                }
+              }}
             />
           </div>
           <div>
             <label className="field-label" style={{ fontSize: 12, color: 'hsl(var(--muted))', display: 'block', marginBottom: 4 }}>股票名称</label>
             <input
-              placeholder="选填"
+              placeholder="自动/选填"
               value={form.name}
               className="h-9 w-full rounded-lg bg-card border border-border px-3 text-foreground text-sm"
-              onChange={(e) => setForm((p) => ({ ...p, name: e.target.value }))}
+              onChange={(e) => updateFormFields({ name: e.target.value }, false)}
             />
           </div>
           <div>
             <label className="field-label" style={{ fontSize: 12, color: 'hsl(var(--muted))', display: 'block', marginBottom: 4 }}>方向</label>
-            <select
-              value={form.side}
-              className="h-9 w-full rounded-lg bg-card border border-border px-3 text-foreground text-sm"
-              onChange={(e) => setForm((p) => ({ ...p, side: e.target.value }))}
-            >
-              <option value="buy">买入 (BUY)</option>
-              <option value="sell">卖出 (SELL)</option>
-            </select>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 4, height: 36 }}>
+              <button
+                type="button"
+                onClick={() => updateFormFields({ side: 'buy' }, feeAuto)}
+                style={{
+                  borderRadius: 6,
+                  fontSize: 12,
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                  border: form.side === 'buy' ? '1.5px solid #16a34a' : '1px solid hsl(var(--border))',
+                  background: form.side === 'buy' ? '#16a34a' : 'transparent',
+                  color: form.side === 'buy' ? '#fff' : 'hsl(var(--foreground))',
+                }}
+              >
+                买入
+              </button>
+              <button
+                type="button"
+                onClick={() => updateFormFields({ side: 'sell' }, feeAuto)}
+                style={{
+                  borderRadius: 6,
+                  fontSize: 12,
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                  border: form.side === 'sell' ? '1.5px solid #dc2626' : '1px solid hsl(var(--border))',
+                  background: form.side === 'sell' ? '#dc2626' : 'transparent',
+                  color: form.side === 'sell' ? '#fff' : 'hsl(var(--foreground))',
+                }}
+              >
+                卖出
+              </button>
+            </div>
           </div>
           <div>
             <label className="field-label" style={{ fontSize: 12, color: 'hsl(var(--muted))', display: 'block', marginBottom: 4 }}>价格 (元)</label>
@@ -306,7 +510,7 @@ export default function TradeManager({ onTradeChange }) {
               placeholder="0.00"
               value={form.price}
               className="h-9 w-full rounded-lg bg-card border border-border px-3 text-foreground text-sm font-mono"
-              onChange={(e) => setForm((p) => ({ ...p, price: e.target.value }))}
+              onChange={(e) => updateFormFields({ price: e.target.value }, feeAuto)}
             />
           </div>
           <div>
@@ -317,18 +521,23 @@ export default function TradeManager({ onTradeChange }) {
               placeholder="100"
               value={form.qty}
               className="h-9 w-full rounded-lg bg-card border border-border px-3 text-foreground text-sm font-mono"
-              onChange={(e) => setForm((p) => ({ ...p, qty: e.target.value }))}
+              onChange={(e) => updateFormFields({ qty: e.target.value }, feeAuto)}
             />
           </div>
           <div>
-            <label className="field-label" style={{ fontSize: 12, color: 'hsl(var(--muted))', display: 'block', marginBottom: 4 }}>手续费 (元)</label>
+            <label className="field-label" style={{ fontSize: 12, color: 'hsl(var(--muted))', display: 'block', marginBottom: 4 }}>
+              手续费 {feeAuto ? '(自动)' : '(手动)'}
+            </label>
             <input
               type="number"
-              step="0.1"
-              placeholder="0.00"
+              step="0.01"
+              placeholder="5.00"
               value={form.fee}
               className="h-9 w-full rounded-lg bg-card border border-border px-3 text-foreground text-sm font-mono"
-              onChange={(e) => setForm((p) => ({ ...p, fee: e.target.value }))}
+              onChange={(e) => {
+                setFeeAuto(false)
+                updateFormFields({ fee: e.target.value }, false)
+              }}
             />
           </div>
           <div>
@@ -337,7 +546,7 @@ export default function TradeManager({ onTradeChange }) {
               placeholder="选填"
               value={form.notes}
               className="h-9 w-full rounded-lg bg-card border border-border px-3 text-foreground text-sm"
-              onChange={(e) => setForm((p) => ({ ...p, notes: e.target.value }))}
+              onChange={(e) => updateFormFields({ notes: e.target.value }, false)}
             />
           </div>
           <div>
@@ -347,6 +556,7 @@ export default function TradeManager({ onTradeChange }) {
           </div>
         </form>
       </SectionCard>
+      </div>
 
       {/* 交易记录列表 */}
       <SectionCard title="云端真实交易记录" subtitle={`共 ${trades.length} 笔记录`}>
