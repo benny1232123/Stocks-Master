@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react'
-import { fetchTradesFromCloud, insertTradeToCloud, deleteTradeFromCloud } from '../lib/supabaseTrades'
+import { fetchTradesFromCloud, insertTradeToCloud, deleteTradeFromCloud, IS_DEMO_MODE } from '../lib/supabaseTrades'
 import { fetchLiveStockQuotes } from '../lib/realtimeQuotes'
 import { Button } from './ui/button'
 import { SectionCard, StatCard } from './cards'
@@ -193,12 +193,12 @@ export default function TradeManager({ onTradeChange }) {
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           <span style={{
             display: 'inline-block', width: 10, height: 10, borderRadius: '50%',
-            background: '#16a34a', boxShadow: '0 0 6px #16a34a'
+            background: IS_DEMO_MODE ? '#f59e0b' : '#16a34a', boxShadow: IS_DEMO_MODE ? '0 0 6px #f59e0b' : '0 0 6px #16a34a'
           }} />
           <div>
-            <strong style={{ fontSize: 14 }}>Supabase 云端直连数据库</strong>
+            <strong style={{ fontSize: 14 }}>{IS_DEMO_MODE ? '🧪 公开 Demo 演示模式（本地模拟台账）' : 'Supabase 云端直连数据库'}</strong>
             <span style={{ fontSize: 12, color: 'hsl(var(--muted))', marginLeft: 8 }}>
-              Cloudflare Pages 边缘直连 · 实时持久化
+              {IS_DEMO_MODE ? '演示数据仅保存在当前浏览器 · 不连接真实个人账户' : 'Cloudflare Pages 边缘直连 · 实时持久化'}
             </span>
           </div>
         </div>

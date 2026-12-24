@@ -633,8 +633,10 @@ function FilterSeg({ value, onChange }) {
   )
 }
 
+const IS_DEMO_MODE = import.meta.env.VITE_DEMO_MODE === 'true'
+
 function App() {
-  const [activeView, setActiveView] = useState('trades')
+  const [activeView, setActiveView] = useState(IS_DEMO_MODE ? 'backtest' : 'trades')
   const [dashboard, setDashboard] = useState(null)
   const [refreshing, setRefreshing] = useState(false)
   const [nowTick, setNowTick] = useState(Date.now())
@@ -1273,6 +1275,14 @@ function App() {
           <div className="command-brand" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
             <span className="command-logo">S</span>
             <span className="command-wordmark">Stocks Master</span>
+            {IS_DEMO_MODE && (
+              <span style={{
+                marginLeft: 6, padding: '2px 7px', borderRadius: 6, fontSize: 11, fontWeight: 600,
+                background: 'rgba(245, 158, 11, 0.14)', color: '#d97706', border: '1px solid rgba(245, 158, 11, 0.35)'
+              }}>
+                DEMO
+              </span>
+            )}
           </div>
           <nav className="command-nav">
             <button
@@ -2148,16 +2158,20 @@ function App() {
         {activeView === 'trades' && (
         <section id="section-trades" className="page-section">
 <div className="page-header">
-              <h2>管理后台 · 交易中心</h2>
-              <p>交易记录管理 · Supabase 云端数据库直连（支持录入与删除），状态实时同步</p>
+              <h2>{IS_DEMO_MODE ? '模拟交易演示 · Demo 台账' : '管理后台 · 交易中心'}</h2>
+              <p>{IS_DEMO_MODE ? '公开演示环境 · 采用模拟 ETF 持仓与本地临时台账（不暴露个人实盘数据）' : '交易记录管理 · Supabase 云端数据库直连（支持录入与删除），状态实时同步'}</p>
             </div>
             <TradeManager onTradeChange={() => {
               setTradeRefreshTick((n) => n + 1)
-              fetch('/api/portfolio').then(r => r.json()).then(setPortfolio).catch(() => {})
+              if (!IS_DEMO_MODE) {
+                fetch('/api/portfolio').then(r => r.json()).then(setPortfolio).catch(() => {})
+              }
             }} />
-            <div style={{ marginTop: 24 }}>
-              <QuantRescueSection jevLive={jevLive} activeRegime={activeRegime} refreshTick={tradeRefreshTick} />
-            </div>
+            {!IS_DEMO_MODE && (
+              <div style={{ marginTop: 24 }}>
+                <QuantRescueSection jevLive={jevLive} activeRegime={activeRegime} refreshTick={tradeRefreshTick} />
+              </div>
+            )}
         </section>
         )}
       </main>

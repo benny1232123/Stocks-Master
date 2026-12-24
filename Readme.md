@@ -1,6 +1,8 @@
 # 📈 Stocks-Master
 
-> **A 股 & 跨市场多策略量化系统** —— 集「A 批价格因子选股与前向信号回测」、「23 个严格零未来函数 ETF/QDII 策略与 JEV 动态仲裁」、「Supabase 实盘做 T 台账与一票一策网格拯救」于一体，支持 GitHub Actions + Azure VM + Cloudflare Pages 全自动盘后更新与零成本云端部署。
+> **A 股 & 跨市场多策略量化系统** —— 集「A 批价格因子选股与前向信号回测」、「23 个严格零未来函数 ETF/QDII 策略与 JEV 动态仲裁」、「模拟/实盘做 T 台账与一票一策网格拯救」于一体，支持 GitHub Actions + Azure VM + Cloudflare Pages 全自动盘后更新与零成本云端部署。
+>
+> 🌐 **在线 Demo 演示站**：https://stocks-master-demo.pages.dev/ （公开演示版，采用模拟 ETF 台账，不连接个人实盘数据）
 
 [![Python](https://img.shields.io/badge/Python-3.11%2B-blue?logo=python)](https://www.python.org/)
 [![React](https://img.shields.io/badge/React-18-61DAFB?logo=react)](https://react.dev/)
