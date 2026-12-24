@@ -1,6 +1,6 @@
 # 📈 Stocks-Master
 
-> **A 股多策略量化选股系统** —— A 批价格因子池扫描 → 多重质量关过滤 → 市场状态自适应权重融合 → 信号级前向回测验证，GitHub Actions 全自动运行，零成本。
+> **A 股 & 跨市场多策略量化系统** —— 集「A 批价格因子选股与前向信号回测」、「23 个严格零未来函数 ETF/QDII 策略与 JEV 动态仲裁」、「Supabase 实盘做 T 台账与一票一策网格拯救」于一体，支持 GitHub Actions + Azure VM + Cloudflare Pages 全自动盘后更新与零成本云端部署。
 
 [![Python](https://img.shields.io/badge/Python-3.11%2B-blue?logo=python)](https://www.python.org/)
 [![React](https://img.shields.io/badge/React-18-61DAFB?logo=react)](https://react.dev/)
