@@ -21,6 +21,8 @@
 | 📈 **信号级回测** | 每个信号日独立存档，锁定当日清单、次日开盘买入、含真实交易成本滚动验证 |
 | 💾 **云端缓存** | Supabase 跨环境复用，断点续跑；K 线 parquet 经 actions/cache 跨 run 持久化 |
 | 🌐 **Web 看板** | React + FastAPI，支持 Render / Cloudflare Pages 部署，静态快照首屏毫秒级 |
+| ⚡ **JEV 前沿策略矩阵** | 23 个严格 `t-1` 零未来函数实盘级策略（A 股 ETF + QDII 跨市场 + 逆回购），全动态评分与实操指南 |
+| 💼 **实盘交易与网格拯救** | Supabase 云端台账、一键预填/粘贴文本识别/自动算费，以及一票一策非对称做 T 拯救回测 |
 | 🧪 **研究闸门体系** | 因子挖掘（预注册文法 + BH-FDR/Bonferroni）、ML 因子 OOS 门控、walk-forward 月度重验 |
 
 ---
@@ -195,6 +197,14 @@ Stocks-Master/
 ---
 
 ## 关键结果与数据
+
+### 前沿策略矩阵与实盘交易管理（2026-12 更新）
+
+- **统一严格实盘回测口径**（`scripts/generate_all_eight_frontier_curves.py`）：全站 23 个策略均采用 **`t-1` 收盘信号、零未来函数、真实交易规费** 滚动模拟，覆盖 A 股四大 ETF（`510300`、`159915`、`510880`、`518880`）、跨境 QDII ETF（`513100 纳指ETF`、`513500 标普500ETF`）与国债逆回购；时间周期统一为 **`周（近5日）→ 双周（近10日）→ 月 → 季 → 年 → 全部`**。
+- **跨市场代表表现（2015-01-05 ~ 2026-12-14）**：`🌐 全球全天候平价` 累计 `+157.16%`（年化 `+8.54%`、最大回撤 `-7.90%`、卡玛 `1.08`、夏普 `0.94`）；`🚀 全球Top2动量` 累计 `+448.22%`（年化 `+15.92%`、最大回撤 `-18.82%`）；`🌊 时序扩散` 累计 `+112.52%`（最大回撤 `-7.79%`、卡玛 `0.87`）。
+- **全动态 JEV 评分**：`FrontierAiSection.jsx` + `jevRegimeEngine.js` 基于沪深 300 与 `MA20/MA60` 实时状态权重及回测 `Calmar / Sharpe` 动态评分（无硬编码），自动选出唯一执行主策略并附带 `📖 策略实操指南`。
+- **实盘做 T 台账与拯救回测**：`TradeManager.jsx` 支持持仓快捷选股、`＋买 / －卖` 一键预填、成交文本粘贴解析与 A 股规费自动估算；`QuantRescueSection.jsx` 提供 `Guéant`、`Fernholz`、`Jev`、`Avellaneda`、`Almgren-Chriss`、`PPO` 六大做 T 算法全周期对比。
+- **盘后自动部署**：`scripts/azure_daily_rescue_update.sh` 每日 `15:10` 自动更新收盘曲线与拯救回测并部署至 Cloudflare Pages。
 
 以下为仓库内留档的样本外验证结论（详见 [`WALK_FORWARD_VALIDATION.md`](WALK_FORWARD_VALIDATION.md)）：
 
