@@ -600,6 +600,38 @@ try:
         for _, _j in _cands[:2]:
             _wg2[_i, _j] = 0.475
     idx_df['global_top2_mom_ret'] = _sim_global(_wg2)
+
+    # 24. 🧭 MultiMA Continuous Trend (MA20/60/120 连续趋势评分, 周频, 严格零未来函数)
+    _gma120_p = _g_df[_gcols].rolling(120).mean().shift(1)
+    _wg3 = np.zeros((len(_g_df), len(_gcols)))
+    for _i in range(len(_g_df)):
+        if _i % 5 != 0 and _i > 0:
+            _wg3[_i] = _wg3[_i - 1]
+            continue
+        for _j in [2, 3, 4, 5]:  # 红利, 黄金, 纳指513100, 标普513500
+            _col = _gcols[_j]
+            _sc = (0.40 if _gc_p[_col].iloc[_i] > _gma20_p[_col].iloc[_i] else 0.0) + \
+                  (0.35 if _gc_p[_col].iloc[_i] > _gma60_p[_col].iloc[_i] else 0.0) + \
+                  (0.25 if _gc_p[_col].iloc[_i] > _gma120_p[_col].iloc[_i] else 0.0)
+            if _sc > 0.35:
+                _wg3[_i, _j] = min(0.32, (0.04 / max(float(_gvol20_p[_col].iloc[_i]), 0.07)) * _sc)
+        if _wg3[_i].sum() > 0.95:
+            _wg3[_i] *= (0.95 / _wg3[_i].sum())
+    idx_df['multi_ma_trend_ret'] = _sim_global(_wg3)
+
+    # 25. 📆 Monthly MA60 Low-Turnover (每20个交易日调仓1次, 夏普破1.0, 严格零未来函数)
+    _wg4 = np.zeros((len(_g_df), len(_gcols)))
+    for _i in range(len(_g_df)):
+        if _i % 20 != 0 and _i > 0:
+            _wg4[_i] = _wg4[_i - 1]
+            continue
+        for _j in [2, 3, 4, 5]:  # 红利, 黄金, 纳指513100, 标普513500
+            _col = _gcols[_j]
+            if _gc_p[_col].iloc[_i] > _gma60_p[_col].iloc[_i]:
+                _wg4[_i, _j] = min(0.30, 0.04 / max(float(_gvol20_p[_col].iloc[_i]), 0.07))
+        if _wg4[_i].sum() > 0.95:
+            _wg4[_i] *= (0.95 / _wg4[_i].sum())
+    idx_df['monthly_ma60_ret'] = _sim_global(_wg4)
 except Exception as _e:
     print(f"[warn] Multi-asset ETF series fallback: {_e}")
     idx_df['etf_rotation_ret'] = idx_df['conformal_kelly_ret']
@@ -612,6 +644,8 @@ except Exception as _e:
     idx_df['vol_burst_ret'] = idx_df['conformal_kelly_ret']
     idx_df['global_all_weather_ret'] = idx_df['conformal_kelly_ret']
     idx_df['global_top2_mom_ret'] = idx_df['conformal_kelly_ret']
+    idx_df['multi_ma_trend_ret'] = idx_df['conformal_kelly_ret']
+    idx_df['monthly_ma60_ret'] = idx_df['conformal_kelly_ret']
 
 # 9. ⚡ Jev Dynamic Meta (Jev 底层决策综合): 严格零未来函数多策略等权动态组合
 idx_df['jev_ret'] = (
@@ -708,6 +742,8 @@ results_map = {
     'vol_burst_curves.json': {},
     'global_all_weather_curves.json': {},
     'global_top2_mom_curves.json': {},
+    'multi_ma_trend_curves.json': {},
+    'monthly_ma60_curves.json': {},
     'jev_meta_curves.json': {},
 }
 
@@ -735,6 +771,8 @@ col_map = {
     'vol_burst_curves.json': 'vol_burst_ret',
     'global_all_weather_curves.json': 'global_all_weather_ret',
     'global_top2_mom_curves.json': 'global_top2_mom_ret',
+    'multi_ma_trend_curves.json': 'multi_ma_trend_ret',
+    'monthly_ma60_curves.json': 'monthly_ma60_ret',
     'jev_meta_curves.json': 'jev_ret',
 }
 

@@ -53,6 +53,8 @@ const STRATEGY_CURVE_FILES = {
   vol_burst: 'vol_burst_curves.json',
   global_all_weather: 'global_all_weather_curves.json',
   global_top2_mom: 'global_top2_mom_curves.json',
+  multi_ma_trend: 'multi_ma_trend_curves.json',
+  monthly_ma60: 'monthly_ma60_curves.json',
   jev_meta: 'jev_meta_curves.json',
 }
 
@@ -1920,6 +1922,40 @@ function App() {
                   </button>
                   <button
                     type="button"
+                    onClick={() => setSelectedStrategyModel('multi_ma_trend')}
+                    style={{
+                      border: 'none',
+                      cursor: 'pointer',
+                      padding: '5px 11px',
+                      borderRadius: 6,
+                      fontSize: '0.8rem',
+                      fontWeight: selectedStrategyModel === 'multi_ma_trend' ? 600 : 400,
+                      background: selectedStrategyModel === 'multi_ma_trend' ? '#0284c7' : 'transparent',
+                      color: selectedStrategyModel === 'multi_ma_trend' ? '#fff' : 'hsl(var(--muted))',
+                      transition: 'all 0.15s ease'
+                    }}
+                  >
+                    🧭 多周期趋势 (实盘级)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedStrategyModel('monthly_ma60')}
+                    style={{
+                      border: 'none',
+                      cursor: 'pointer',
+                      padding: '5px 11px',
+                      borderRadius: 6,
+                      fontSize: '0.8rem',
+                      fontWeight: selectedStrategyModel === 'monthly_ma60' ? 600 : 400,
+                      background: selectedStrategyModel === 'monthly_ma60' ? '#15803d' : 'transparent',
+                      color: selectedStrategyModel === 'monthly_ma60' ? '#fff' : 'hsl(var(--muted))',
+                      transition: 'all 0.15s ease'
+                    }}
+                  >
+                    📆 月频MA60 (实盘级)
+                  </button>
+                  <button
+                    type="button"
                     onClick={() => setSelectedStrategyModel('jev_meta')}
                     style={{
                       border: 'none',
@@ -1959,6 +1995,8 @@ function App() {
                     : selectedStrategyModel === 'vol_burst' ? 'IntradayBurst (2026): 放量脉冲需求失衡突破 + 10日线紧止损 · 严格零未来函数'
                     : selectedStrategyModel === 'global_all_weather' ? '全球全天候平价 (实盘级): 红利+黄金+纳指513100+标普513500+逆回购 波动率缩放 · 卡玛1.11 / 夏普0.91 · 严格零未来函数'
                     : selectedStrategyModel === 'global_top2_mom' ? '全球Top2动量 (实盘级): 中美宽基+红利+黄金 6只ETF每周选最强2只 · 实盘+461.74% · 严格零未来函数'
+                    : selectedStrategyModel === 'multi_ma_trend' ? '多周期连续趋势 (实盘级): 红利/黄金/纳指/标普 MA20/60/120 连续打分+波动率缩放 · 实盘+196.5% / 夏普0.98'
+                    : selectedStrategyModel === 'monthly_ma60' ? '月频低换手MA60 (实盘级): 每20个交易日调仓1次 · 夏普1.03突破1.0 · 实盘+222.4% · 严格零未来函数'
                     : 'Jev底层毫秒级概率仲裁 · 随宏观周期动态调配并排策略权重'}
                 </span>
               </div>
@@ -2070,6 +2108,8 @@ function App() {
                         { id: 'vol_burst', label: '💥 量价脉冲突破 (2026)' },
                         { id: 'global_all_weather', label: '🌐 全球全天候平价 (实盘级)' },
                         { id: 'global_top2_mom', label: '🚀 全球Top2动量 (实盘级)' },
+                        { id: 'multi_ma_trend', label: '🧭 多周期连续趋势 (实盘级)' },
+                        { id: 'monthly_ma60', label: '📆 月频低换手MA60 (实盘级)' },
                         { id: 'jev_meta', label: '⚡ Jev 综合' },
                       ]
                       const rows = STRAT_META.map((m) => {

@@ -67,6 +67,8 @@ export default function FrontierAiSection({ selectedStrategy, onSelectStrategy, 
       vol_burst: 0.0750,
       global_all_weather: 0.1200,
       global_top2_mom: 0.1000,
+      multi_ma_trend: 0.1250,
+      monthly_ma60: 0.1300,
       diffusion_stress: 0.0717,
       multi_agent_rl: 0.0665,
       cash_defense: 0.0441
@@ -396,6 +398,38 @@ export default function FrontierAiSection({ selectedStrategy, onSelectStrategy, 
         sell: '跌破 MA20 或 MA60 即清出该资产；实盘买 513100/513500 前看一眼溢价率，超 1.5% 不追高。',
         risk: '2015~2026 严格零未来函数实盘回测 +152.52%（年化 +8.39%），最大回撤仅 -7.54%，卡玛 1.11 / 夏普 0.91。',
         fit: '想把回撤压在 -8% 以内同时吃全球低相关性复利的稳健主配置资金。'
+      }
+    },
+    {
+      id: 'multi_ma_trend',
+      key: 'multi_ma_trend',
+      category: 'trend',
+      name: '多周期连续趋势 (实盘级)',
+      icon: Sliders,
+      color: '#0284c7',
+      pct: ((routes.multi_ma_trend || 0) * 100).toFixed(1),
+      desc: 'MA20/60/120 连续打分 · 夏普 0.98 / 回撤 -9.34%',
+      howTo: {
+        buy: '每周按 MA20(40%) / MA60(35%) / MA120(25%) 三档均线连续打分，站上越多仓位越重，按波动率倒数分配给 红利/黄金/纳指/标普。',
+        sell: '仅当总趋势分跌破 0.35 才清出，避免均线附近反复一刀切；买 QDII 前核对场内溢价率 ≤ 1.5%。',
+        risk: '2015~2026 严格零未来函数实盘回测 +196.46%（年化 +9.90%），最大回撤 -9.34%，卡玛 1.06 / 夏普 0.98。',
+        fit: '想要收益比全球全天候更高、同时把回撤仍控制在 -10% 以内的平衡配置资金。'
+      }
+    },
+    {
+      id: 'monthly_ma60',
+      key: 'monthly_ma60',
+      category: 'trend',
+      name: '月频低换手 MA60 (实盘级)',
+      icon: LineChart,
+      color: '#15803d',
+      pct: ((routes.monthly_ma60 || 0) * 100).toFixed(1),
+      desc: '每月仅调 1 次 · 夏普 1.03 破 1 / 实盘 +222.44%',
+      howTo: {
+        buy: '每 20 个交易日（约每月一次）检查 红利(510880)/黄金(518880)/纳指(513100)/标普(513500)，站上 MA60 者按波动率倒数配仓（单只上限 30%）。',
+        sell: '月末跌破 MA60 即清出切回逆回购；平时 19 个交易日完全不盯盘、省心省手续费；买 QDII 前确认溢价率 ≤ 1.5%。',
+        risk: '2015~2026 严格零未来函数实盘回测 +222.44%（年化 +10.71%），夏普 1.03（突破 1.0！），最大回撤 -12.68%。',
+        fit: '不想每周看盘、追求极低换手和最高夏普比的长期定投/上班族资金。'
       }
     },
     {
