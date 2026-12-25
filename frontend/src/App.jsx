@@ -29,29 +29,32 @@ import { factorTypesOfSource, getFactorTypeColor } from './lib/factorTypes'
 import { fetchLiveIndexSnapshot, fetchLiveMarketBreadth, fetchLiveStockQuotes } from './lib/realtimeQuotes'
 import { fetchLiveJevRegime, REGIME_STRATEGIES, computeDynamicWeights } from './lib/jevRegimeEngine'
 import { fetchTradesFromCloud, insertTradeToCloud } from './lib/supabaseTrades'
-import MACRO_CYCLES from './macro_cycles_curves.json'
-import WORLD_MODEL_CYCLES from './world_model_curves.json'
-import DIFFUSION_CYCLES from './diffusion_curves.json'
-import GNN_CYCLES from './gnn_curves.json'
-import JEV_META_CYCLES from './jev_meta_curves.json'
-import OFI_CYCLES from './microstructure_ofi_curves.json'
-import CAUSAL_CYCLES from './causal_event_curves.json'
-import MARL_CYCLES from './multi_agent_rl_curves.json'
-import DD_CONTROL_CYCLES from './drawdown_control_curves.json'
-import DGT_GRID_CYCLES from './dgt_grid_curves.json'
-import TRADEGRAD_CYCLES from './tradegrad_cpro_curves.json'
-import TSFM_AGENT_CYCLES from './tsfm_agent_curves.json'
-import CONFORMAL_KELLY_CYCLES from './conformal_kelly_curves.json'
-import ETF_ROTATION_CYCLES from './etf_rotation_curves.json'
-import TRENDFOLIOS_CYCLES from './trendfolios_curves.json'
-import LREV_CYCLES from './lrev_reversion_curves.json'
-import CVAR_TAIL_CYCLES from './cvar_tail_curves.json'
-import QUANTEVOLVE_CYCLES from './quantevolve_curves.json'
-import JUMP_REGIME_CYCLES from './jump_regime_curves.json'
-import DUAL_MOM_CYCLES from './dual_mom_curves.json'
-import VOL_BURST_CYCLES from './vol_burst_curves.json'
-import GLOBAL_ALL_WEATHER_CYCLES from './global_all_weather_curves.json'
-import GLOBAL_TOP2_MOM_CYCLES from './global_top2_mom_curves.json'
+// 23 策略净值曲线文件映射（运行时按需从 web_data/ 并行拉取，显著瘦身主 JS 包）
+const STRATEGY_CURVE_FILES = {
+  world_model: 'world_model_curves.json',
+  adaptive: 'macro_cycles_curves.json',
+  diffusion: 'diffusion_curves.json',
+  gnn: 'gnn_curves.json',
+  ofi: 'microstructure_ofi_curves.json',
+  causal: 'causal_event_curves.json',
+  marl: 'multi_agent_rl_curves.json',
+  dd_ctrl: 'drawdown_control_curves.json',
+  dgt_grid: 'dgt_grid_curves.json',
+  tradegrad: 'tradegrad_cpro_curves.json',
+  tsfm_agent: 'tsfm_agent_curves.json',
+  conformal_kelly: 'conformal_kelly_curves.json',
+  etf_rotation: 'etf_rotation_curves.json',
+  trendfolios: 'trendfolios_curves.json',
+  lrev: 'lrev_reversion_curves.json',
+  cvar_tail: 'cvar_tail_curves.json',
+  quantevolve: 'quantevolve_curves.json',
+  jump_regime: 'jump_regime_curves.json',
+  dual_mom: 'dual_mom_curves.json',
+  vol_burst: 'vol_burst_curves.json',
+  global_all_weather: 'global_all_weather_curves.json',
+  global_top2_mom: 'global_top2_mom_curves.json',
+  jev_meta: 'jev_meta_curves.json',
+}
 
 const TIMEFRAME_OPTIONS = [
   { id: 'week', short_name: '周', label: '周度 (近5日实盘区间)' },
@@ -61,33 +64,6 @@ const TIMEFRAME_OPTIONS = [
   { id: 'year', short_name: '年', label: '年度 (近1年年度表现)' },
   { id: 'all', short_name: '全部', label: '全部 (成立以来全景)' },
 ]
-
-const STRATEGY_DATA_MAP = {
-  world_model: WORLD_MODEL_CYCLES,
-  adaptive: MACRO_CYCLES,
-  diffusion: DIFFUSION_CYCLES,
-  gnn: GNN_CYCLES,
-  ofi: OFI_CYCLES,
-  causal: CAUSAL_CYCLES,
-  marl: MARL_CYCLES,
-  dd_ctrl: DD_CONTROL_CYCLES,
-  dgt_grid: DGT_GRID_CYCLES,
-  tradegrad: TRADEGRAD_CYCLES,
-  tsfm_agent: TSFM_AGENT_CYCLES,
-  conformal_kelly: CONFORMAL_KELLY_CYCLES,
-  etf_rotation: ETF_ROTATION_CYCLES,
-  trendfolios: TRENDFOLIOS_CYCLES,
-  lrev: LREV_CYCLES,
-  cvar_tail: CVAR_TAIL_CYCLES,
-  quantevolve: QUANTEVOLVE_CYCLES,
-  jump_regime: JUMP_REGIME_CYCLES,
-  dual_mom: DUAL_MOM_CYCLES,
-  vol_burst: VOL_BURST_CYCLES,
-  global_all_weather: GLOBAL_ALL_WEATHER_CYCLES,
-  global_top2_mom: GLOBAL_TOP2_MOM_CYCLES,
-  cash_defense: MACRO_CYCLES,
-  jev_meta: JEV_META_CYCLES,
-}
 
 // 构建版本（vite define 注入；本地 dev 下未定义时回退 dev）
 const BUILD_SHA = typeof __BUILD_SHA__ === 'string' ? __BUILD_SHA__ : 'dev'
@@ -284,7 +260,19 @@ function OverallEquityChart({ curve, lookback }) {
   })
 
   const step = Math.max(1, Math.floor(curve.length / 5))
-  const xTicks = curve.filter((_, i) => i % step === 0 || i === curve.length - 1)
+  const tickIndices = []
+  for (let i = 0; i < curve.length; i += step) {
+    tickIndices.push(i)
+  }
+  const lastIdx = curve.length - 1
+  if (tickIndices.length === 0 || tickIndices[tickIndices.length - 1] !== lastIdx) {
+    if (tickIndices.length > 1 && lastIdx - tickIndices[tickIndices.length - 1] < step * 0.45) {
+      tickIndices[tickIndices.length - 1] = lastIdx
+    } else {
+      tickIndices.push(lastIdx)
+    }
+  }
+  const xTicks = tickIndices.map((idx) => curve[idx])
 
   const lastPoint = curve[curve.length - 1]
   const active = hoverIdx !== null && curve[hoverIdx] ? curve[hoverIdx] : lastPoint
@@ -637,6 +625,27 @@ const IS_DEMO_MODE = import.meta.env.VITE_DEMO_MODE === 'true'
 
 function App() {
   const [activeView, setActiveView] = useState(IS_DEMO_MODE ? 'backtest' : 'trades')
+  const [strategyDataMap, setStrategyDataMap] = useState({})
+  useEffect(() => {
+    let alive = true
+    Promise.all(
+      Object.entries(STRATEGY_CURVE_FILES).map(([id, file]) =>
+        fetch(`web_data/${file}`)
+          .then((r) => (r.ok ? r.json() : null))
+          .then((json) => [id, json])
+          .catch(() => [id, null])
+      )
+    ).then((entries) => {
+      if (!alive) return
+      const next = {}
+      for (const [id, json] of entries) {
+        if (json) next[id] = json
+      }
+      if (next.adaptive) next.cash_defense = next.adaptive
+      setStrategyDataMap(next)
+    })
+    return () => { alive = false }
+  }, [])
   const [dashboard, setDashboard] = useState(null)
   const [refreshing, setRefreshing] = useState(false)
   const [nowTick, setNowTick] = useState(Date.now())
@@ -1326,9 +1335,9 @@ function App() {
             <span className="dot" />
             {backendDown ? '离线' : '在线 (Edge)'}
           </span>
-          <span className={cn('chip', 'supabase')} title="Supabase 云端数据库状态">
+          <span className={cn('chip', 'supabase')} title={IS_DEMO_MODE ? '本地 Demo 演示模式' : 'Supabase 云端数据库状态'}>
             <span className="dot" />
-            {dbStatus?.storage_backend === 'supabase' || !backendDown ? 'Supabase' : '本地'}
+            {IS_DEMO_MODE ? '本地 Demo' : (dbStatus?.storage_backend === 'supabase' || !backendDown ? 'Supabase' : '本地')}
           </span>
           <span
             className="chip"
@@ -1528,7 +1537,7 @@ function App() {
               onSelectStrategy={(id) => setSelectedStrategyModel(id)}
               jevLive={jevLive}
               activeRegime={activeRegime}
-              strategyDataMap={STRATEGY_DATA_MAP}
+              strategyDataMap={strategyDataMap}
             />
 
             <SectionCard title="历史周期策略净值曲线" subtitle="已按 A 股真实规费实扣（佣金 + 过户费 + 卖出印花税 + 换手成本），可切换各策略与时间周期">
@@ -1985,13 +1994,13 @@ function App() {
                   })}
                 </div>
                 <span style={{ fontSize: '0.76rem', color: 'hsl(var(--muted))', marginLeft: 6 }}>
-                  (已更新至最近收盘 · {WORLD_MODEL_CYCLES?.all?.end || '最新'})
+                  (已更新至最近收盘 · {strategyDataMap.world_model?.all?.end || '最新'})
                 </span>
               </div>
 
               {/* 周期核心指标条 */}
               {(() => {
-                const currentDataStore = STRATEGY_DATA_MAP[selectedStrategyModel] || WORLD_MODEL_CYCLES
+                const currentDataStore = strategyDataMap[selectedStrategyModel] || strategyDataMap.world_model || {}
                 const info = currentDataStore[activeCycleKey] || currentDataStore['all']
                 const activeCurve = info?.curve || []
 
@@ -2064,7 +2073,7 @@ function App() {
                         { id: 'jev_meta', label: '⚡ Jev 综合' },
                       ]
                       const rows = STRAT_META.map((m) => {
-                        const store = STRATEGY_DATA_MAP[m.id]
+                        const store = strategyDataMap[m.id]
                         const d = store?.[activeCycleKey] || store?.['all']
                         if (!d) return null
                         const totalRet = Number(d.total_strategy_return || 0)

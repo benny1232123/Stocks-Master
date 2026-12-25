@@ -53,7 +53,7 @@ const RESCUE_STRATEGY_CFG = {
     tip: '❌ 停高频网格！仅放量急拉高抛100股减仓'
   },
 }
-const AZURE_ACK_API = 'https://receives-duplicate-cleaners-recognition.trycloudflare.com'
+const AZURE_ACK_API = '' // 临时隧道已停用，避免控制台 ERR_ABORTED 报错
 
 export default function QuantRescueSection({ jevLive, activeRegime, refreshTick = 0 }) {
   const [selectedStock, setSelectedStock] = useState('TOTAL')
@@ -119,6 +119,7 @@ export default function QuantRescueSection({ jevLive, activeRegime, refreshTick 
   }
 
   const checkAckStatus = async () => {
+    if (!AZURE_ACK_API) return
     try {
       const ctrl = new AbortController()
       const t = setTimeout(() => ctrl.abort(), 3000)
@@ -138,16 +139,18 @@ export default function QuantRescueSection({ jevLive, activeRegime, refreshTick 
     setAcking(true)
     const nowStr = new Date().toLocaleString('zh-CN', { hour12: false })
     let cloudAck = null
-    try {
-      const ctrl = new AbortController()
-      const t = setTimeout(() => ctrl.abort(), 3000)
-      const res = await fetch(`${AZURE_ACK_API}/ack?token=sm_rescue_2026&format=json`, { signal: ctrl.signal })
-      clearTimeout(t)
-      if (res.ok) {
-        const d = await res.json()
-        if (d.ack) cloudAck = d.ack
-      }
-    } catch {}
+    if (AZURE_ACK_API) {
+      try {
+        const ctrl = new AbortController()
+        const t = setTimeout(() => ctrl.abort(), 3000)
+        const res = await fetch(`${AZURE_ACK_API}/ack?token=sm_rescue_2026&format=json`, { signal: ctrl.signal })
+        clearTimeout(t)
+        if (res.ok) {
+          const d = await res.json()
+          if (d.ack) cloudAck = d.ack
+        }
+      } catch {}
+    }
 
     const finalAck = cloudAck || { confirmed_at: nowStr, offline: true }
     setAckInfo(finalAck)

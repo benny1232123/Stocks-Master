@@ -371,7 +371,7 @@ export default function TradeManager({ onTradeChange }) {
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
             <input
-              placeholder="粘贴成交短信/文本自动识别，如：卖出 亚太股份 9.19 200股"
+              placeholder={IS_DEMO_MODE ? '粘贴成交短信/文本自动识别，如：卖出 沪深300ETF 4.05 300股' : '粘贴成交短信/文本自动识别，如：卖出 亚太股份 9.19 200股'}
               value={pasteText}
               className="h-8 rounded-lg bg-card border border-border px-3 text-foreground text-xs"
               style={{ flex: '1 1 260px' }}
@@ -442,7 +442,7 @@ export default function TradeManager({ onTradeChange }) {
           <div>
             <label className="field-label" style={{ fontSize: 12, color: 'hsl(var(--muted))', display: 'block', marginBottom: 4 }}>股票代码</label>
             <input
-              placeholder="如 600269"
+              placeholder={IS_DEMO_MODE ? '如 510300' : '如 600269'}
               value={form.code}
               className="h-9 w-full rounded-lg bg-card border border-border px-3 text-foreground text-sm font-mono"
               onChange={(e) => {
