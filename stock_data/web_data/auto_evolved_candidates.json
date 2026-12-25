@@ -1,0 +1,304 @@
+{
+  "updated_at": "2026-12-25 21:42:37",
+  "latest_date": "2026-12-25",
+  "days": 2909,
+  "method": "Purged Time-Series 5-Fold CV (purge=20d) + Holdout OOS (2023-01-01~2026-12-25) + ±20% 参数高原",
+  "searched_count": 120,
+  "passed_kfold_oos": 118,
+  "passed_plateau": 116,
+  "champion_ref": {
+    "name": "🌐 全球全天候平价 (实盘级)",
+    "calmar": 1.08,
+    "sharpe": 0.93
+  },
+  "candidates": [
+    {
+      "name": "红利+黄金+纳指 · 三档均线连续打分+波动率缩放",
+      "params": {
+        "subset": "core_3",
+        "family": "continuous_ma",
+        "ma_short": 15,
+        "ma_long": 120,
+        "rebal_days": 20,
+        "vol_budget": 0.03,
+        "max_weight": 0.35
+      },
+      "full": {
+        "ret": 162.91,
+        "cagr": 8.73,
+        "max_dd": -6.74,
+        "sharpe": 1.3,
+        "calmar": 1.3,
+        "win_rate": 57.6
+      },
+      "oos": {
+        "ret": 57.38,
+        "cagr": 12.59,
+        "max_dd": -3.31,
+        "sharpe": 1.97,
+        "calmar": 3.8,
+        "win_rate": 59.3
+      },
+      "cv": {
+        "folds": [
+          {
+            "fold": 1,
+            "start": "2015-01-05",
+            "end": "2017-04-24",
+            "ret": 15.04,
+            "cagr": 6.5,
+            "max_dd": -4.72,
+            "sharpe": 1.02,
+            "calmar": 1.38,
+            "win_rate": 57.6
+          },
+          {
+            "fold": 2,
+            "start": "2017-06-23",
+            "end": "2019-09-09",
+            "ret": 17.87,
+            "cagr": 7.96,
+            "max_dd": -6.74,
+            "sharpe": 1.17,
+            "calmar": 1.18,
+            "win_rate": 57.5
+          },
+          {
+            "fold": 3,
+            "start": "2019-11-13",
+            "end": "2022-02-07",
+            "ret": 20.22,
+            "cagr": 8.96,
+            "max_dd": -4.73,
+            "sharpe": 1.19,
+            "calmar": 1.89,
+            "win_rate": 57.1
+          },
+          {
+            "fold": 4,
+            "start": "2022-04-07",
+            "end": "2024-06-28",
+            "ret": 18.83,
+            "cagr": 8.37,
+            "max_dd": -2.61,
+            "sharpe": 1.29,
+            "calmar": 3.2,
+            "win_rate": 56.7
+          },
+          {
+            "fold": 5,
+            "start": "2024-08-26",
+            "end": "2026-12-25",
+            "ret": 30.91,
+            "cagr": 12.76,
+            "max_dd": -3.31,
+            "sharpe": 1.94,
+            "calmar": 3.86,
+            "win_rate": 58.8
+          }
+        ],
+        "positive_folds": 5,
+        "n_folds": 5,
+        "mean_sharpe": 1.32,
+        "mean_calmar": 2.3,
+        "min_fold_ret": 15.04,
+        "std_sharpe": 0.32
+      },
+      "plateau_retention": 94.6,
+      "neighbor_sharpe_mean": 1.23,
+      "score": 1.542
+    },
+    {
+      "name": "红利+黄金+纳指 · 双均线硬过滤+波动率缩放",
+      "params": {
+        "subset": "core_3",
+        "family": "dual_ma",
+        "ma_short": 10,
+        "ma_long": 60,
+        "rebal_days": 10,
+        "vol_budget": 0.03,
+        "max_weight": 0.35
+      },
+      "full": {
+        "ret": 125.54,
+        "cagr": 7.3,
+        "max_dd": -5.7,
+        "sharpe": 1.15,
+        "calmar": 1.28,
+        "win_rate": 64.1
+      },
+      "oos": {
+        "ret": 47.13,
+        "cagr": 10.62,
+        "max_dd": -2.95,
+        "sharpe": 1.88,
+        "calmar": 3.6,
+        "win_rate": 64.2
+      },
+      "cv": {
+        "folds": [
+          {
+            "fold": 1,
+            "start": "2015-01-05",
+            "end": "2017-04-24",
+            "ret": 16.65,
+            "cagr": 7.16,
+            "max_dd": -3.02,
+            "sharpe": 1.37,
+            "calmar": 2.37,
+            "win_rate": 66.1
+          },
+          {
+            "fold": 2,
+            "start": "2017-06-23",
+            "end": "2019-09-09",
+            "ret": 9.39,
+            "cagr": 4.27,
+            "max_dd": -5.7,
+            "sharpe": 0.42,
+            "calmar": 0.75,
+            "win_rate": 64.0
+          },
+          {
+            "fold": 3,
+            "start": "2019-11-13",
+            "end": "2022-02-07",
+            "ret": 21.62,
+            "cagr": 9.55,
+            "max_dd": -3.54,
+            "sharpe": 1.53,
+            "calmar": 2.7,
+            "win_rate": 64.1
+          },
+          {
+            "fold": 4,
+            "start": "2022-04-07",
+            "end": "2024-06-28",
+            "ret": 14.67,
+            "cagr": 6.58,
+            "max_dd": -2.52,
+            "sharpe": 0.97,
+            "calmar": 2.61,
+            "win_rate": 61.2
+          },
+          {
+            "fold": 5,
+            "start": "2024-08-26",
+            "end": "2026-12-25",
+            "ret": 25.63,
+            "cagr": 10.71,
+            "max_dd": -2.95,
+            "sharpe": 1.91,
+            "calmar": 3.63,
+            "win_rate": 64.2
+          }
+        ],
+        "positive_folds": 5,
+        "n_folds": 5,
+        "mean_sharpe": 1.24,
+        "mean_calmar": 2.41,
+        "min_fold_ret": 9.39,
+        "std_sharpe": 0.51
+      },
+      "plateau_retention": 96.1,
+      "neighbor_sharpe_mean": 1.1,
+      "score": 1.474
+    },
+    {
+      "name": "红利+黄金+纳指+标普 · 三档均线连续打分+波动率缩放",
+      "params": {
+        "subset": "def_us_4",
+        "family": "continuous_ma",
+        "ma_short": 15,
+        "ma_long": 40,
+        "rebal_days": 10,
+        "vol_budget": 0.045,
+        "max_weight": 0.32
+      },
+      "full": {
+        "ret": 233.31,
+        "cagr": 10.99,
+        "max_dd": -9.24,
+        "sharpe": 1.07,
+        "calmar": 1.19,
+        "win_rate": 57.2
+      },
+      "oos": {
+        "ret": 82.16,
+        "cagr": 16.97,
+        "max_dd": -7.7,
+        "sharpe": 1.81,
+        "calmar": 2.2,
+        "win_rate": 57.5
+      },
+      "cv": {
+        "folds": [
+          {
+            "fold": 1,
+            "start": "2015-01-05",
+            "end": "2017-04-24",
+            "ret": 23.71,
+            "cagr": 10.03,
+            "max_dd": -8.42,
+            "sharpe": 1.04,
+            "calmar": 1.19,
+            "win_rate": 57.8
+          },
+          {
+            "fold": 2,
+            "start": "2017-06-23",
+            "end": "2019-09-09",
+            "ret": 17.57,
+            "cagr": 7.83,
+            "max_dd": -7.23,
+            "sharpe": 0.74,
+            "calmar": 1.08,
+            "win_rate": 57.3
+          },
+          {
+            "fold": 3,
+            "start": "2019-11-13",
+            "end": "2022-02-07",
+            "ret": 30.56,
+            "cagr": 13.23,
+            "max_dd": -8.88,
+            "sharpe": 1.12,
+            "calmar": 1.49,
+            "win_rate": 57.1
+          },
+          {
+            "fold": 4,
+            "start": "2022-04-07",
+            "end": "2024-06-28",
+            "ret": 28.46,
+            "cagr": 12.38,
+            "max_dd": -4.6,
+            "sharpe": 1.37,
+            "calmar": 2.69,
+            "win_rate": 56.0
+          },
+          {
+            "fold": 5,
+            "start": "2024-08-26",
+            "end": "2026-12-25",
+            "ret": 40.92,
+            "cagr": 16.53,
+            "max_dd": -5.43,
+            "sharpe": 1.75,
+            "calmar": 3.05,
+            "win_rate": 58.1
+          }
+        ],
+        "positive_folds": 5,
+        "n_folds": 5,
+        "mean_sharpe": 1.2,
+        "mean_calmar": 1.9,
+        "min_fold_ret": 17.57,
+        "std_sharpe": 0.34
+      },
+      "plateau_retention": 96.3,
+      "neighbor_sharpe_mean": 1.03,
+      "score": 1.411
+    }
+  ]
+}
