@@ -11,6 +11,8 @@ const POOL = [
   { id: 'gnn', jevKey: 'supply_chain_gnn', label: '🕸️ 拓扑 GNN', short: 'GNN', color: '#2563eb' },
   { id: 'dgt_grid', jevKey: 'dgt_grid', label: '🔄 DGT动态网格', short: 'DGT', color: '#6366f1' },
   { id: 'lrev', jevKey: 'lrev_reversion', label: '🛡️ LREV均值回归', short: 'LREV', color: '#4f46e5' },
+  { id: 'conformal_kelly', jevKey: 'conformal_kelly', label: '📐 保形凯利', short: '凯利', color: '#0f766e' },
+  { id: 'etf_rotation', jevKey: 'etf_rotation', label: '🔁 多资产ETF轮动', short: '轮动', color: '#d97706' },
 ]
 
 const ADAPTIVE_RULES = [
