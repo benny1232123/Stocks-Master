@@ -135,22 +135,61 @@ export const REGIME_STRATEGIES = [
   },
 ]
 
-export function computeDynamicWeights(regimeId, distMa20 = 0, vol20 = 0.015) {
-  const reg = REGIME_STRATEGIES.find((r) => r.id === regimeId) || REGIME_STRATEGIES[0]
-  const w = { ...reg.baseWeights }
-  // 根据实时偏离 MA20 程度与波动率做连续微调，确保权重随实时行情跳动
-  const volBoost = Math.max(-0.03, Math.min(0.03, (vol20 - 0.015) * 1.5))
-  const trendShift = Math.max(-0.03, Math.min(0.03, distMa20 * 0.5))
+export function computeSmoothJevState(distMa20 = 0, distMa60 = 0, chg20 = 0, vol20 = 0.015) {
+  // 连续化特征：摒弃 MA20/MA60 硬阈值和单日急涨 >1.5% 脉冲抖动
+  const tScore = Math.max(-2.5, Math.min(2.5, 0.55 * (distMa20 / 0.03) + 0.45 * (distMa60 / 0.05)))
+  const mScore = Math.max(-2.5, Math.min(2.5, chg20 / 0.06))
+  const vTension = Math.max(0.5, Math.min(2.0, vol20 / 0.015))
 
-  w.cash_defense = Math.max(0.01, (w.cash_defense || 0.05) + volBoost - trendShift)
-  w.world_model = Math.max(0.05, (w.world_model || 0.12) + trendShift)
-
-  const sum = Object.values(w).reduce((a, b) => a + b, 0) || 1
-  const norm = {}
-  for (const [k, v] of Object.entries(w)) {
-    norm[k] = Number((v / sum).toFixed(4))
+  // 4 个时期的平滑对数几率（temperature 控制过渡软硬程度）
+  const logits = {
+    bear_rescue: -1.4 * tScore - 0.35 * mScore + 0.15 * (vTension - 1),
+    range_grind: 1.0 - 1.35 * (tScore * tScore) - 0.25 * Math.abs(mScore),
+    bull_trend: 1.25 * tScore - 0.45 * Math.max(0, mScore - 1.1) - 0.1,
+    mania_catalyst: 1.05 * tScore + 1.3 * mScore - 1.85,
   }
-  return norm
+  const vals = Object.values(logits)
+  const maxL = Math.max(...vals)
+  const exps = {}
+  let sumE = 0
+  for (const [k, v] of Object.entries(logits)) {
+    const e = Math.exp(v - maxL)
+    exps[k] = e
+    sumE += e
+  }
+  const probs = {}
+  let bestId = 'range_grind'
+  let bestP = -1
+  for (const [k, e] of Object.entries(exps)) {
+    const p = e / (sumE || 1)
+    probs[k] = Number(p.toFixed(4))
+    if (p > bestP) {
+      bestP = p
+      bestId = k
+    }
+  }
+
+  // 按四时期概率连续混合权重，避免跨均线一天内权重剧烈跳变
+  const blended = {}
+  for (const reg of REGIME_STRATEGIES) {
+    const pr = probs[reg.id] || 0
+    for (const [k, v] of Object.entries(reg.baseWeights)) {
+      blended[k] = (blended[k] || 0) + pr * v
+    }
+  }
+  const sumW = Object.values(blended).reduce((a, b) => a + b, 0) || 1
+  const weights = {}
+  for (const [k, v] of Object.entries(blended)) {
+    weights[k] = Number((v / sumW).toFixed(4))
+  }
+
+  return { regimeId: bestId, probs, weights, tScore: Number(tScore.toFixed(2)), mScore: Number(mScore.toFixed(2)) }
+}
+
+export function computeDynamicWeights(regimeId, distMa20 = 0, vol20 = 0.015) {
+  // 兼容旧调用签名：用连续平滑版本替代生硬单时期映射
+  const { weights } = computeSmoothJevState(distMa20, distMa20 * 0.85, distMa20 * 1.4, vol20)
+  return weights
 }
 
 export async function fetchLiveJevRegime() {
@@ -192,24 +231,17 @@ export async function fetchLiveJevRegime() {
       const meanR = rets.reduce((a, b) => a + b, 0) / (rets.length || 1)
       const vol20 = Math.sqrt(rets.reduce((s, r) => s + (r - meanR) ** 2, 0) / (rets.length || 1))
 
-      let regimeId = 'range_grind'
-      if (livePrice < ma20 && livePrice < ma60) {
-        regimeId = 'bear_rescue'
-      } else if (livePrice >= ma20 && livePrice >= ma60) {
-        if (chg20 > 0.06 || dayChg > 1.5) {
-          regimeId = 'mania_catalyst'
-        } else {
-          regimeId = 'bull_trend'
-        }
-      }
-
-      const distMa20 = (livePrice - ma20) / ma20
-      const weights = computeDynamicWeights(regimeId, distMa20, vol20)
+      const distMa20 = ma20 > 0 ? (livePrice - ma20) / ma20 : 0
+      const distMa60 = ma60 > 0 ? (livePrice - ma60) / ma60 : 0
+      const smooth = computeSmoothJevState(distMa20, distMa60, chg20, vol20)
+      const regimeId = smooth.regimeId
+      const weights = smooth.weights
       const regimeObj = REGIME_STRATEGIES.find((r) => r.id === regimeId) || REGIME_STRATEGIES[0]
 
       return {
         regimeId,
         regimeObj,
+        regimeProbs: smooth.probs,
         livePrice: Number(livePrice.toFixed(2)),
         dayChg: Number(dayChg.toFixed(2)),
         ma20: Number(ma20.toFixed(2)),
