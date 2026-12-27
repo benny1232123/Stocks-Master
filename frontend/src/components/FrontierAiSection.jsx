@@ -48,29 +48,18 @@ export default function FrontierAiSection({ selectedStrategy, onSelectStrategy, 
     updated_at: '2026-11-23 22:30:28',
     jev_strategy_route: {
       supply_chain_gnn: 0.1885,
-      causal_event: 0.1586,
-      world_model: 0.1582,
-      microstructure_ofi: 0.1385,
-      adaptive_regime: 0.0919,
-      drawdown_control: 0.0850,
       dgt_grid: 0.0950,
-      tradegrad_cpro: 0.0900,
-      tsfm_agent: 0.0850,
       conformal_kelly: 0.0950,
       etf_rotation: 0.1200,
       trendfolios: 0.1100,
       lrev_reversion: 0.0850,
-      cvar_tail: 0.0850,
       quantevolve: 0.0850,
-      jump_regime: 0.0800,
       dual_mom: 0.0950,
-      vol_burst: 0.0750,
       global_all_weather: 0.1200,
       global_top2_mom: 0.1000,
       multi_ma_trend: 0.1250,
       monthly_ma60: 0.1300,
       diffusion_stress: 0.0717,
-      multi_agent_rl: 0.0665,
       cash_defense: 0.0441
     },
     gnn_active_catalyst: 'GPU_ASIC_UPSTREAM (算力链传导)',
@@ -161,38 +150,6 @@ export default function FrontierAiSection({ selectedStrategy, onSelectStrategy, 
 
   const strategyConfigs = [
     {
-      id: 'adaptive',
-      key: 'adaptive_regime',
-      category: 'defense',
-      name: '全天候自适应稳健',
-      icon: CheckCircle2,
-      color: '#059669',
-      pct: ((routes.adaptive_regime || 0) * 100).toFixed(1),
-      desc: '宏观周期状态机 · 均线破位刚性避险',
-      howTo: {
-        buy: '沪深300 放量站上 MA20 且 MA20 > MA60 时开仓，分批买入宽基 ETF（如 510300）或高分蓝筹。',
-        sell: '跌破 MA20 先减半，有效跌破 MA60（连续 2 日收盘低于）无条件清仓切入国债逆回购。',
-        risk: '多头期 90% 仓位，震荡期 40%，弱势期 0% 空仓防守，最大回撤严控在个位数。',
-        fit: '牛熊切换频发、不想天天盯盘的稳健投资者。'
-      }
-    },
-    {
-      id: 'dd_ctrl',
-      key: 'drawdown_control',
-      category: 'defense',
-      name: '回撤调制控制 (arXiv:2609)',
-      icon: ShieldCheck,
-      color: '#0d9488',
-      pct: ((routes.drawdown_control || 0) * 100).toFixed(1),
-      desc: '12% 回撤预算平滑缩放仓位 · 严控极值风险',
-      howTo: {
-        buy: '大盘处于 MA20/MA60 上方时按「1 - 当前回撤 / 12%」平滑计算 510300 ETF 目标仓位，避免一刀切止损。',
-        sell: '随着账户从 252 日高点回撤加深自动减仓换回逆回购；回撤接近 12% 时自动降至空仓防守。',
-        risk: '严格因果零未来函数，2015~2026 实盘级回测最大回撤 -15.58%（大盘 -46.7%）。',
-        fit: '希望在控制回撤的前提下稳健参与宽基 ETF 波段的资金。'
-      }
-    },
-    {
       id: 'dgt_grid',
       key: 'dgt_grid',
       category: 'defense',
@@ -206,38 +163,6 @@ export default function FrontierAiSection({ selectedStrategy, onSelectStrategy, 
         sell: '每涨 2.5% 高抛 15% 仓位并同步上移锚点；若有效跌破 MA60×0.94 立即降仓至 10% 底仓防深套。',
         risk: '2015~2026 严格零未来函数实盘回测累计 +34.52%、最大回撤仅 -4.73%。',
         fit: '最适合震荡磨底市、追求极低回撤复利的闲置现金。'
-      }
-    },
-    {
-      id: 'tradegrad',
-      key: 'tradegrad_cpro',
-      category: 'trend',
-      name: 'TradeGrad 跨期进化 (arXiv:2610)',
-      icon: Sparkles,
-      color: '#9333ea',
-      pct: ((routes.tradegrad_cpro || 0) * 100).toFixed(1),
-      desc: '跨期稳健目标(CPRO) · 淘汰熊市脆弱规则',
-      howTo: {
-        buy: '严格要求 MA20 > MA60、20日动量为正且波动率低于 2.2%（四重门控全过）才打入 90% 仓位 510300 ETF。',
-        sell: '任一跨期稳健门控失效立刻降仓或切入逆回购，拒绝在弱势震荡期反复挨耳光。',
-        risk: '严格零未来函数实盘回测累计 +36.02%（大盘 +14.54%），最大回撤 -23.30%。',
-        fit: '追求跨牛熊周期稳健性、宁可少做也要过滤垃圾行情的资金。'
-      }
-    },
-    {
-      id: 'tsfm_agent',
-      key: 'tsfm_agent',
-      category: 'trend',
-      name: 'TSFM + 多智能体风控 (2026)',
-      icon: BrainCircuit,
-      color: '#2563eb',
-      pct: ((routes.tsfm_agent || 0) * 100).toFixed(1),
-      desc: '时序分位数预测 + TradingAgents 风控一票否决',
-      howTo: {
-        buy: '先由时序分位数层计算 60 日上下分位(q20/q50/q80)偏移，再由趋势与风控 Agent 投票决定 30%~90% 仓位。',
-        sell: '只要大盘跌破 MA20 或波动率超限，风控 Agent 直接触发一票否决，全仓退回逆回购。',
-        risk: '严格零未来函数实盘回测累计 +19.55%，最大回撤 -23.43%（大盘 -46.7%）。',
-        fit: '看重概率分布预测与多角色风控投票的稳健波段资金。'
       }
     },
     {
@@ -305,22 +230,6 @@ export default function FrontierAiSection({ selectedStrategy, onSelectStrategy, 
       }
     },
     {
-      id: 'cvar_tail',
-      key: 'cvar_tail',
-      category: 'defense',
-      name: 'CVaR 双层尾部风控 (2026)',
-      icon: ShieldAlert,
-      color: '#dc2626',
-      pct: ((routes.cvar_tail || 0) * 100).toFixed(1),
-      desc: '突发跳空减半 + 均线破位切黄金/逆回购 · 最大回撤 -20.72%',
-      howTo: {
-        buy: '沪深300(510300) 与 红利(510880) 站上 MA20 时各配 45%，其余仓位若黄金 ETF(518880) 走强则配最高 35% 黄金对冲。',
-        sell: '第一层：单日跌超 2% 或短波飙升 1.45x 立刻减半；第二层：跌破 MA20 无条件清仓切黄金或逆回购。',
-        risk: '2015~2026 严格零未来函数实盘回测 +61.67%，最大回撤 -20.72%（大盘 -46.7%）。',
-        fit: '既怕突然黑天鹅跳空、又怕长期阴跌的保守防守型资金。'
-      }
-    },
-    {
       id: 'cash_defense',
       key: 'cash_defense',
       category: 'defense',
@@ -334,22 +243,6 @@ export default function FrontierAiSection({ selectedStrategy, onSelectStrategy, 
         sell: '次一交易日开盘资金自动可用（可随时买股票），无需手动卖出，保留 100% 机动性。',
         risk: '零股票市场回撤风险，专治大盘主跌浪“手痒抄底”。',
         fit: '大盘明显处于 MA20/MA60 下方阴跌、或风险概率 P≥0.65 触发风控拦截时。'
-      }
-    },
-    {
-      id: 'world_model',
-      key: 'world_model',
-      category: 'trend',
-      name: '世界模型前瞻规划',
-      icon: Globe2,
-      color: '#7c3aed',
-      pct: ((routes.world_model || 0) * 100).toFixed(1),
-      desc: 'RSSM 潜空间推演 · 500次轨迹反事实规划',
-      howTo: {
-        buy: '确认板块趋势拐点向上时买入前排核心标的，持仓周期 1~3 周吃完整波段。',
-        sell: '触发 -4% 硬止损无条件离场；盈利超 +10% 后回撤 3% 启动移动止盈。',
-        risk: '依靠潜空间反事实推演提前规避高波动回撤日，禁止在下跌趋势中逆势补仓。',
-        fit: '大盘确立多头主升浪、行业景气度明确向上的阶段。'
       }
     },
     {
@@ -433,54 +326,6 @@ export default function FrontierAiSection({ selectedStrategy, onSelectStrategy, 
       }
     },
     {
-      id: 'ofi',
-      key: 'microstructure_ofi',
-      category: 'alpha',
-      name: '盘口微观订单流',
-      icon: Crosshair,
-      color: '#0284c7',
-      pct: ((routes.microstructure_ofi || 0) * 100).toFixed(1),
-      desc: 'Level-2 订单失衡 OFI · 主力大单吸筹博弈',
-      howTo: {
-        buy: '尾盘 14:40 后观察放量突破筹码峰且主动买盘持续净流入的标的，顺势轻仓跟随。',
-        sell: '超短线 1~3 日快进快出，次日冲高不封板或买盘衰减即分批止盈。',
-        risk: '快进快出纪律：破分时均价线或跌超 -3% 坚决止损，绝不把短线做成套牢长线。',
-        fit: '成交额放大、游资与主力资金活跃度高的短线情绪窗口。'
-      }
-    },
-    {
-      id: 'causal',
-      key: 'causal_event',
-      category: 'alpha',
-      name: '大模型因果事件',
-      icon: Sparkles,
-      color: '#ec4899',
-      pct: ((routes.causal_event || 0) * 100).toFixed(1),
-      desc: '结构因果图传导 · 捕捉政策与突发脉冲',
-      howTo: {
-        buy: '重大政策/行业催化落地当晚，筛选最直接受益且尚未一字涨停的细分龙头，早盘集合竞价/分时回踩低吸。',
-        sell: '事件利好兑现、预期一致高潮放巨量换手时果断止盈（买在分歧、卖在一致）。',
-        risk: '不追连续 3 板以上纯情绪接力，只做首波因果传导预期差。',
-        fit: '政策密集出台、重磅产业大会或突发供需缺口事件期。'
-      }
-    },
-    {
-      id: 'marl',
-      key: 'multi_agent_rl',
-      category: 'alpha',
-      name: '多智能体强化博弈',
-      icon: Users,
-      color: '#f97316',
-      pct: ((routes.multi_agent_rl || 0) * 100).toFixed(1),
-      desc: '沙盘纳什均衡 · 反向猎杀散户恐慌踩踏',
-      howTo: {
-        buy: '大盘或优质标的出现无基本面利空的连续恐慌杀跌、跌停潮尾声出现翘板承接时分批低吸。',
-        sell: '恐慌盘出清后的 2~4 天反抽修复期，反弹至 5 日/10 日均线压力位快速兑现。',
-        risk: '必须分 2~3 笔金字塔式左侧试仓，严禁一次性满仓抄在半山腰。',
-        fit: '市场出现极端情绪冰点、流动性踩踏后的短线反抽博弈。'
-      }
-    },
-    {
       id: 'quantevolve',
       key: 'quantevolve',
       category: 'alpha',
@@ -497,22 +342,6 @@ export default function FrontierAiSection({ selectedStrategy, onSelectStrategy, 
       }
     },
     {
-      id: 'jump_regime',
-      key: 'jump_regime',
-      category: 'alpha',
-      name: 'JumpModel 跳跃强攻 (2025)',
-      icon: Zap,
-      color: '#e11d48',
-      pct: ((routes.jump_regime || 0) * 100).toFixed(1),
-      desc: '跳跃状态持久化过滤 · 主升重仓创业板 / 走弱切黄金',
-      howTo: {
-        buy: '当创业板 5 日涨幅 > +1.5%、站上 MA20 且短波比 < 1.35 时切换为进攻态：65% 创业板 + 30% 沪深300。',
-        sell: '当创业板跌破 MA20×0.985 或波动率突增 ≥ 1.50 时切回防守态：35% 黄金 ETF + 65% 逆回购。',
-        risk: '用滞后状态跳变惩罚消除均线来回打脸，避免震荡期频繁换手损耗。',
-        fit: '想在风险可控前提下抓高弹性创业板主升浪的波段资金。'
-      }
-    },
-    {
       id: 'dual_mom',
       key: 'dual_mom',
       category: 'alpha',
@@ -526,22 +355,6 @@ export default function FrontierAiSection({ selectedStrategy, onSelectStrategy, 
         sell: '只有当新领涨 ETF 领先当前持仓超 2% 才换仓（防无效换手）；全部跌破 MA20 则空仓吃逆回购。',
         risk: '2015~2026 严格零未来函数实盘回测 +236.98%（夏普 0.36），适合高弹性集中攻击。',
         fit: '板块轮动明确、风格分化剧烈时集中火力打最强主线。'
-      }
-    },
-    {
-      id: 'vol_burst',
-      key: 'vol_burst',
-      category: 'alpha',
-      name: 'IntradayBurst 量价脉冲 (2026)',
-      icon: Activity,
-      color: '#db2777',
-      pct: ((routes.vol_burst || 0) * 100).toFixed(1),
-      desc: '需求失衡脉冲突破 + 10日线紧止损 · 日胜率 65.9%',
-      howTo: {
-        buy: '创业板(159915) 或 沪深300(510300) 出现单日急涨 > +1.2% 且站稳 MA10 & MA20 时顺势追击。',
-        sell: '跌破 10 日均线×0.99 立即离场切回逆回购，快进快出绝不拖泥带水。',
-        risk: '2015~2026 严格零未来函数实盘回测 +71.03%，最大回撤 -35.06%，日胜率 65.9%。',
-        fit: '成交放量、资金突发抢筹的短线脉冲强攻窗口。'
       }
     },
     {

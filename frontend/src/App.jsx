@@ -20,7 +20,6 @@ import {
 } from 'lucide-react'
 import { Button } from './components/ui/button'
 import { StatCard, Field, SectionCard, MacroCard } from './components/cards'
-import DailyExpandableList from './components/DailyExpandableList'
 import TradeManager from './components/TradeManager'
 import QuantRescueSection from './components/QuantRescueSection'
 import FrontierAiSection from './components/FrontierAiSection'
@@ -31,32 +30,21 @@ import { factorTypesOfSource, getFactorTypeColor } from './lib/factorTypes'
 import { fetchLiveIndexSnapshot, fetchLiveMarketBreadth, fetchLiveStockQuotes } from './lib/realtimeQuotes'
 import { fetchLiveJevRegime, REGIME_STRATEGIES, computeDynamicWeights } from './lib/jevRegimeEngine'
 import { fetchTradesFromCloud, insertTradeToCloud } from './lib/supabaseTrades'
-// 23 策略净值曲线文件映射（运行时按需从 web_data/ 并行拉取，显著瘦身主 JS 包）
+// 核心精选策略净值曲线文件映射（已精简 12 个负夏普/低效策略，运行时按需从 web_data/ 并行拉取）
 const STRATEGY_CURVE_FILES = {
-  world_model: 'world_model_curves.json',
-  adaptive: 'macro_cycles_curves.json',
+  global_all_weather: 'global_all_weather_curves.json',
+  multi_ma_trend: 'multi_ma_trend_curves.json',
   diffusion: 'diffusion_curves.json',
-  gnn: 'gnn_curves.json',
-  ofi: 'microstructure_ofi_curves.json',
-  causal: 'causal_event_curves.json',
-  marl: 'multi_agent_rl_curves.json',
-  dd_ctrl: 'drawdown_control_curves.json',
+  global_top2_mom: 'global_top2_mom_curves.json',
+  monthly_ma60: 'monthly_ma60_curves.json',
   dgt_grid: 'dgt_grid_curves.json',
-  tradegrad: 'tradegrad_cpro_curves.json',
-  tsfm_agent: 'tsfm_agent_curves.json',
   conformal_kelly: 'conformal_kelly_curves.json',
+  gnn: 'gnn_curves.json',
   etf_rotation: 'etf_rotation_curves.json',
   trendfolios: 'trendfolios_curves.json',
   lrev: 'lrev_reversion_curves.json',
-  cvar_tail: 'cvar_tail_curves.json',
-  quantevolve: 'quantevolve_curves.json',
-  jump_regime: 'jump_regime_curves.json',
   dual_mom: 'dual_mom_curves.json',
-  vol_burst: 'vol_burst_curves.json',
-  global_all_weather: 'global_all_weather_curves.json',
-  global_top2_mom: 'global_top2_mom_curves.json',
-  multi_ma_trend: 'multi_ma_trend_curves.json',
-  monthly_ma60: 'monthly_ma60_curves.json',
+  quantevolve: 'quantevolve_curves.json',
   jev_meta: 'jev_meta_curves.json',
 }
 
@@ -684,7 +672,7 @@ function App() {
   const initialBtDateSetRef = useRef(false)
   const [btDateOpen, setBtDateOpen] = useState(false)    // 回测日期选择器是否展开
   const [activeCycleKey, setActiveCycleKey] = useState('all')
-  const [selectedStrategyModel, setSelectedStrategyModel] = useState('world_model') // 'world_model' | 'adaptive'
+  const [selectedStrategyModel, setSelectedStrategyModel] = useState('global_all_weather')
   const [jevLive, setJevLive] = useState(null)
   const [activeRegime, setActiveRegime] = useState('bear_rescue')
   const [tradeRefreshTick, setTradeRefreshTick] = useState(0)
@@ -1559,40 +1547,6 @@ function App() {
                 <div style={{ display: 'inline-flex', padding: 3, background: 'hsla(var(--border)/0.5)', borderRadius: 8, flexWrap: 'wrap', gap: 4 }}>
                   <button
                     type="button"
-                    onClick={() => setSelectedStrategyModel('world_model')}
-                    style={{
-                      border: 'none',
-                      cursor: 'pointer',
-                      padding: '5px 11px',
-                      borderRadius: 6,
-                      fontSize: '0.8rem',
-                      fontWeight: selectedStrategyModel === 'world_model' ? 600 : 400,
-                      background: selectedStrategyModel === 'world_model' ? 'hsl(var(--primary))' : 'transparent',
-                      color: selectedStrategyModel === 'world_model' ? '#fff' : 'hsl(var(--muted))',
-                      transition: 'all 0.15s ease'
-                    }}
-                  >
-                    🌐 世界模型
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedStrategyModel('adaptive')}
-                    style={{
-                      border: 'none',
-                      cursor: 'pointer',
-                      padding: '5px 11px',
-                      borderRadius: 6,
-                      fontSize: '0.8rem',
-                      fontWeight: selectedStrategyModel === 'adaptive' ? 600 : 400,
-                      background: selectedStrategyModel === 'adaptive' ? 'hsl(var(--primary))' : 'transparent',
-                      color: selectedStrategyModel === 'adaptive' ? '#fff' : 'hsl(var(--muted))',
-                      transition: 'all 0.15s ease'
-                    }}
-                  >
-                    🏛️ 自适应稳健
-                  </button>
-                  <button
-                    type="button"
                     onClick={() => setSelectedStrategyModel('diffusion')}
                     style={{
                       border: 'none',
@@ -1627,74 +1581,6 @@ function App() {
                   </button>
                   <button
                     type="button"
-                    onClick={() => setSelectedStrategyModel('ofi')}
-                    style={{
-                      border: 'none',
-                      cursor: 'pointer',
-                      padding: '5px 11px',
-                      borderRadius: 6,
-                      fontSize: '0.8rem',
-                      fontWeight: selectedStrategyModel === 'ofi' ? 600 : 400,
-                      background: selectedStrategyModel === 'ofi' ? 'hsl(var(--primary))' : 'transparent',
-                      color: selectedStrategyModel === 'ofi' ? '#fff' : 'hsl(var(--muted))',
-                      transition: 'all 0.15s ease'
-                    }}
-                  >
-                    ⚔️ 盘口订单流
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedStrategyModel('causal')}
-                    style={{
-                      border: 'none',
-                      cursor: 'pointer',
-                      padding: '5px 11px',
-                      borderRadius: 6,
-                      fontSize: '0.8rem',
-                      fontWeight: selectedStrategyModel === 'causal' ? 600 : 400,
-                      background: selectedStrategyModel === 'causal' ? 'hsl(var(--primary))' : 'transparent',
-                      color: selectedStrategyModel === 'causal' ? '#fff' : 'hsl(var(--muted))',
-                      transition: 'all 0.15s ease'
-                    }}
-                  >
-                    🧠 因果事件
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedStrategyModel('marl')}
-                    style={{
-                      border: 'none',
-                      cursor: 'pointer',
-                      padding: '5px 11px',
-                      borderRadius: 6,
-                      fontSize: '0.8rem',
-                      fontWeight: selectedStrategyModel === 'marl' ? 600 : 400,
-                      background: selectedStrategyModel === 'marl' ? 'hsl(var(--primary))' : 'transparent',
-                      color: selectedStrategyModel === 'marl' ? '#fff' : 'hsl(var(--muted))',
-                      transition: 'all 0.15s ease'
-                    }}
-                  >
-                    ♟️ 博弈 RL
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedStrategyModel('dd_ctrl')}
-                    style={{
-                      border: 'none',
-                      cursor: 'pointer',
-                      padding: '5px 11px',
-                      borderRadius: 6,
-                      fontSize: '0.8rem',
-                      fontWeight: selectedStrategyModel === 'dd_ctrl' ? 600 : 400,
-                      background: selectedStrategyModel === 'dd_ctrl' ? '#0d9488' : 'transparent',
-                      color: selectedStrategyModel === 'dd_ctrl' ? '#fff' : 'hsl(var(--muted))',
-                      transition: 'all 0.15s ease'
-                    }}
-                  >
-                    🎯 回撤调制 (实盘级)
-                  </button>
-                  <button
-                    type="button"
                     onClick={() => setSelectedStrategyModel('dgt_grid')}
                     style={{
                       border: 'none',
@@ -1709,40 +1595,6 @@ function App() {
                     }}
                   >
                     🔄 DGT动态网格 (实盘级)
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedStrategyModel('tradegrad')}
-                    style={{
-                      border: 'none',
-                      cursor: 'pointer',
-                      padding: '5px 11px',
-                      borderRadius: 6,
-                      fontSize: '0.8rem',
-                      fontWeight: selectedStrategyModel === 'tradegrad' ? 600 : 400,
-                      background: selectedStrategyModel === 'tradegrad' ? '#9333ea' : 'transparent',
-                      color: selectedStrategyModel === 'tradegrad' ? '#fff' : 'hsl(var(--muted))',
-                      transition: 'all 0.15s ease'
-                    }}
-                  >
-                    🧬 TradeGrad进化 (实盘级)
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedStrategyModel('tsfm_agent')}
-                    style={{
-                      border: 'none',
-                      cursor: 'pointer',
-                      padding: '5px 11px',
-                      borderRadius: 6,
-                      fontSize: '0.8rem',
-                      fontWeight: selectedStrategyModel === 'tsfm_agent' ? 600 : 400,
-                      background: selectedStrategyModel === 'tsfm_agent' ? '#2563eb' : 'transparent',
-                      color: selectedStrategyModel === 'tsfm_agent' ? '#fff' : 'hsl(var(--muted))',
-                      transition: 'all 0.15s ease'
-                    }}
-                  >
-                    🤖 TSFM+多智能体 (实盘级)
                   </button>
                   <button
                     type="button"
@@ -1814,23 +1666,6 @@ function App() {
                   </button>
                   <button
                     type="button"
-                    onClick={() => setSelectedStrategyModel('cvar_tail')}
-                    style={{
-                      border: 'none',
-                      cursor: 'pointer',
-                      padding: '5px 11px',
-                      borderRadius: 6,
-                      fontSize: '0.8rem',
-                      fontWeight: selectedStrategyModel === 'cvar_tail' ? 600 : 400,
-                      background: selectedStrategyModel === 'cvar_tail' ? '#dc2626' : 'transparent',
-                      color: selectedStrategyModel === 'cvar_tail' ? '#fff' : 'hsl(var(--muted))',
-                      transition: 'all 0.15s ease'
-                    }}
-                  >
-                    📉 CVaR尾部风控 (实盘级)
-                  </button>
-                  <button
-                    type="button"
                     onClick={() => setSelectedStrategyModel('quantevolve')}
                     style={{
                       border: 'none',
@@ -1848,23 +1683,6 @@ function App() {
                   </button>
                   <button
                     type="button"
-                    onClick={() => setSelectedStrategyModel('jump_regime')}
-                    style={{
-                      border: 'none',
-                      cursor: 'pointer',
-                      padding: '5px 11px',
-                      borderRadius: 6,
-                      fontSize: '0.8rem',
-                      fontWeight: selectedStrategyModel === 'jump_regime' ? 600 : 400,
-                      background: selectedStrategyModel === 'jump_regime' ? '#e11d48' : 'transparent',
-                      color: selectedStrategyModel === 'jump_regime' ? '#fff' : 'hsl(var(--muted))',
-                      transition: 'all 0.15s ease'
-                    }}
-                  >
-                    ⚡ JumpModel强攻 (实盘级)
-                  </button>
-                  <button
-                    type="button"
                     onClick={() => setSelectedStrategyModel('dual_mom')}
                     style={{
                       border: 'none',
@@ -1879,23 +1697,6 @@ function App() {
                     }}
                   >
                     🔥 DualMom双动量 (实盘级)
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedStrategyModel('vol_burst')}
-                    style={{
-                      border: 'none',
-                      cursor: 'pointer',
-                      padding: '5px 11px',
-                      borderRadius: 6,
-                      fontSize: '0.8rem',
-                      fontWeight: selectedStrategyModel === 'vol_burst' ? 600 : 400,
-                      background: selectedStrategyModel === 'vol_burst' ? '#db2777' : 'transparent',
-                      color: selectedStrategyModel === 'vol_burst' ? '#fff' : 'hsl(var(--muted))',
-                      transition: 'all 0.15s ease'
-                    }}
-                  >
-                    💥 量价脉冲突破 (实盘级)
                   </button>
                   <button
                     type="button"
@@ -1984,26 +1785,15 @@ function App() {
                   </button>
                 </div>
                 <span className="chip" style={{ color: '#2563eb', borderColor: 'rgba(37,99,235,0.3)', background: 'rgba(37,99,235,0.06)', fontSize: '0.78rem' }}>
-                  {selectedStrategyModel === 'world_model' ? '500次平行宇宙推演 · RSSM潜空间动力学 · 严格-4%止损'
-                    : selectedStrategyModel === 'adaptive' ? '宏观周期状态机风控 · 破位MA60刚性避险 · 稳健穿越牛熊'
-                    : selectedStrategyModel === 'diffusion' ? '50步DDPM极限反事实压力测试 · 反脆弱抗极端踩踏 · 优质防御韧性标的'
+                  {selectedStrategyModel === 'diffusion' ? '50步DDPM极限反事实压力测试 · 反脆弱抗极端踩踏 · 优质防御韧性标的'
                     : selectedStrategyModel === 'gnn' ? '产业链拓扑图卷积 · 归一化拉普拉斯多跳传导 · 捕捉未充分定价溢出Alpha'
-                    : selectedStrategyModel === 'ofi' ? 'Level-2 逐笔委托买卖订单失衡 (OFI) · 筹码峰突破 · 主力大单吸筹博弈'
-                    : selectedStrategyModel === 'causal' ? '大模型结构因果推断网络 · 政策与突发利好因果图传导 · 前瞻事件驱动脉冲'
-                    : selectedStrategyModel === 'marl' ? '多智能体沙盘博弈 · 纳什均衡最优反应 · 反向收割散户非理性恐慌踩踏'
-                    : selectedStrategyModel === 'dd_ctrl' ? 'arXiv:2609.23272 严格因果零未来函数 · 纯510300 ETF+逆回购 · 12%回撤预算动态缩放仓位'
                     : selectedStrategyModel === 'dgt_grid' ? 'arXiv:2506.11921 严格因果零未来函数 · 动态移位网格+熊市下界风控 · 最大回撤仅-4.73%'
-                    : selectedStrategyModel === 'tradegrad' ? 'arXiv:2610.03128 跨期稳健目标(CPRO) · 淘汰熊市脆弱规则 · 严格零未来函数纯ETF+逆回购'
-                    : selectedStrategyModel === 'tsfm_agent' ? 'Chronos/TimesFM 分位数概率预测 + TradingAgents 风控一票否决 · 严格零未来函数'
                     : selectedStrategyModel === 'conformal_kelly' ? 'arXiv:2608.03168 保形预测区间宽度动态缩放分数凯利仓位 · 严格零未来函数'
                     : selectedStrategyModel === 'etf_rotation' ? '沪深300(510300)+创业板(159915)+红利(510880)+黄金(518880)+逆回购 20日动量轮动 · 严格零未来函数'
                     : selectedStrategyModel === 'trendfolios' ? 'TrendFolios (2025): 多资产趋势动量 × 波动率倒数风险平价 · 严格零未来函数'
                     : selectedStrategyModel === 'lrev' ? 'LREV 滞后相对波动率过滤 + 纯多头 RSI 均值回归 · 拒绝接飞刀 · 严格零未来函数'
-                    : selectedStrategyModel === 'cvar_tail' ? 'arXiv:2607 CVaR 双层尾部防护：突发跳空减半 + 均线破位切黄金/逆回购 · 严格零未来函数'
                     : selectedStrategyModel === 'quantevolve' ? 'QuantEvolve (2025): 创业板+沪深300 10日突破 + 6%移动止盈 · 严格零未来函数'
-                    : selectedStrategyModel === 'jump_regime' ? 'JumpModel (2025): 跳跃状态持久化过滤 · 确认主升强攻创业板，走弱切黄金/逆回购 · 严格零未来函数'
                     : selectedStrategyModel === 'dual_mom' ? 'DualMomentum (2026): 四大ETF相对强弱×绝对动量双过滤 + 换手滞后保护 · 严格零未来函数'
-                    : selectedStrategyModel === 'vol_burst' ? 'IntradayBurst (2026): 放量脉冲需求失衡突破 + 10日线紧止损 · 严格零未来函数'
                     : selectedStrategyModel === 'global_all_weather' ? '全球全天候平价 (实盘级): 红利+黄金+纳指513100+标普513500+逆回购 波动率缩放 · 卡玛1.11 / 夏普0.91 · 严格零未来函数'
                     : selectedStrategyModel === 'global_top2_mom' ? '全球Top2动量 (实盘级): 中美宽基+红利+黄金 6只ETF每周选最强2只 · 实盘+461.74% · 严格零未来函数'
                     : selectedStrategyModel === 'multi_ma_trend' ? '多周期连续趋势 (实盘级): 红利/黄金/纳指/标普 MA20/60/120 连续打分+波动率缩放 · 实盘+196.5% / 夏普0.98'
@@ -2043,13 +1833,13 @@ function App() {
                   })}
                 </div>
                 <span style={{ fontSize: '0.76rem', color: 'hsl(var(--muted))', marginLeft: 6 }}>
-                  (已更新至最近收盘 · {strategyDataMap.world_model?.all?.end || '最新'})
+                  (已更新至最近收盘 · {strategyDataMap.global_all_weather?.all?.end || '最新'})
                 </span>
               </div>
 
               {/* 周期核心指标条 */}
               {(() => {
-                const currentDataStore = strategyDataMap[selectedStrategyModel] || strategyDataMap.world_model || {}
+                const currentDataStore = strategyDataMap[selectedStrategyModel] || strategyDataMap.global_all_weather || {}
                 const info = currentDataStore[activeCycleKey] || currentDataStore['all']
                 const activeCurve = info?.curve || []
 
@@ -2097,30 +1887,19 @@ function App() {
                     {/* 全策略核心风控与性价比指标排行榜 (卡玛比率/年化/回撤/夏普/胜率) */}
                     {(() => {
                       const STRAT_META = [
-                        { id: 'adaptive', label: '🏛️ 自适应稳健' },
-                        { id: 'world_model', label: '🌐 世界模型' },
+                        { id: 'global_all_weather', label: '🌐 全球全天候平价 (实盘级)' },
+                        { id: 'multi_ma_trend', label: '🧭 多周期连续趋势 (实盘级)' },
                         { id: 'diffusion', label: '🌊 时序扩散' },
-                        { id: 'gnn', label: '🕸️ 拓扑 GNN' },
-                        { id: 'ofi', label: '⚔️ 盘口订单流' },
-                        { id: 'causal', label: '🧠 因果事件' },
-                        { id: 'marl', label: '♟️ 博弈 RL' },
-                        { id: 'dd_ctrl', label: '🎯 回撤调制 (arXiv:2609)' },
+                        { id: 'global_top2_mom', label: '🚀 全球Top2动量 (实盘级)' },
+                        { id: 'monthly_ma60', label: '📆 月频低换手MA60 (实盘级)' },
                         { id: 'dgt_grid', label: '🔄 DGT动态网格 (arXiv:2506)' },
-                        { id: 'tradegrad', label: '🧬 TradeGrad进化 (arXiv:2610)' },
-                        { id: 'tsfm_agent', label: '🤖 TSFM+多智能体 (2026)' },
                         { id: 'conformal_kelly', label: '📐 保形凯利 (arXiv:2608)' },
+                        { id: 'gnn', label: '🕸️ 拓扑 GNN' },
                         { id: 'etf_rotation', label: '🔁 多资产ETF轮动 (实盘级)' },
                         { id: 'trendfolios', label: '⚖️ TrendFolios平价 (2025)' },
                         { id: 'lrev', label: '🛡️ LREV均值回归 (2026)' },
-                        { id: 'cvar_tail', label: '📉 CVaR尾部风控 (2026)' },
-                        { id: 'quantevolve', label: '🧬 QuantEvolve突破 (2025)' },
-                        { id: 'jump_regime', label: '⚡ JumpModel强攻 (2025)' },
                         { id: 'dual_mom', label: '🔥 DualMom双动量 (2026)' },
-                        { id: 'vol_burst', label: '💥 量价脉冲突破 (2026)' },
-                        { id: 'global_all_weather', label: '🌐 全球全天候平价 (实盘级)' },
-                        { id: 'global_top2_mom', label: '🚀 全球Top2动量 (实盘级)' },
-                        { id: 'multi_ma_trend', label: '🧭 多周期连续趋势 (实盘级)' },
-                        { id: 'monthly_ma60', label: '📆 月频低换手MA60 (实盘级)' },
+                        { id: 'quantevolve', label: '🧬 QuantEvolve突破 (2025)' },
                         { id: 'jev_meta', label: '⚡ Jev 综合' },
                       ]
                       const baseRows = STRAT_META.map((m) => {
