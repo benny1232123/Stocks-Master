@@ -629,16 +629,22 @@ const IS_DEMO_MODE = import.meta.env.VITE_DEMO_MODE === 'true'
 function App() {
   const [activeView, setActiveView] = useState(IS_DEMO_MODE ? 'backtest' : 'trades')
   const [strategyDataMap, setStrategyDataMap] = useState({})
+  const [evolvedCandidates, setEvolvedCandidates] = useState([])
   useEffect(() => {
     let alive = true
-    Promise.all(
-      Object.entries(STRATEGY_CURVE_FILES).map(([id, file]) =>
-        fetch(`web_data/${file}`)
-          .then((r) => (r.ok ? r.json() : null))
-          .then((json) => [id, json])
-          .catch(() => [id, null])
-      )
-    ).then((entries) => {
+    Promise.all([
+      Promise.all(
+        Object.entries(STRATEGY_CURVE_FILES).map(([id, file]) =>
+          fetch(`web_data/${file}`)
+            .then((r) => (r.ok ? r.json() : null))
+            .then((json) => [id, json])
+            .catch(() => [id, null])
+        )
+      ),
+      fetch('web_data/auto_evolved_candidates.json')
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null),
+    ]).then(([entries, evolvedJson]) => {
       if (!alive) return
       const next = {}
       for (const [id, json] of entries) {
@@ -646,6 +652,9 @@ function App() {
       }
       if (next.adaptive) next.cash_defense = next.adaptive
       setStrategyDataMap(next)
+      if (evolvedJson && Array.isArray(evolvedJson.candidates)) {
+        setEvolvedCandidates(evolvedJson.candidates)
+      }
     })
     return () => { alive = false }
   }, [])
@@ -2113,7 +2122,7 @@ function App() {
                         { id: 'monthly_ma60', label: '📆 月频低换手MA60 (实盘级)' },
                         { id: 'jev_meta', label: '⚡ Jev 综合' },
                       ]
-                      const rows = STRAT_META.map((m) => {
+                      const baseRows = STRAT_META.map((m) => {
                         const store = strategyDataMap[m.id]
                         const d = store?.[activeCycleKey] || store?.['all']
                         if (!d) return null
@@ -2125,6 +2134,7 @@ function App() {
                         const maxDd = Number(d.max_drawdown || 0)
                         const calmar = Math.abs(maxDd) > 0.05 ? +(cagr / Math.abs(maxDd)).toFixed(2) : (cagr > 0 ? 9.99 : 0)
                         return {
+                          isCandidate: false,
                           id: m.id,
                           label: m.label,
                           totalRet,
@@ -2134,7 +2144,24 @@ function App() {
                           sharpe: Number(d.sharpe || 0),
                           winRate: Number(d.win_rate || 50),
                         }
-                      }).filter(Boolean).sort((a, b) => b.calmar - a.calmar)
+                      }).filter(Boolean)
+                      const evoRows = activeCycleKey === 'all'
+                        ? evolvedCandidates.map((c, idx) => ({
+                            isCandidate: true,
+                            id: `evolve_${idx}`,
+                            label: c.name,
+                            totalRet: Number(c.full?.ret || 0),
+                            cagr: Number(c.full?.cagr || 0),
+                            maxDd: Number(c.full?.max_dd || 0),
+                            calmar: Number(c.full?.calmar || 0),
+                            sharpe: Number(c.full?.sharpe || 0),
+                            winRate: Number(c.full?.win_rate || 50),
+                            dsrProb: c.dsr?.dsr_prob,
+                            oosRet: c.oos?.ret,
+                            oosSharpe: c.oos?.sharpe,
+                          }))
+                        : []
+                      const rows = [...baseRows, ...evoRows].sort((a, b) => b.calmar - a.calmar)
 
                       return (
                         <div style={{ marginTop: 18, padding: '14px 16px', borderRadius: 10, background: 'hsla(var(--muted)/0.04)', border: '1px solid hsla(var(--border)/0.6)' }}>
@@ -2162,21 +2189,38 @@ function App() {
                               </thead>
                               <tbody>
                                 {rows.map((r, idx) => {
-                                  const isSel = selectedStrategyModel === r.id
+                                  const isSel = !r.isCandidate && selectedStrategyModel === r.id
                                   const profitPer10k = Math.round(10000 * (r.totalRet / 100))
                                   return (
                                     <tr
                                       key={r.id}
-                                      onClick={() => setSelectedStrategyModel(r.id)}
+                                      title={r.isCandidate ? `自进化候选（未晋升实盘）· OOS(2023~今) +${r.oosRet}% (Sh ${r.oosSharpe}) · DSR ${r.dsrProb}% · 点击查看详情` : undefined}
+                                      onClick={() => {
+                                        if (r.isCandidate) {
+                                          document.getElementById('auto-evolve-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                                        } else {
+                                          setSelectedStrategyModel(r.id)
+                                        }
+                                      }}
                                       style={{
                                         cursor: 'pointer',
-                                        borderBottom: '1px solid hsla(var(--border)/0.35)',
-                                        background: isSel ? 'hsla(var(--primary)/0.09)' : 'transparent',
+                                        borderBottom: r.isCandidate ? '1px dashed rgba(147, 51, 234, 0.35)' : '1px solid hsla(var(--border)/0.35)',
+                                        background: r.isCandidate ? 'rgba(147, 51, 234, 0.045)' : (isSel ? 'hsla(var(--primary)/0.09)' : 'transparent'),
                                         fontWeight: isSel ? 600 : 400,
                                       }}
                                     >
                                       <td style={{ padding: '7px 8px' }}>
                                         <span style={{ color: 'hsl(var(--muted))', marginRight: 6 }}>#{idx + 1}</span>
+                                        {r.isCandidate && (
+                                          <span style={{
+                                            display: 'inline-block', marginRight: 6, padding: '1px 5px', borderRadius: 4,
+                                            fontSize: '0.66rem', fontWeight: 700,
+                                            background: 'rgba(147, 51, 234, 0.12)', color: '#7e22ce',
+                                            border: '1px dashed rgba(147, 51, 234, 0.45)',
+                                          }}>
+                                            🧬 候选
+                                          </span>
+                                        )}
                                         {r.label}
                                       </td>
                                       <td style={{ padding: '7px 8px', fontWeight: 700, color: r.calmar >= 1 ? '#059669' : '#d97706' }}>{r.calmar}</td>

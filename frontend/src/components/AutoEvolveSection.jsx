@@ -18,7 +18,7 @@ export default function AutoEvolveSection() {
   }
 
   return (
-    <div style={{ marginTop: 16 }}>
+    <div id="auto-evolve-section" style={{ marginTop: 16 }}>
       <SectionCard
         title="🧬 每日策略自进化候选池 (Purged 5-Fold · DSR · CSCV-PBO)"
         subtitle={`${data.method} · 仅供纸盘观察与人工评估晋升，不会自动覆盖实盘冠军策略`}
