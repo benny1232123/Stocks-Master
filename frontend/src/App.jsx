@@ -684,7 +684,7 @@ function App() {
       if (!alive || !res) return
       setJevLive(res)
       setActiveRegime(res.regimeId)
-      if (res.regimeObj?.primaryModel) {
+      if (res.regimeObj?.primaryModel && STRATEGY_CURVE_FILES[res.regimeObj.primaryModel]) {
         setSelectedStrategyModel(res.regimeObj.primaryModel)
       }
     }).catch(() => {})
