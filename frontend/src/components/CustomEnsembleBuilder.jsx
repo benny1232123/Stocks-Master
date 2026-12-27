@@ -17,8 +17,10 @@ const POOL = [
 
 const ADAPTIVE_RULES = [
   { id: 'jev_weights', label: '🧭 JEV 平滑加权', desc: '按四时期 Softmax 概率连续混合权重' },
+  { id: 'jev_invvol', label: '🧬 JEV × 低波双保险', desc: 'JEV 宏观偏好 × 波动率倒数，兼顾收益与回撤' },
   { id: 'jev_top1', label: '🎯 JEV 主导单策略', desc: '仅持有当前概率混合权重最高策略' },
   { id: 'inv_vol', label: '⚖️ 波动率倒数', desc: '谁最近更稳，自动分配更高权重' },
+  { id: 'dd_defense', label: '🛡️ 回撤防守切换', desc: '回撤越浅权重越高，深跌自动降权' },
   { id: 'adaptive_score', label: '🧠 动量综合自适应', desc: '动量 ÷ 波动 × 回撤惩罚 (Softmax)' },
   { id: 'momentum_top1', label: '🥇 Top-1 胜者通吃', desc: '仅持有过去风险调整收益最强策略' },
 ]
@@ -137,6 +139,32 @@ function computeAdaptiveWeights(rule, active, retMatrix, navMatrix, idxEnd, look
     return { mom, vol, dd, score }
   })
 
+  if (rule === 'jev_invvol') {
+    const { rawW } = classifySmoothJevAtIndex(bench, idxEnd, ma20Steps, ma60Steps)
+    const start = Math.max(0, idxEnd - lookback)
+    const n = Math.max(1, idxEnd - start)
+    const raw = active.map((p, j) => {
+      let sum = 0
+      let sumSq = 0
+      for (let t = start; t < idxEnd; t++) {
+        const r = retMatrix[t][j]
+        sum += r
+        sumSq += r * r
+      }
+      const mean = sum / n
+      const vol = Math.sqrt(Math.max(0, sumSq / n - mean * mean)) + 1e-4
+      return Math.max(0, rawW[p.jevKey] || 0) / vol
+    })
+    const total = raw.reduce((a, b) => a + b, 0)
+    return total > 0 ? raw.map((x) => x / total) : active.map(() => 1 / Math.max(1, m))
+  }
+
+  if (rule === 'dd_defense') {
+    const inv = stats.map((s) => 1 / (1 + s.dd * 12))
+    const total = inv.reduce((a, b) => a + b, 0)
+    return inv.map((x) => x / total)
+  }
+
   if (rule === 'inv_vol') {
     const inv = stats.map((s) => 1 / s.vol)
     const total = inv.reduce((a, b) => a + b, 0)
@@ -162,29 +190,13 @@ function computeAdaptiveWeights(rule, active, retMatrix, navMatrix, idxEnd, look
 }
 
 export default function CustomEnsembleBuilder({ strategyDataMap }) {
-  const [enabledIds, setEnabledIds] = useState({
-    global_all_weather: true,
-    multi_ma_trend: true,
-    diffusion: true,
-    global_top2_mom: true,
-    monthly_ma60: true,
-  })
-  const [rule, setRule] = useState('jev_weights')
+  const [rule, setRule] = useState('jev_invvol')
   const [lookback, setLookback] = useState(20)
   const [rebalFreq, setRebalFreq] = useState(7) // 默认月度 (~7步)，更平滑低换手
   const [feeBps, setFeeBps] = useState(5)
 
-  const toggleStrategy = (id) => {
-    setEnabledIds((prev) => {
-      const next = { ...prev, [id]: !prev[id] }
-      const count = Object.values(next).filter(Boolean).length
-      if (count < 2) return prev
-      return next
-    })
-  }
-
   const result = useMemo(() => {
-    const active = POOL.filter((p) => enabledIds[p.id] && strategyDataMap?.[p.id]?.all?.curve?.length > 10)
+    const active = POOL.filter((p) => strategyDataMap?.[p.id]?.all?.curve?.length > 10)
     if (active.length === 0) return null
 
     const maps = active.map((p) => {
@@ -303,7 +315,7 @@ export default function CustomEnsembleBuilder({ strategyDataMap }) {
       switchCount,
       avgTurnover: Math.round((turnoverSum / years) * 100),
     }
-  }, [enabledIds, rule, lookback, rebalFreq, feeBps, strategyDataMap])
+  }, [rule, lookback, rebalFreq, feeBps, strategyDataMap])
 
   const W = 760
   const H = 196
@@ -424,26 +436,9 @@ export default function CustomEnsembleBuilder({ strategyDataMap }) {
           </label>
         </div>
 
-        {/* Strategy Pool Checkboxes */}
-        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 12 }}>
-          {POOL.map((p) => {
-            const on = !!enabledIds[p.id]
-            return (
-              <button
-                key={p.id}
-                type="button"
-                onClick={() => toggleStrategy(p.id)}
-                style={{
-                  padding: '4px 10px', borderRadius: 999, fontSize: 11.5, fontWeight: on ? 600 : 400, cursor: 'pointer',
-                  border: on ? `1px solid ${p.color}` : '1px solid hsla(var(--border)/0.65)',
-                  background: on ? `${p.color}14` : 'transparent',
-                  color: on ? p.color : 'hsl(var(--muted))',
-                }}
-              >
-                {on ? '✓ ' : '+ '}{p.label}
-              </button>
-            )
-          })}
+        {/* Auto full-pool note */}
+        <div style={{ fontSize: 11.5, color: 'hsl(var(--muted))', marginBottom: 10 }}>
+          自动评分范围：全部 <strong>{result ? result.active.length : POOL.length}</strong> 个可用策略（无需手动筛选范围，由上方切换规则实时打分分配）
         </div>
 
         {result && (
