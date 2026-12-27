@@ -1,15 +1,16 @@
 import React, { useMemo, useState } from 'react'
 import { SectionCard } from './cards'
+import { REGIME_STRATEGIES, computeDynamicWeights } from '../lib/jevRegimeEngine'
 
 const POOL = [
-  { id: 'global_all_weather', label: '🌐 全球全天候平价', short: '全天候', color: '#0d9488' },
-  { id: 'multi_ma_trend', label: '🧭 多周期连续趋势', short: '多周期', color: '#0284c7' },
-  { id: 'diffusion', label: '🌊 时序扩散', short: '扩散', color: '#d97706' },
-  { id: 'global_top2_mom', label: '🚀 全球Top2动量', short: 'Top2', color: '#7c2d12' },
-  { id: 'monthly_ma60', label: '📆 月频MA60', short: '月MA60', color: '#15803d' },
-  { id: 'gnn', label: '🕸️ 拓扑 GNN', short: 'GNN', color: '#2563eb' },
-  { id: 'dgt_grid', label: '🔄 DGT动态网格', short: 'DGT', color: '#6366f1' },
-  { id: 'lrev', label: '🛡️ LREV均值回归', short: 'LREV', color: '#4f46e5' },
+  { id: 'global_all_weather', jevKey: 'global_all_weather', label: '🌐 全球全天候平价', short: '全天候', color: '#0d9488' },
+  { id: 'multi_ma_trend', jevKey: 'multi_ma_trend', label: '🧭 多周期连续趋势', short: '多周期', color: '#0284c7' },
+  { id: 'diffusion', jevKey: 'diffusion_stress', label: '🌊 时序扩散', short: '扩散', color: '#d97706' },
+  { id: 'global_top2_mom', jevKey: 'global_top2_mom', label: '🚀 全球Top2动量', short: 'Top2', color: '#7c2d12' },
+  { id: 'monthly_ma60', jevKey: 'monthly_ma60', label: '📆 月频MA60', short: '月MA60', color: '#15803d' },
+  { id: 'gnn', jevKey: 'supply_chain_gnn', label: '🕸️ 拓扑 GNN', short: 'GNN', color: '#2563eb' },
+  { id: 'dgt_grid', jevKey: 'dgt_grid', label: '🔄 DGT动态网格', short: 'DGT', color: '#6366f1' },
+  { id: 'lrev', jevKey: 'lrev_reversion', label: '🛡️ LREV均值回归', short: 'LREV', color: '#4f46e5' },
 ]
 
 const PRESETS = [
@@ -32,10 +33,11 @@ const PRESETS = [
 ]
 
 const ADAPTIVE_RULES = [
-  { id: 'adaptive_score', label: '🧠 综合自适应', desc: '动量 ÷ 波动 × 回撤惩罚 (Softmax)' },
-  { id: 'momentum_top1', label: '🥇 Top-1 胜者通吃', desc: '仅持有过去风险调整收益最强策略' },
-  { id: 'momentum_top2', label: '🥈 Top-2 双核轮动', desc: '等权持有得分最高的 2 个策略' },
+  { id: 'jev_weights', label: '🧭 JEV 决策加权切换', desc: '严格按顶部 JEV 四时期动态权重持仓' },
+  { id: 'jev_top1', label: '🎯 JEV 冠军单策略', desc: '每天仅持有当前 JEV 权重最高策略' },
   { id: 'inv_vol', label: '⚖️ 波动率倒数', desc: '谁最近更稳，自动分配更高权重' },
+  { id: 'adaptive_score', label: '🧠 动量综合自适应', desc: '动量 ÷ 波动 × 回撤惩罚 (Softmax)' },
+  { id: 'momentum_top1', label: '🥇 Top-1 胜者通吃', desc: '仅持有过去风险调整收益最强策略' },
 ]
 
 const LOOKBACK_OPTS = [
@@ -80,13 +82,66 @@ function calcStats(navArr, stepRets, annFactor) {
   }
 }
 
-function computeAdaptiveWeights(rule, activeIds, retMatrix, navMatrix, idxEnd, lookback) {
-  const m = activeIds.length
+function classifyJevAtIndex(bench, idxEnd, ma20Steps, ma60Steps) {
+  const i = Math.max(0, Math.min(bench.length - 1, idxEnd))
+  const price = bench[i]
+  const s20 = Math.max(0, i - ma20Steps + 1)
+  const s60 = Math.max(0, i - ma60Steps + 1)
+  let sum20 = 0
+  for (let t = s20; t <= i; t++) sum20 += bench[t]
+  const ma20 = sum20 / (i - s20 + 1)
+  let sum60 = 0
+  for (let t = s60; t <= i; t++) sum60 += bench[t]
+  const ma60 = sum60 / (i - s60 + 1)
+  const prev20 = bench[Math.max(0, i - ma20Steps)] || price
+  const chg20 = prev20 > 0 ? (price - prev20) / prev20 : 0
+  const prev1 = bench[Math.max(0, i - 1)] || price
+  const stepChg = prev1 > 0 ? (price - prev1) / prev1 : 0
+
+  const rets = []
+  for (let t = Math.max(1, i - ma20Steps + 1); t <= i; t++) {
+    rets.push(bench[t - 1] > 0 ? bench[t] / bench[t - 1] - 1 : 0)
+  }
+  const meanR = rets.length ? rets.reduce((a, b) => a + b, 0) / rets.length : 0
+  const vol20 = rets.length ? Math.sqrt(rets.reduce((s, r) => s + (r - meanR) ** 2, 0) / rets.length) : 0.015
+
+  let regimeId = 'range_grind'
+  if (price < ma20 && price < ma60) {
+    regimeId = 'bear_rescue'
+  } else if (price >= ma20 && price >= ma60) {
+    if (chg20 > 0.06 || stepChg > 0.025) {
+      regimeId = 'mania_catalyst'
+    } else {
+      regimeId = 'bull_trend'
+    }
+  }
+  const distMa20 = ma20 > 0 ? (price - ma20) / ma20 : 0
+  const rawW = computeDynamicWeights(regimeId, distMa20, vol20)
+  return { regimeId, rawW }
+}
+
+function computeAdaptiveWeights(rule, active, retMatrix, navMatrix, idxEnd, lookback, bench, ma20Steps, ma60Steps) {
+  const m = active.length
+  if (rule === 'jev_weights' || rule === 'jev_top1') {
+    const { rawW } = classifyJevAtIndex(bench, idxEnd, ma20Steps, ma60Steps)
+    const vals = active.map((p) => Math.max(0, rawW[p.jevKey] || 0))
+    const total = vals.reduce((a, b) => a + b, 0)
+    if (total <= 0) return active.map(() => 1 / Math.max(1, m))
+    if (rule === 'jev_top1') {
+      let best = 0
+      for (let j = 1; j < m; j++) {
+        if (vals[j] > vals[best]) best = j
+      }
+      return active.map((_, j) => (j === best ? 1 : 0))
+    }
+    return vals.map((v) => v / total)
+  }
+
   const start = Math.max(0, idxEnd - lookback)
   const n = idxEnd - start
-  if (n < 3 || m === 0) return activeIds.map(() => 1 / Math.max(1, m))
+  if (n < 3 || m === 0) return active.map(() => 1 / Math.max(1, m))
 
-  const stats = activeIds.map((_, j) => {
+  const stats = active.map((_, j) => {
     let sum = 0
     let sumSq = 0
     let peak = navMatrix[start][j]
@@ -121,14 +176,14 @@ function computeAdaptiveWeights(rule, activeIds, retMatrix, navMatrix, idxEnd, l
     for (let j = 1; j < m; j++) {
       if (stats[j].score > stats[best].score) best = j
     }
-    return activeIds.map((_, j) => (j === best ? 1 : 0))
+    return active.map((_, j) => (j === best ? 1 : 0))
   }
 
   if (rule === 'momentum_top2') {
-    const order = activeIds.map((_, j) => j).sort((a, b) => stats[b].score - stats[a].score)
+    const order = active.map((_, j) => j).sort((a, b) => stats[b].score - stats[a].score)
     const pick = new Set(order.slice(0, Math.min(2, m)))
     const w = 1 / pick.size
-    return activeIds.map((_, j) => (pick.has(j) ? w : 0))
+    return active.map((_, j) => (pick.has(j) ? w : 0))
   }
 
   // adaptive_score: softmax over z-scored risk-adjusted score
@@ -152,9 +207,9 @@ export default function CustomEnsembleBuilder({ strategyDataMap }) {
     global_top2_mom: true,
     monthly_ma60: true,
   })
-  const [rule, setRule] = useState('adaptive_score')
+  const [rule, setRule] = useState('jev_weights')
   const [lookback, setLookback] = useState(20)
-  const [rebalFreq, setRebalFreq] = useState(7)
+  const [rebalFreq, setRebalFreq] = useState(1)
   const [feeBps, setFeeBps] = useState(5) // 0.05% one-way turnover fee
 
   const toggleStrategy = (id) => {
@@ -237,7 +292,11 @@ export default function CustomEnsembleBuilder({ strategyDataMap }) {
       }
     }
 
-    // Adaptive switching mode (strictly causal: uses retMatrix[0..i-1] to decide weights for step i)
+    // Adaptive switching mode (strictly causal: uses retMatrix[0..i-1] / bench[0..i] to decide weights for step i)
+    const ma20Steps = Math.max(4, Math.round((annFactor * 20) / 252))
+    const ma60Steps = Math.max(12, Math.round((annFactor * 60) / 252))
+    const regimeCounts = { bear_rescue: 0, range_grind: 0, bull_trend: 0, mania_catalyst: 0 }
+    const isJevRule = rule === 'jev_weights' || rule === 'jev_top1'
     const feeRate = feeBps / 10000
     const eqW = active.map(() => 1 / active.length)
     let curW = [...eqW]
@@ -249,8 +308,10 @@ export default function CustomEnsembleBuilder({ strategyDataMap }) {
     let turnoverSum = 0
 
     for (let i = 0; i < retMatrix.length; i++) {
+      const { regimeId } = classifyJevAtIndex(bench, i, ma20Steps, ma60Steps)
+      regimeCounts[regimeId] = (regimeCounts[regimeId] || 0) + 1
       if (i > 0 && i % rebalFreq === 0) {
-        const targetW = computeAdaptiveWeights(rule, active, retMatrix, navMatrix, i, lookback)
+        const targetW = computeAdaptiveWeights(rule, active, retMatrix, navMatrix, i, lookback, bench, ma20Steps, ma60Steps)
         let tv = 0
         for (let j = 0; j < active.length; j++) tv += Math.abs(targetW[j] - curW[j])
         const oneWayTv = 0.5 * tv
@@ -279,13 +340,24 @@ export default function CustomEnsembleBuilder({ strategyDataMap }) {
     }
 
     // Compute live target weights for today using all data up to end
-    const latestW = computeAdaptiveWeights(rule, active, retMatrix, navMatrix, retMatrix.length, lookback)
+    const latestJev = classifyJevAtIndex(bench, bench.length - 1, ma20Steps, ma60Steps)
+    const latestRegimeObj = REGIME_STRATEGIES.find((r) => r.id === latestJev.regimeId) || REGIME_STRATEGIES[0]
+    const latestW = computeAdaptiveWeights(rule, active, retMatrix, navMatrix, retMatrix.length, lookback, bench, ma20Steps, ma60Steps)
     const latestWeights = active
       .map((p, j) => ({ ...p, weight: +(latestW[j] * 100).toFixed(1) }))
       .sort((a, b) => b.weight - a.weight)
 
+    const totalSteps = retMatrix.length || 1
+    const regimeShares = REGIME_STRATEGIES.map((r) => ({
+      id: r.id,
+      shortLabel: r.shortLabel,
+      color: r.color,
+      pct: Math.round(((regimeCounts[r.id] || 0) / totalSteps) * 100),
+    }))
+
     return {
       mode: 'adaptive',
+      isJevRule,
       active,
       mainStats: calcStats(blended, stepRets, annFactor),
       eqStats: calcStats(eqNav, eqRets, annFactor),
@@ -295,6 +367,8 @@ export default function CustomEnsembleBuilder({ strategyDataMap }) {
       startDate: commonDates[0],
       endDate: commonDates[commonDates.length - 1],
       latestWeights,
+      latestRegimeObj,
+      regimeShares,
       switchCount,
       avgTurnover: Math.round((turnoverSum / years) * 100),
     }
@@ -551,8 +625,18 @@ export default function CustomEnsembleBuilder({ strategyDataMap }) {
                 background: 'rgba(13, 148, 136, 0.06)', border: '1px solid rgba(13, 148, 136, 0.22)',
                 fontSize: 12,
               }}>
-                <div style={{ fontWeight: 700, marginBottom: 6, color: '#0f766e' }}>
-                  🎯 最新一期自适应目标权重（截至 {result.endDate}）
+                <div style={{ fontWeight: 700, marginBottom: 6, color: '#0f766e', display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+                  <span>🎯 最新一期目标持仓（截至 {result.endDate}）</span>
+                  {result.latestRegimeObj && (
+                    <span style={{
+                      padding: '1px 7px', borderRadius: 999, fontSize: 11,
+                      background: `${result.latestRegimeObj.color}18`,
+                      border: `1px solid ${result.latestRegimeObj.color}55`,
+                      color: result.latestRegimeObj.color,
+                    }}>
+                      JEV 时期：{result.latestRegimeObj.shortLabel}
+                    </span>
+                  )}
                 </div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
                   {result.latestWeights.filter((w) => w.weight > 0).map((w) => (
@@ -568,6 +652,14 @@ export default function CustomEnsembleBuilder({ strategyDataMap }) {
                     </span>
                   ))}
                 </div>
+                {result.regimeShares && (
+                  <div style={{ marginTop: 6, fontSize: 11, color: 'hsl(var(--muted))', display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+                    <span>历史 JEV 时期占比：</span>
+                    {result.regimeShares.map((s) => (
+                      <span key={s.id} style={{ color: s.color, fontWeight: 600 }}>{s.shortLabel} {s.pct}%</span>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
 
