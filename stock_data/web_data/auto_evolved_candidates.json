@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27 14:49:33",
+  "updated_at": "2026-12-27 21:23:23",
   "latest_date": "2026-12-25",
   "days": 2909,
   "method": "Purged 5-Fold (purge=20d) + DSR (N=120) + CSCV-PBO (70组合) + OOS (2023-01-01~今) + ±20%高原",
@@ -115,7 +115,27 @@
       "dsr": {
         "dsr_prob": 99.8,
         "sr0_ann": 0.37
-      }
+      },
+      "target_allocation": [
+        {
+          "code": "510880",
+          "name": "红利",
+          "weight_pct": 29.3,
+          "price": 3.47
+        },
+        {
+          "code": "513100",
+          "name": "纳指",
+          "weight_pct": 13.4,
+          "price": 2.25
+        },
+        {
+          "code": "204001",
+          "name": "国债逆回购",
+          "weight_pct": 57.3,
+          "price": 1.0
+        }
+      ]
     },
     {
       "name": "红利+黄金+纳指 · 双均线硬过滤+波动率缩放",
@@ -215,7 +235,27 @@
       "dsr": {
         "dsr_prob": 99.3,
         "sr0_ann": 0.37
-      }
+      },
+      "target_allocation": [
+        {
+          "code": "510880",
+          "name": "红利",
+          "weight_pct": 29.3,
+          "price": 3.47
+        },
+        {
+          "code": "513100",
+          "name": "纳指",
+          "weight_pct": 13.4,
+          "price": 2.25
+        },
+        {
+          "code": "204001",
+          "name": "国债逆回购",
+          "weight_pct": 57.3,
+          "price": 1.0
+        }
+      ]
     },
     {
       "name": "红利+黄金+纳指+标普 · 三档均线连续打分+波动率缩放",
@@ -315,7 +355,33 @@
       "dsr": {
         "dsr_prob": 98.7,
         "sr0_ann": 0.37
-      }
+      },
+      "target_allocation": [
+        {
+          "code": "510880",
+          "name": "红利",
+          "weight_pct": 32.0,
+          "price": 3.47
+        },
+        {
+          "code": "513100",
+          "name": "纳指",
+          "weight_pct": 20.1,
+          "price": 2.25
+        },
+        {
+          "code": "513500",
+          "name": "标普",
+          "weight_pct": 27.7,
+          "price": 2.61
+        },
+        {
+          "code": "204001",
+          "name": "国债逆回购",
+          "weight_pct": 20.2,
+          "price": 1.0
+        }
+      ]
     }
   ]
 }

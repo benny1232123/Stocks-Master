@@ -25,6 +25,7 @@ import TradeManager from './components/TradeManager'
 import QuantRescueSection from './components/QuantRescueSection'
 import FrontierAiSection from './components/FrontierAiSection'
 import AutoEvolveSection from './components/AutoEvolveSection'
+import CustomEnsembleBuilder from './components/CustomEnsembleBuilder'
 import { cn } from './lib/utils'
 import { factorTypesOfSource, getFactorTypeColor } from './lib/factorTypes'
 import { fetchLiveIndexSnapshot, fetchLiveMarketBreadth, fetchLiveStockQuotes } from './lib/realtimeQuotes'
@@ -2246,6 +2247,7 @@ function App() {
               })()}
             </SectionCard>
             <AutoEvolveSection />
+            <CustomEnsembleBuilder strategyDataMap={strategyDataMap} />
         </section>
         )}
 

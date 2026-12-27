@@ -3,6 +3,7 @@ import { SectionCard } from './cards'
 
 export default function AutoEvolveSection() {
   const [data, setData] = useState(null)
+  const [capital, setCapital] = useState(10000)
 
   useEffect(() => {
     let alive = true
@@ -50,6 +51,21 @@ export default function AutoEvolveSection() {
           <span style={{ color: 'hsl(var(--muted))' }}>
             对比冠军：{data.champion_ref?.name}（卡玛 {data.champion_ref?.calmar} / 夏普 {data.champion_ref?.sharpe}）
           </span>
+          <label style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontWeight: 600 }}>
+            预算本金:
+            <input
+              type="number"
+              min="1000"
+              step="1000"
+              value={capital}
+              onChange={(e) => setCapital(Math.max(0, Number(e.target.value) || 0))}
+              style={{
+                width: 86, padding: '2px 6px', borderRadius: 6, fontFamily: 'var(--font-mono)',
+                border: '1px solid hsla(var(--border)/0.8)', background: 'hsl(var(--card))', color: 'hsl(var(--foreground))',
+              }}
+            />
+            元
+          </label>
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 12 }}>
@@ -131,6 +147,34 @@ export default function AutoEvolveSection() {
                 <div style={{ fontSize: '0.72rem', color: 'hsl(var(--muted))', fontFamily: 'var(--font-mono)' }}>
                   全周期：<strong>+{c.full?.ret}%</strong> · 年化 +{c.full?.cagr}% · 最大回撤 <strong style={{ color: '#dc2626' }}>{c.full?.max_dd}%</strong> · 日胜率 {c.full?.win_rate}%
                 </div>
+
+                {Array.isArray(c.target_allocation) && c.target_allocation.length > 0 && (
+                  <div style={{
+                    marginTop: 2, padding: '7px 9px', borderRadius: 7,
+                    background: 'hsla(var(--primary)/0.045)', border: '1px dashed hsla(var(--primary)/0.25)',
+                    fontSize: '0.72rem',
+                  }}>
+                    <div style={{ fontWeight: 700, marginBottom: 4, color: 'hsl(var(--foreground))' }}>
+                      🎯 今日目标仓位清单（按 ¥{capital.toLocaleString()} 折算）
+                    </div>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 3, fontFamily: 'var(--font-mono)' }}>
+                      {c.target_allocation.map((a) => {
+                        const amt = Math.round(capital * (a.weight_pct / 100))
+                        const isCash = a.code === '204001'
+                        const lots = !isCash && a.price > 0 ? Math.floor(amt / (a.price * 100)) : null
+                        return (
+                          <div key={a.code} style={{ display: 'flex', justifyContent: 'space-between', gap: 6 }}>
+                            <span>{a.name} ({a.code})</span>
+                            <span>
+                              <strong>{a.weight_pct}%</strong> · ¥{amt.toLocaleString()}
+                              {!isCash && lots !== null ? <span style={{ color: 'hsl(var(--muted))' }}> ({lots}手)</span> : ''}
+                            </span>
+                          </div>
+                        )
+                      })}
+                    </div>
+                  </div>
+                )}
               </div>
             )
           })}

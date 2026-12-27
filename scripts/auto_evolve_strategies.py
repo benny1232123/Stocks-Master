@@ -129,6 +129,67 @@ def simulate(params: dict, n: int, r_arr: np.ndarray, c_p, vol20_p, mas, moms) -
     return out
 
 
+def compute_latest_target(params: dict, df: pd.DataFrame, rets: pd.DataFrame) -> list[dict]:
+    """Compute next-day target ETF weights using the latest close (strictly causal for tomorrow)."""
+    idxs = SUBSETS[params["subset"]]
+    fam = params["family"]
+    ms = int(params["ma_short"])
+    ml = int(params["ma_long"])
+    v_budget = float(params["vol_budget"])
+    cap = float(params["max_weight"])
+    closes = df[COLS]
+    last_c = closes.iloc[-1].to_numpy(dtype=float)
+    ma_s = closes.rolling(ms).mean().iloc[-1].to_numpy(dtype=float)
+    ma_l = closes.rolling(ml).mean().iloc[-1].to_numpy(dtype=float)
+    ma_120 = closes.rolling(120).mean().iloc[-1].to_numpy(dtype=float)
+    vol20 = (rets.rolling(20).std().iloc[-1].clip(lower=0.004) * np.sqrt(252.0)).to_numpy(dtype=float)
+    mom = closes.pct_change(ms).iloc[-1].fillna(0.0).to_numpy(dtype=float)
+
+    w = np.zeros(len(COLS))
+    if fam == "dual_ma":
+        for j in idxs:
+            if last_c[j] > ma_s[j] and last_c[j] > ma_l[j]:
+                w[j] = min(cap, v_budget / max(vol20[j], 0.07))
+    elif fam == "continuous_ma":
+        for j in idxs:
+            sc = (0.40 if last_c[j] > ma_s[j] else 0.0) + \
+                 (0.35 if last_c[j] > ma_l[j] else 0.0) + \
+                 (0.25 if last_c[j] > ma_120[j] else 0.0)
+            if sc > 0.35:
+                w[j] = min(cap, (v_budget / max(vol20[j], 0.07)) * sc)
+    elif fam == "single_ma_mom":
+        for j in idxs:
+            if last_c[j] > ma_l[j] and mom[j] > 0:
+                w[j] = min(cap, v_budget / max(vol20[j], 0.07))
+    elif fam == "top_k_mom":
+        cands = []
+        for j in idxs:
+            if last_c[j] > ma_s[j] and mom[j] > 0:
+                cands.append((mom[j] / max(vol20[j], 0.07), j, vol20[j]))
+        cands.sort(reverse=True)
+        for _, j, vj in cands[:min(3, len(cands))]:
+            w[j] = min(0.45, v_budget * 1.35 / max(vj, 0.07))
+    s_w = float(w.sum())
+    if s_w > 0.95:
+        w *= 0.95 / s_w
+
+    alloc = []
+    for j in range(len(COLS)):
+        if w[j] >= 0.005:
+            col = COLS[j]
+            code = col.split(".")[-1].replace("sh", "").replace("sz", "")
+            alloc.append({
+                "code": code,
+                "name": LABELS[col].split("(")[0],
+                "weight_pct": round(float(w[j]) * 100.0, 1),
+                "price": round(float(last_c[j]), 3),
+            })
+    cash_pct = round(max(0.0, 100.0 - sum(a["weight_pct"] for a in alloc)), 1)
+    if cash_pct > 0:
+        alloc.append({"code": "204001", "name": "国债逆回购", "weight_pct": cash_pct, "price": 1.0})
+    return alloc
+
+
 def calc_metrics(r: np.ndarray) -> dict:
     if len(r) < 5:
         return {"ret": 0.0, "cagr": 0.0, "max_dd": 0.0, "sharpe": 0.0, "calmar": 0.0, "win_rate": 0.0}
@@ -392,6 +453,7 @@ def main():
         if sig in used_sigs and len(passed_plateau) > 5:
             continue
         used_sigs.add(sig)
+        item["target_allocation"] = compute_latest_target(item["params"], df, rets)
         top3.append(item)
         if len(top3) >= 3:
             break
