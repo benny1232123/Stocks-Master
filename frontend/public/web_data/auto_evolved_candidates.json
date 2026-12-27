@@ -1,11 +1,16 @@
 {
-  "updated_at": "2026-12-25 21:42:37",
+  "updated_at": "2026-12-27 14:49:33",
   "latest_date": "2026-12-25",
   "days": 2909,
-  "method": "Purged Time-Series 5-Fold CV (purge=20d) + Holdout OOS (2023-01-01~2026-12-25) + ±20% 参数高原",
+  "method": "Purged 5-Fold (purge=20d) + DSR (N=120) + CSCV-PBO (70组合) + OOS (2023-01-01~今) + ±20%高原",
   "searched_count": 120,
   "passed_kfold_oos": 118,
   "passed_plateau": 116,
+  "pbo": {
+    "pbo_pct": 21.4,
+    "splits": 70,
+    "n_models": 24
+  },
   "champion_ref": {
     "name": "🌐 全球全天候平价 (实盘级)",
     "calmar": 1.08,
@@ -106,7 +111,11 @@
       },
       "plateau_retention": 94.6,
       "neighbor_sharpe_mean": 1.23,
-      "score": 1.542
+      "score": 1.542,
+      "dsr": {
+        "dsr_prob": 99.8,
+        "sr0_ann": 0.37
+      }
     },
     {
       "name": "红利+黄金+纳指 · 双均线硬过滤+波动率缩放",
@@ -202,7 +211,11 @@
       },
       "plateau_retention": 96.1,
       "neighbor_sharpe_mean": 1.1,
-      "score": 1.474
+      "score": 1.474,
+      "dsr": {
+        "dsr_prob": 99.3,
+        "sr0_ann": 0.37
+      }
     },
     {
       "name": "红利+黄金+纳指+标普 · 三档均线连续打分+波动率缩放",
@@ -298,7 +311,11 @@
       },
       "plateau_retention": 96.3,
       "neighbor_sharpe_mean": 1.03,
-      "score": 1.411
+      "score": 1.411,
+      "dsr": {
+        "dsr_prob": 98.7,
+        "sr0_ann": 0.37
+      }
     }
   ]
 }

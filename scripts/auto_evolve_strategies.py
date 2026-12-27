@@ -6,7 +6,9 @@
 """
 from __future__ import annotations
 
+import itertools
 import json
+import math
 import random
 from datetime import datetime
 from pathlib import Path
@@ -228,6 +230,91 @@ def family_cn(fam: str) -> str:
     }.get(fam, fam)
 
 
+def norm_cdf(x: float) -> float:
+    return 0.5 * (1.0 + math.erf(x / math.sqrt(2.0)))
+
+
+def norm_ppf(p: float) -> float:
+    """Acklam rational approximation for standard normal inverse CDF (no scipy needed)."""
+    p = min(max(p, 1e-12), 1.0 - 1e-12)
+    a = [-3.969683028665376e01, 2.209460984245205e02, -2.759285104469687e02,
+         1.383577518672690e02, -3.066479806614716e01, 2.506628277459239e00]
+    b = [-5.447609879822406e01, 1.615858368580409e02, -1.556989798598866e02,
+         6.680131188771972e01, -1.328068155288572e01]
+    c = [-7.784894002430293e-03, -3.223964580411365e-01, -2.400758277161838e00,
+         -2.549732539343734e00, 4.374664141464968e00, 2.938163982698783e00]
+    d = [7.784695709041462e-03, 3.224671290700398e-01, 2.445134137142996e00,
+         3.754408661907416e00]
+    plow, phigh = 0.02425, 1.0 - 0.02425
+    if p < plow:
+        q = math.sqrt(-2.0 * math.log(p))
+        return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5]) / ((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1.0)
+    if p <= phigh:
+        q = p - 0.5
+        r = q * q
+        return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q / (((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1.0)
+    q = math.sqrt(-2.0 * math.log(1.0 - p))
+    return -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5]) / ((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1.0)
+
+
+def deflated_sharpe_ratio(r: np.ndarray, n_trials: int, daily_sr_var: float) -> dict:
+    """Bailey & Lopez de Prado (2014) Deflated Sharpe Ratio (in-loop deflation adjusted for N trials)."""
+    t = len(r)
+    if t < 20 or n_trials < 2:
+        return {"dsr_prob": 50.0, "sr0_ann": 0.0}
+    ex = r - RF_DAILY
+    mu = float(np.mean(ex))
+    sd = float(np.std(ex))
+    if sd < 1e-8:
+        return {"dsr_prob": 0.0, "sr0_ann": 0.0}
+    sr = mu / sd  # daily excess Sharpe
+    z = (ex - mu) / sd
+    skew = float(np.mean(z ** 3))
+    kurt = float(np.mean(z ** 4))  # Pearson kurtosis (3 for normal)
+    euler = 0.5772156649015329
+    sr_star = math.sqrt(max(daily_sr_var, 1e-10)) * (
+        (1.0 - euler) * norm_ppf(1.0 - 1.0 / n_trials)
+        + euler * norm_ppf(1.0 - 1.0 / (n_trials * math.e))
+    )
+    denom_var = max(1e-6, (1.0 - skew * sr + ((kurt - 1.0) / 4.0) * (sr ** 2)) / (t - 1.0))
+    z_stat = (sr - sr_star) / math.sqrt(denom_var)
+    return {
+        "dsr_prob": round(norm_cdf(z_stat) * 100.0, 1),
+        "sr0_ann": round(sr_star * math.sqrt(252.0), 2),
+    }
+
+
+def cscv_pbo(ret_matrix: np.ndarray, n_slices: int = 8) -> dict:
+    """Combinatorial Symmetric Cross-Validation (CSCV) Probability of Backtest Overfitting."""
+    t, m = ret_matrix.shape
+    if m < 3 or t < n_slices * 20:
+        return {"pbo_pct": 0.0, "splits": 0, "n_models": m}
+    # Block boundaries
+    edges = np.linspace(0, t, n_slices + 1, dtype=int)
+    blocks = [ret_matrix[edges[i]:edges[i + 1]] for i in range(n_slices)]
+    ex_blocks = [b - RF_DAILY for b in blocks]
+    half = n_slices // 2
+    overfit = 0
+    total = 0
+    for is_idx in itertools.combinations(range(n_slices), half):
+        oos_idx = [i for i in range(n_slices) if i not in is_idx]
+        is_mat = np.vstack([ex_blocks[i] for i in is_idx])
+        oos_mat = np.vstack([ex_blocks[i] for i in oos_idx])
+        is_sr = np.mean(is_mat, axis=0) / np.maximum(np.std(is_mat, axis=0), 1e-8)
+        oos_sr = np.mean(oos_mat, axis=0) / np.maximum(np.std(oos_mat, axis=0), 1e-8)
+        winner = int(np.argmax(is_sr))
+        # Relative rank of IS winner inside OOS (0..1)
+        rank = float(np.sum(oos_sr <= oos_sr[winner])) / (m + 1.0)
+        if rank <= 0.5:
+            overfit += 1
+        total += 1
+    return {
+        "pbo_pct": round((overfit / max(total, 1)) * 100.0, 1),
+        "splits": total,
+        "n_models": m,
+    }
+
+
 def main():
     df, rets = load_data()
     dates = [str(d) for d in df["date"].tolist()]
@@ -239,9 +326,14 @@ def main():
     candidates = sample_candidates(latest_date, count=120)
     passed_cv = []
     passed_plateau = []
+    all_daily_srs = []
+    sim_cache = []
 
     for p in candidates:
         r = simulate(p, len(df), r_arr, c_p, vol20_p, mas, moms)
+        ex = r - RF_DAILY
+        sd = float(np.std(ex))
+        all_daily_srs.append(float(np.mean(ex)) / sd if sd > 1e-8 else 0.0)
         full_m = calc_metrics(r)
         oos_m = calc_metrics(r[oos_idx:])
         cv = purged_kfold_eval(r, dates)
@@ -268,7 +360,7 @@ def main():
 
         # Composite score balancing OOS Sharpe, 5-Fold mean Sharpe, and Calmar
         score = round(0.40 * cv["mean_sharpe"] + 0.35 * oos_m["sharpe"] + 0.25 * min(1.5, full_m["calmar"]), 3)
-        passed_plateau.append({
+        item = {
             "name": f"{SUBSET_NAMES[p['subset']]} · {family_cn(p['family'])}",
             "params": p,
             "full": full_m,
@@ -277,7 +369,19 @@ def main():
             "plateau_retention": round(retention * 100.0, 1),
             "neighbor_sharpe_mean": round(nb_mean, 2),
             "score": score,
-        })
+        }
+        passed_plateau.append(item)
+        sim_cache.append((score, r, item))
+
+    # In-Loop Deflated Sharpe Ratio (DSR) across all N trials
+    daily_sr_var = float(np.var(all_daily_srs)) if len(all_daily_srs) > 1 else 1e-6
+    for _, r_series, item in sim_cache:
+        item["dsr"] = deflated_sharpe_ratio(r_series, len(candidates), daily_sr_var)
+
+    # CSCV Probability of Backtest Overfitting (PBO) on top 24 passing candidates
+    sim_cache.sort(key=lambda x: x[0], reverse=True)
+    top_slice = sim_cache[:24]
+    pbo_info = cscv_pbo(np.column_stack([x[1] for x in top_slice]), n_slices=8) if len(top_slice) >= 3 else {"pbo_pct": 0.0, "splits": 0, "n_models": len(top_slice)}
 
     # Rank and pick diverse top 3 challengers
     passed_plateau.sort(key=lambda x: x["score"], reverse=True)
@@ -296,10 +400,11 @@ def main():
         "updated_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "latest_date": latest_date,
         "days": len(df),
-        "method": f"Purged Time-Series {N_FOLDS}-Fold CV (purge={PURGE_DAYS}d) + Holdout OOS ({OOS_START}~{latest_date}) + ±20% 参数高原",
+        "method": f"Purged {N_FOLDS}-Fold (purge={PURGE_DAYS}d) + DSR (N={len(candidates)}) + CSCV-PBO ({pbo_info['splits']}组合) + OOS ({OOS_START}~今) + ±20%高原",
         "searched_count": len(candidates),
         "passed_kfold_oos": len(passed_cv),
         "passed_plateau": len(passed_plateau),
+        "pbo": pbo_info,
         "champion_ref": {"name": "🌐 全球全天候平价 (实盘级)", "calmar": 1.08, "sharpe": 0.93},
         "candidates": top3,
     }
@@ -310,9 +415,9 @@ def main():
         with open(out_path, "w", encoding="utf-8") as f:
             json.dump(payload, f, ensure_ascii=False, indent=2)
 
-    print(f"Auto-evolve done: latest={latest_date} searched={len(candidates)} kfold_oos_pass={len(passed_cv)} plateau_pass={len(passed_plateau)} top={len(top3)}")
+    print(f"Auto-evolve done: latest={latest_date} searched={len(candidates)} kfold_oos_pass={len(passed_cv)} plateau_pass={len(passed_plateau)} PBO={pbo_info['pbo_pct']}% ({pbo_info['splits']} splits) top={len(top3)}")
     for idx, c in enumerate(top3, 1):
-        print(f"  #{idx} {c['name']} | score={c['score']} | full: ret={c['full']['ret']}% dd={c['full']['max_dd']}% calmar={c['full']['calmar']} sharpe={c['full']['sharpe']} | OOS: ret={c['oos']['ret']}% sharpe={c['oos']['sharpe']} | CV: {c['cv']['positive_folds']}/{c['cv']['n_folds']} meanSh={c['cv']['mean_sharpe']} | plateau={c['plateau_retention']}%")
+        print(f"  #{idx} {c['name']} | score={c['score']} | DSR={c['dsr']['dsr_prob']}% (sr0={c['dsr']['sr0_ann']}) | full: ret={c['full']['ret']}% dd={c['full']['max_dd']}% calmar={c['full']['calmar']} sharpe={c['full']['sharpe']} | OOS: ret={c['oos']['ret']}% sharpe={c['oos']['sharpe']} | CV: {c['cv']['positive_folds']}/{c['cv']['n_folds']} meanSh={c['cv']['mean_sharpe']} | plateau={c['plateau_retention']}%")
 
 
 if __name__ == "__main__":

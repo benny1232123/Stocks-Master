@@ -20,7 +20,7 @@ export default function AutoEvolveSection() {
   return (
     <div style={{ marginTop: 16 }}>
       <SectionCard
-        title="🧬 每日策略自进化候选池 (Purged Time-Series 5-Fold CV)"
+        title="🧬 每日策略自进化候选池 (Purged 5-Fold · DSR · CSCV-PBO)"
         subtitle={`${data.method} · 仅供纸盘观察与人工评估晋升，不会自动覆盖实盘冠军策略`}
       >
         <div style={{
@@ -35,6 +35,18 @@ export default function AutoEvolveSection() {
           <span>
             漏斗筛选：搜索 <strong>{data.searched_count}</strong> → 5-Fold/OOS 通过 <strong>{data.passed_kfold_oos}</strong> → 参数高原通过 <strong>{data.passed_plateau}</strong> → 展示 Top <strong>{data.candidates.length}</strong>
           </span>
+          {data.pbo && (
+            <span
+              title={`CSCV 8 段 ${data.pbo.splits} 组合检验（基于 Top ${data.pbo.n_models} 候选），数值越低过拟合风险越小`}
+              style={{
+                padding: '2px 8px', borderRadius: 6, fontWeight: 700, fontFamily: 'var(--font-mono)',
+                background: data.pbo.pbo_pct <= 25 ? 'rgba(16,185,129,0.14)' : data.pbo.pbo_pct <= 45 ? 'rgba(245,158,11,0.14)' : 'rgba(239,68,68,0.14)',
+                color: data.pbo.pbo_pct <= 25 ? '#059669' : data.pbo.pbo_pct <= 45 ? '#d97706' : '#dc2626',
+              }}
+            >
+              PBO 过拟合概率: {data.pbo.pbo_pct}% ({data.pbo.splits} 组合)
+            </span>
+          )}
           <span style={{ color: 'hsl(var(--muted))' }}>
             对比冠军：{data.champion_ref?.name}（卡玛 {data.champion_ref?.calmar} / 夏普 {data.champion_ref?.sharpe}）
           </span>
@@ -71,7 +83,7 @@ export default function AutoEvolveSection() {
                   参数：MA({c.params?.ma_short}/{c.params?.ma_long}) · 每 {c.params?.rebal_days} 日调仓 · 波动预算 {(Number(c.params?.vol_budget || 0) * 100).toFixed(1)}% · 上限 {(Number(c.params?.max_weight || 0) * 100).toFixed(0)}%
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 6, fontSize: '0.74rem', fontFamily: 'var(--font-mono)' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 6, fontSize: '0.74rem', fontFamily: 'var(--font-mono)' }}>
                   <div style={{ padding: '5px 6px', borderRadius: 6, background: 'hsla(var(--muted)/0.07)' }}>
                     <div style={{ fontSize: '0.66rem', color: 'hsl(var(--muted))' }}>全周期卡玛/夏普</div>
                     <strong style={{ color: '#059669' }}>{c.full?.calmar} / {c.full?.sharpe}</strong>
@@ -80,6 +92,15 @@ export default function AutoEvolveSection() {
                     <div style={{ fontSize: '0.66rem', color: 'hsl(var(--muted))' }}>OOS(2023~今)</div>
                     <strong style={{ color: '#2563eb' }}>+{c.oos?.ret}% (Sh {c.oos?.sharpe})</strong>
                   </div>
+                  {c.dsr && (
+                    <div
+                      title={`经 ${data.searched_count} 次试验通缩与偏度峰度校正，运气门槛 SR₀=${c.dsr.sr0_ann}`}
+                      style={{ padding: '5px 6px', borderRadius: 6, background: 'hsla(var(--muted)/0.07)' }}
+                    >
+                      <div style={{ fontSize: '0.66rem', color: 'hsl(var(--muted))' }}>DSR 真实性概率</div>
+                      <strong style={{ color: c.dsr.dsr_prob >= 95 ? '#059669' : '#d97706' }}>{c.dsr.dsr_prob}%</strong>
+                    </div>
+                  )}
                   <div style={{ padding: '5px 6px', borderRadius: 6, background: 'hsla(var(--muted)/0.07)' }}>
                     <div style={{ fontSize: '0.66rem', color: 'hsl(var(--muted))' }}>参数高原保留</div>
                     <strong>{c.plateau_retention}%</strong>
